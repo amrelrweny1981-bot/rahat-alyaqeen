@@ -63,7 +63,7 @@ body.mfullon .moon,body.mfullon #player{display:none!important}
 .mfull .mtop b{color:var(--ink);font:700 17px Amiri,serif}
 .mfull .mtop span{color:var(--ink);font:600 14px Tajawal,sans-serif;opacity:.85}
 .msl{padding:0 0 env(safe-area-inset-bottom)}
-.msl .mbox{margin:0;border:0;border-radius:0;box-shadow:none;background:var(--pp);color:var(--ink);padding:2px 4px}
+.msl .mbox{margin:0;border:0;border-radius:0;box-shadow:none;background:var(--pp);color:var(--ink);padding:16px 20px}
 .msl .ml{-webkit-text-stroke:.024em currentColor}
 .mfull.night .msl .ml{-webkit-text-stroke:.016em currentColor}
 .msl .mbox.big{display:block;overflow-y:auto;overscroll-behavior:contain;padding:10px 12px 40px}
@@ -86,10 +86,10 @@ body.mfullon .moon,body.mfullon #player{display:none!important}
 document.head.appendChild(st);
 
 function pageHTML(p){return `<div class="mpg${p<=2?' mc':''}" style="font-family:QP${p},serif">`+M.p[p-1].map(l=>l[0]==='h'?`<div class="mh">سورة ${E(SN(l[1]))}</div>`:l[0]==='b'?`<div class="mb">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>`:`<div class="ml">${l[1].split(' ').map(w=>w[0]==='\u0001'?`<span class="r">${E(w.slice(1))}</span>`:`<span>${E(w)}</span>`).join(' ')}</div>`).join('')+'</div>'}
-function fitBox(box,p){const W=box.clientWidth-8,H=box.clientHeight-6;
+function fitBox(box,p){const W=box.clientWidth-40,H=box.clientHeight-36;
   const t=document.createElement('span');t.style.cssText=`position:absolute;visibility:hidden;white-space:nowrap;font:100px QP${p},serif;direction:rtl`;document.body.appendChild(t);let mx=0;
   M.p[p-1].forEach(l=>{if(l[0]==='t'){t.textContent=l[1].replace(/\u0001/g,'');mx=Math.max(mx,t.getBoundingClientRect().width)}});t.remove();
-  const n=M.p[p-1].length;let fs=mx?W/mx*100*(p<=2?.78:.995):24;fs=Math.min(fs,H/n/1.38,60);box.dataset.fs=fs;zoomBox(box)}
+  const n=M.p[p-1].length;let fs=mx?W/mx*100*(p<=2?.7:.9):24;fs=Math.min(fs,H/n/1.38,60);box.dataset.fs=fs;zoomBox(box)}
 let Z=1;
 function zoomBox(b){if(!b.firstElementChild||!b.dataset.fs)return;const fs=+b.dataset.fs||24,big=Z>1.01;b.classList.toggle('big',big);b.firstElementChild.style.fontSize=(big?fs*Z:fs)+'px'}
 function applyZ(all){const l=document.getElementById('mzl');if(l)l.textContent=arN(Math.round(Z*100))+'٪';document.querySelectorAll(all?'.msl .mbox[data-ok]':`.msl[data-p="${mp}"] .mbox[data-ok]`).forEach(zoomBox)}
