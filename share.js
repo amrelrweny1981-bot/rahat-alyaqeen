@@ -12,8 +12,10 @@ function bigBtn(label,fn){let x=document.getElementById('rbtn');if(!x){x=documen
   x.textContent=label;x.hidden=false;x.onclick=()=>{x.hidden=true;fn()};clearTimeout(x._t);x._t=setTimeout(()=>{x.hidden=true},30000)}
 async function doShare(bl,name,type,title){const f=new File([bl],name,{type:type});
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:title||name})}catch(e){if(e&&e.name!=='AbortError')msg(T.nos)}}else msg(T.nos)}
-window.rDownload=function(u,name){L();const a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();msg(T.started)};
-window.rShare=async function(u,name,type,title){L();const p=getBlob(u);
+const mimeOf=n=>/\.pdf$/i.test(n)?'application/pdf':/\.m4a$/i.test(n)?'audio/mp4':'audio/mpeg';
+window.rShareFail=()=>{L();msg(T.fail)};
+window.rDownload=function(u,name){L();if(window.RahaApp){RahaApp.download(u,name,mimeOf(name));msg(T.started);return}const a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();msg(T.started)};
+window.rShare=async function(u,name,type,title){L();if(window.RahaApp){msg(T.prep);RahaApp.share(u,name,type||mimeOf(name));return}const p=getBlob(u);
   const quick=await Promise.race([p.catch(()=>null),new Promise(r=>setTimeout(()=>r(null),2500))]);
   if(quick){await doShare(quick,name,type,title);return}
   msg(T.prep);let bl;try{bl=await p}catch(e){msg(T.fail);return}
