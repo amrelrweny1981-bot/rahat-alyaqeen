@@ -1,8 +1,9 @@
 /* تحميل ومشاركة الملفات — راحة اليقين */
 (function(){
-const EN=document.documentElement.lang==='en';
-const T=EN?{prep:'Preparing the file…',ready:'✓ File ready — tap here to share',fail:'Could not prepare the file, please try again',nos:'Sharing files is not supported on this device — please use Download',dl:'Download',sh:'Share (WhatsApp…)',started:'Downloading… you will find it in your Downloads',cancel:'Cancel'}
-            :{prep:'جارٍ تجهيز الملف…',ready:'✓ الملف جاهز — اضغط هنا للمشاركة',fail:'تعذّر تجهيز الملف، حاول مرة أخرى',nos:'مشاركة الملفات غير متاحة على هذا الجهاز — استخدم التحميل',dl:'تحميل',sh:'مشاركة (واتساب…)',started:'جارٍ التحميل… ستجده في «التنزيلات» على جهازك',cancel:'إلغاء'};
+const TE={prep:'Preparing the file…',ready:'✓ File ready — tap here to share',fail:'Could not prepare the file, please try again',nos:'Sharing files is not supported on this device — please use Download',dl:'Download',sh:'Share (WhatsApp…)',started:'Downloading… you will find it in your Downloads',cancel:'Cancel'};
+const TA={prep:'جارٍ تجهيز الملف…',ready:'✓ الملف جاهز — اضغط هنا للمشاركة',fail:'تعذّر تجهيز الملف، حاول مرة أخرى',nos:'مشاركة الملفات غير متاحة على هذا الجهاز — استخدم التحميل',dl:'تحميل',sh:'مشاركة (واتساب…)',started:'جارٍ التحميل… ستجده في «التنزيلات» على جهازك',cancel:'إلغاء'};
+const isEN=()=>document.documentElement.lang==='en'||/^#(en|equran|emushaf|eadhkar)(\/|$)/.test(location.hash);
+let T=TA,EN=false;const L=()=>{EN=isEN();T=EN?TE:TA};
 function msg(m){if(typeof toast==='function')toast(m);else if(typeof pmsg==='function')pmsg(m);else alert(m)}
 const bc={};
 const getBlob=u=>bc[u]||(bc[u]=fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()}).catch(e=>{delete bc[u];throw e}));
@@ -11,13 +12,13 @@ function bigBtn(label,fn){let x=document.getElementById('rbtn');if(!x){x=documen
   x.textContent=label;x.hidden=false;x.onclick=()=>{x.hidden=true;fn()};clearTimeout(x._t);x._t=setTimeout(()=>{x.hidden=true},30000)}
 async function doShare(bl,name,type,title){const f=new File([bl],name,{type:type});
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:title||name})}catch(e){if(e&&e.name!=='AbortError')msg(T.nos)}}else msg(T.nos)}
-window.rDownload=function(u,name){const a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();msg(T.started)};
-window.rShare=async function(u,name,type,title){const p=getBlob(u);
+window.rDownload=function(u,name){L();const a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();msg(T.started)};
+window.rShare=async function(u,name,type,title){L();const p=getBlob(u);
   const quick=await Promise.race([p.catch(()=>null),new Promise(r=>setTimeout(()=>r(null),2500))]);
   if(quick){await doShare(quick,name,type,title);return}
   msg(T.prep);let bl;try{bl=await p}catch(e){msg(T.fail);return}
   bigBtn(T.ready,()=>doShare(bl,name,type,title))};
-window.rChoose=function(u,name,type,title){let s=document.getElementById('rsheet');if(s)s.remove();s=document.createElement('div');s.id='rsheet';
+window.rChoose=function(u,name,type,title){L();let s=document.getElementById('rsheet');if(s)s.remove();s=document.createElement('div');s.id='rsheet';
   s.style.cssText='position:fixed;inset:0;z-index:190;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center';
   const box=document.createElement('div');box.style.cssText='width:100%;max-width:520px;background:#14161C;border-radius:18px 18px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom));display:grid;gap:10px;direction:'+(EN?'ltr':'rtl');
   const mk=(t,bg,fg,fn)=>{const b=document.createElement('button');b.textContent=t;b.style.cssText='min-height:54px;border-radius:14px;border:1px solid #F2D38A66;font:700 17px Tajawal,system-ui,sans-serif;background:'+bg+';color:'+fg;b.onclick=fn;box.appendChild(b)};
