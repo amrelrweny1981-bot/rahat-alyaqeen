@@ -6,7 +6,17 @@ const isEN=()=>document.documentElement.lang==='en'||/^#(en|equran|emushaf|eadhk
 let T=TA,EN=false;const L=()=>{EN=isEN();T=EN?TE:TA};
 function msg(m){if(typeof toast==='function')toast(m);else if(typeof pmsg==='function')pmsg(m);else alert(m)}
 const bc={};
-const getBlob=u=>bc[u]||(bc[u]=fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()}).catch(e=>{delete bc[u];throw e}));
+const arP=p=>EN?p+'%':String(p).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'٪';
+function progMsg(p){if(window._shWait||window._shWaitWeb){L();msg(T.prep.replace('…','')+' '+arP(p)+' …')}}
+async function fetchProg(u){const r=await fetch(u);if(!r.ok)throw 0;const tot=+r.headers.get('content-length')||0;if(!r.body||!tot)return r.blob();
+  const rd=r.body.getReader();const parts=[];let got=0,last=-1;for(;;){const x=await rd.read();if(x.done)break;parts.push(x.value);got+=x.value.length;const p=Math.floor(got*100/tot);if(Math.floor(p/5)!==last){last=Math.floor(p/5);progMsg(p)}}
+  return new Blob(parts,{type:r.headers.get('content-type')||''})}
+const CN='raha-share-v1';
+const getBlob=u=>bc[u]||(bc[u]=(async()=>{const a=new URL(u,location.href).href;
+  try{const c=await caches.open(CN);const m=await c.match(a);if(m)return await m.blob()}catch(e){}
+  const bl=await fetchProg(a);
+  try{const c=await caches.open(CN);await c.put(a,new Response(bl,{headers:{'content-type':bl.type||'application/octet-stream'}}));const ks=await c.keys();for(let i=0;i<ks.length-8;i++)await c.delete(ks[i])}catch(e){}
+  return bl})().catch(e=>{delete bc[u];throw e}));
 const css='position:fixed;left:50%;transform:translateX(-50%);z-index:200;border:0;border-radius:14px;padding:14px 22px;font:700 16px Tajawal,system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.45);max-width:92vw';
 function bigBtn(label,fn){let x=document.getElementById('rbtn');if(!x){x=document.createElement('button');x.id='rbtn';x.style.cssText=css+';bottom:110px;background:#F2D38A;color:#0E1640';document.body.appendChild(x)}
   x.textContent=label;x.hidden=false;x.onclick=()=>{x.hidden=true;fn()};clearTimeout(x._t);x._t=setTimeout(()=>{x.hidden=true},30000)}
@@ -15,13 +25,13 @@ async function doShare(bl,name,type,title){const f=new File([bl],name,{type:type
 const mimeOf=n=>/\.pdf$/i.test(n)?'application/pdf':/\.m4a$/i.test(n)?'audio/mp4':'audio/mpeg';
 window.rShareFail=()=>{window._shWait=false;L();msg(T.fail)};
 window.rShareDone=()=>{window._shWait=false};
-window.rShareProg=p=>{if(!window._shWait)return;L();msg(T.prep.replace('…','')+' '+(EN?p+'%':String(p).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'٪')+' …')};
-window.rPrefetch=(u,name)=>{try{if(window.RahaApp&&RahaApp.prefetch)RahaApp.prefetch(new URL(u,location.href).href,name)}catch(e){}};
+window.rShareProg=p=>progMsg(p);
+window.rPrefetch=(u,name)=>{try{if(window.RahaApp){if(RahaApp.prefetch)RahaApp.prefetch(new URL(u,location.href).href,name);return}const c=navigator.connection;if(c&&(c.type==='wifi'||c.type==='ethernet')&&!c.saveData)getBlob(u).catch(()=>{})}catch(e){}};
 window.rDownload=function(u,name){L();if(window.RahaApp){RahaApp.download(new URL(u,location.href).href,name,mimeOf(name));msg(T.started);return}const a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();msg(T.started)};
 window.rShare=async function(u,name,type,title){L();if(window.RahaApp){window._shWait=true;msg(T.prep);RahaApp.share(new URL(u,location.href).href,name,type||mimeOf(name));return}const p=getBlob(u);
   const quick=await Promise.race([p.catch(()=>null),new Promise(r=>setTimeout(()=>r(null),2500))]);
   if(quick){await doShare(quick,name,type,title);return}
-  msg(T.prep);let bl;try{bl=await p}catch(e){msg(T.fail);return}
+  window._shWaitWeb=true;msg(T.prep);let bl;try{bl=await p}catch(e){window._shWaitWeb=false;msg(T.fail);return}window._shWaitWeb=false;
   bigBtn(T.ready,()=>doShare(bl,name,type,title))};
 window.rChoose=function(u,name,type,title){L();let s=document.getElementById('rsheet');if(s)s.remove();s=document.createElement('div');s.id='rsheet';
   s.style.cssText='position:fixed;inset:0;z-index:190;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center';
