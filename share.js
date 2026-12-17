@@ -13,9 +13,12 @@ function bigBtn(label,fn){let x=document.getElementById('rbtn');if(!x){x=documen
 async function doShare(bl,name,type,title){const f=new File([bl],name,{type:type});
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:title||name})}catch(e){if(e&&e.name!=='AbortError')msg(T.nos)}}else msg(T.nos)}
 const mimeOf=n=>/\.pdf$/i.test(n)?'application/pdf':/\.m4a$/i.test(n)?'audio/mp4':'audio/mpeg';
-window.rShareFail=()=>{L();msg(T.fail)};
+window.rShareFail=()=>{window._shWait=false;L();msg(T.fail)};
+window.rShareDone=()=>{window._shWait=false};
+window.rShareProg=p=>{if(!window._shWait)return;L();msg(T.prep.replace('…','')+' '+(EN?p+'%':String(p).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'٪')+' …')};
+window.rPrefetch=(u,name)=>{try{if(window.RahaApp&&RahaApp.prefetch)RahaApp.prefetch(new URL(u,location.href).href,name)}catch(e){}};
 window.rDownload=function(u,name){L();if(window.RahaApp){RahaApp.download(new URL(u,location.href).href,name,mimeOf(name));msg(T.started);return}const a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();msg(T.started)};
-window.rShare=async function(u,name,type,title){L();if(window.RahaApp){msg(T.prep);RahaApp.share(new URL(u,location.href).href,name,type||mimeOf(name));return}const p=getBlob(u);
+window.rShare=async function(u,name,type,title){L();if(window.RahaApp){window._shWait=true;msg(T.prep);RahaApp.share(new URL(u,location.href).href,name,type||mimeOf(name));return}const p=getBlob(u);
   const quick=await Promise.race([p.catch(()=>null),new Promise(r=>setTimeout(()=>r(null),2500))]);
   if(quick){await doShare(quick,name,type,title);return}
   msg(T.prep);let bl;try{bl=await p}catch(e){msg(T.fail);return}
