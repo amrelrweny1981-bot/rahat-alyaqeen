@@ -21,7 +21,7 @@ const st=document.createElement('style');st.textContent=`
 .mtabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
 .mtabs button{min-height:44px;border-radius:12px;border:1px solid #F2D38A55;background:#1A2150;color:#F2D38A;font:700 16px Tajawal,sans-serif}
 .mtabs button.on{background:#F2D38A;color:#0E1640}
-.mlist{display:grid;gap:6px}
+.mlist{display:grid;gap:6px}.mlist[hidden]{display:none}
 .mlist a{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:#1A2150;border:1px solid #ffffff14;color:#F5EBD0;text-decoration:none;font:600 17px Tajawal,sans-serif}
 .mlist b{color:#F2D38A;text-align:center}.mlist em{font-style:normal;color:#9FA6D6;font-size:14px}
 .mwrap{max-width:560px;margin:0 auto;padding:0 8px 24px}
