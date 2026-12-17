@@ -56,33 +56,52 @@ const st=document.createElement('style');st.textContent=`
 .msl{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:4px 8px calc(10px + env(safe-area-inset-bottom));display:flex}
 .msl .mbox{flex:1;margin:4px;min-height:0;padding:10px 12px;display:flex}
 .msl .mpg{flex:1;display:grid;grid-auto-rows:minmax(0,1fr);align-items:center}
-body.mfullon .moon,body.mfullon #player{display:none!important}`;
+body.mfullon .moon,body.mfullon #player{display:none!important}
+.mfull{--pp:#FFFBEF;--ink:#14110A;--rd:#C8102E;--bd:#8C6A1F;background:var(--pp)}
+.mfull.night{--pp:#000;--ink:#ECE6D6;--rd:#45C6F0;--bd:#C9A24A}
+.mfull .mtop{background:var(--pp);border-bottom:1px solid rgba(140,106,31,.35);padding:calc(4px + env(safe-area-inset-top)) 12px 4px;justify-content:space-between;min-height:40px}
+.mfull .mtop b{color:var(--ink);font:700 17px Amiri,serif}
+.mfull .mtop span{color:var(--ink);font:600 14px Tajawal,sans-serif;opacity:.85}
+.msl{padding:0 0 env(safe-area-inset-bottom)}
+.msl .mbox{margin:0;border:0;border-radius:0;box-shadow:none;background:var(--pp);color:var(--ink);padding:2px 4px}
+.msl .ml{-webkit-text-stroke:.15px currentColor}
+.msl .r{color:var(--rd)}
+.msl .mh{background:transparent;border-color:var(--bd);color:var(--ink)}
+.mmenu{position:absolute;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);background:#14161C;border-top:1px solid #333;padding-bottom:env(safe-area-inset-bottom);transform:translateY(105%);transition:transform .2s;direction:rtl}
+.mmenu.on{transform:none}
+.mmenu .mloc{grid-column:1/-1;text-align:center;color:#F2D38A;font:700 15px Tajawal,sans-serif;padding:10px 6px;border-bottom:1px solid #2A2D36}
+.mmenu button,.mmenu a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border:0;border-left:1px solid #2A2D36;border-bottom:1px solid #2A2D36;background:transparent;color:#EEE;font:600 15px Tajawal,sans-serif;text-decoration:none}
+.mmenu svg{width:22px;height:22px;flex:none}`;
 document.head.appendChild(st);
 
-function pageHTML(p){return `<div class="mpg${p<=2?' mc':''}" style="font-family:QP${p},serif">`+M.p[p-1].map(l=>l[0]==='h'?`<div class="mh">سورة ${E(SN(l[1]))}</div>`:l[0]==='b'?`<div class="mb">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>`:`<div class="ml">${l[1].split(' ').map(w=>`<span>${E(w)}</span>`).join('')}</div>`).join('')+'</div>'}
-function fitBox(box,p){const W=box.clientWidth-24,H=box.clientHeight-20;
+function pageHTML(p){return `<div class="mpg${p<=2?' mc':''}" style="font-family:QP${p},serif">`+M.p[p-1].map(l=>l[0]==='h'?`<div class="mh">سورة ${E(SN(l[1]))}</div>`:l[0]==='b'?`<div class="mb">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>`:`<div class="ml">${l[1].split(' ').map(w=>w[0]==='\u0001'?`<span class="r">${E(w.slice(1))}</span>`:`<span>${E(w)}</span>`).join('')}</div>`).join('')+'</div>'}
+function fitBox(box,p){const W=box.clientWidth-8,H=box.clientHeight-6;
   const t=document.createElement('span');t.style.cssText=`position:absolute;visibility:hidden;white-space:nowrap;font:100px QP${p},serif;direction:rtl`;document.body.appendChild(t);let mx=0;
-  M.p[p-1].forEach(l=>{if(l[0]==='t'){t.textContent=l[1];mx=Math.max(mx,t.getBoundingClientRect().width)}});t.remove();
-  const n=M.p[p-1].length;let fs=mx?W/mx*100*(p<=2?.8:.97):24;fs=Math.min(fs,H/n/1.45,48);box.firstElementChild.style.fontSize=fs+'px'}
+  M.p[p-1].forEach(l=>{if(l[0]==='t'){t.textContent=l[1].replace(/\u0001/g,'');mx=Math.max(mx,t.getBoundingClientRect().width)}});t.remove();
+  const n=M.p[p-1].length;let fs=mx?W/mx*100*(p<=2?.78:.995):24;fs=Math.min(fs,H/n/1.38,60);box.firstElementChild.style.fontSize=fs+'px'}
 async function drawSlide(p){if(p<1||p>604)return;const box=document.querySelector(`.msl[data-p="${p}"] .mbox`);if(!box||box.dataset.ok)return;box.dataset.ok=1;await font(p);if(!box.isConnected)return;box.innerHTML=pageHTML(p);fitBox(box,p)}
 function upd(p){mp=p;lsS('mq_last',p);history.replaceState(null,'','#mushaf/'+p);
-  const a=document.getElementById('msur');if(!a)return;a.textContent='سورة '+SN(surOf(p));document.getElementById('mjz').textContent='الجزء '+arN(juzOf(p))+' • صفحة '+arN(p);
-  const b=document.getElementById('mmkb');b.classList.toggle('on',lsG('mq_marks',[]).includes(p));[p,p+1,p-1,p+2].forEach(drawSlide)}
+  const a=document.getElementById('msur');if(!a)return;a.textContent='سورة '+SN(surOf(p));document.getElementById('mjz').textContent='الجزء '+arN(juzOf(p))+' • '+arN(p);
+  document.getElementById('mloc').textContent='سورة '+SN(surOf(p))+' — الجزء '+arN(juzOf(p))+' — صفحة '+arN(p);document.getElementById('mmkt').textContent=lsG('mq_marks',[]).includes(p)?'إزالة العلامة':'حفظ علامة';[p,p+1,p-1,p+2].forEach(drawSlide)}
 window.mGo=p=>{if(p<1||p>604)return;const sl=document.querySelector(`.msl[data-p="${p}"]`);if(sl)sl.scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});else location.hash='mushaf/'+p};
-window.mMark=p=>{p=p||mp;let m=lsG('mq_marks',[]);if(m.includes(p)){m=m.filter(x=>x!==p);toast('أُزيلت العلامة')}else{m=[p,...m].slice(0,12);toast('🔖 تم وضع علامة على صفحة '+arN(p))}lsS('mq_marks',m);const b=document.getElementById('mmkb');if(b)b.classList.toggle('on',m.includes(p))};
+window.mMark=p=>{p=p||mp;let m=lsG('mq_marks',[]);if(m.includes(p)){m=m.filter(x=>x!==p);toast('أُزيلت العلامة')}else{m=[p,...m].slice(0,12);toast('🔖 تم وضع علامة على صفحة '+arN(p))}lsS('mq_marks',m);const b=document.getElementById('mmkt');if(b)b.textContent=m.includes(p)?'إزالة العلامة':'حفظ علامة'};
 window.mTab=(i,b)=>{document.getElementById('mt0').hidden=i!==0;document.getElementById('mt1').hidden=i!==1;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
-async function mIndex(app){app.innerHTML=hdr('المصحف الشريف','مصحف المدينة — رواية حفص عن عاصم','#')+'<div class="mload">جارٍ التحميل…</div>';await getM();
+async function mIndex(app,jz){app.innerHTML=hdr('المصحف الشريف','مصحف المدينة — رواية حفص عن عاصم','#')+'<div class="mload">جارٍ التحميل…</div>';await getM();
   const last=lsG('mq_last',0),marks=lsG('mq_marks',[]);
   app.innerHTML=hdr('المصحف الشريف','مصحف المدينة — رواية حفص عن عاصم','#')+`<div class="mi">${last?`<a class="mcont" href="#mushaf/${last}">أكمل وردك — صفحة ${arN(last)}<small>سورة ${E(SN(surOf(last)))} • الجزء ${arN(juzOf(last))}</small></a>`:`<a class="mcont" href="#mushaf/1">ابدأ القراءة من سورة الفاتحة</a>`}${marks.length?`<div class="mmk">🔖 ${marks.map(p=>`<a href="#mushaf/${p}">صفحة ${arN(p)}</a>`).join('')}</div>`:''}
   <div class="mtabs"><button class="on" onclick="mTab(0,this)">السور</button><button onclick="mTab(1,this)">الأجزاء</button></div>
   <div id="mt0" class="mlist">${QC.sur.map((n,i)=>`<a href="#mushaf/${M.sp[i]}"><b>${arN(i+1)}</b><span>${E(n)}</span><em>ص ${arN(M.sp[i])}</em></a>`).join('')}</div>
-  <div id="mt1" class="mlist" hidden>${JZ.map((p,i)=>`<a href="#mushaf/${p}"><b>${arN(i+1)}</b><span>الجزء ${arN(i+1)}</span><em>ص ${arN(p)}</em></a>`).join('')}</div></div>`;window.scrollTo(0,0)}
+  <div id="mt1" class="mlist" hidden>${JZ.map((p,i)=>`<a href="#mushaf/${p}"><b>${arN(i+1)}</b><span>الجزء ${arN(i+1)}</span><em>ص ${arN(p)}</em></a>`).join('')}</div></div>`;if(jz){const bs=document.querySelectorAll('.mtabs button');mTab(1,bs[1])}window.scrollTo(0,0)}
 async function mPage(app,p){await getM();p=Math.max(1,Math.min(604,p|0||1));
-  app.innerHTML=`<div class="mfull"><div class="mtop"><a href="#mushaf" aria-label="رجوع">›</a><div class="mttl"><b id="msur"></b><span id="mjz"></span></div><button id="mmkb" onclick="mMark()" aria-label="علامة">🔖</button></div><div class="msc" id="msc" dir="rtl">${Array.from({length:604},(_,i)=>`<div class="msl" data-p="${i+1}"><div class="mbox"></div></div>`).join('')}</div></div>`;
-  document.body.classList.add('mfullon');const sc=document.getElementById('msc');sc.children[p-1].scrollIntoView({inline:'start',block:'nearest'});upd(p);
-  sc.addEventListener('scroll',()=>{clearTimeout(sc._t);sc._t=setTimeout(()=>{const np=Math.round(Math.abs(sc.scrollLeft)/sc.clientWidth)+1;if(np!==mp&&np>=1&&np<=604)upd(np)},80)},{passive:true})}
+  app.innerHTML=`<div class="mfull${lsG('mq_night',0)?' night':''}" id="mfull"><div class="mtop"><b id="msur"></b><span id="mjz"></span></div><div class="msc" id="msc" dir="rtl">${Array.from({length:604},(_,i)=>`<div class="msl" data-p="${i+1}"><div class="mbox"></div></div>`).join('')}</div><div class="mmenu" id="mmenu"><div class="mloc" id="mloc"></div><a href="#mushaf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>الفهرس</a><a href="#mushaf/j"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v8h8"/></svg>الأجزاء</a><button onclick="mNight()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span id="mnt">ليلي</span></button><button onclick="mMark()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span id="mmkt">حفظ علامة</span></button><button onclick="mToMark()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/><path d="M9 10h6"/></svg>انتقال إلى العلامة</button><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</a></div></div>`;
+  document.body.classList.add('mfullon');const sc=document.getElementById('msc');sc.children[p-1].scrollIntoView({inline:'start',block:'nearest'});upd(p);mNightLbl();
+  sc.addEventListener('click',()=>document.getElementById('mmenu').classList.toggle('on'));
+  sc.addEventListener('scroll',()=>{document.getElementById('mmenu').classList.remove('on');clearTimeout(sc._t);sc._t=setTimeout(()=>{const np=Math.round(Math.abs(sc.scrollLeft)/sc.clientWidth)+1;if(np!==mp&&np>=1&&np<=604)upd(np)},80)},{passive:true})}
+function mNightLbl(){const f=document.getElementById('mfull');if(f)document.getElementById('mnt').textContent=f.classList.contains('night')?'نهاري':'ليلي'}
+window.mNight=()=>{const f=document.getElementById('mfull');f.classList.toggle('night');lsS('mq_night',f.classList.contains('night')?1:0);mNightLbl()};
+window.mToMark=()=>{const m=lsG('mq_marks',[]);if(!m.length){toast('لا توجد علامة محفوظة بعد');return}document.getElementById('mmenu').classList.remove('on');mGo(m[0])};
 addEventListener('resize',()=>{if(!document.getElementById('msc'))return;document.querySelectorAll('.msl .mbox[data-ok]').forEach(b=>fitBox(b,+b.parentNode.dataset.p));const sl=document.querySelector(`.msl[data-p="${mp}"]`);if(sl)sl.scrollIntoView({inline:'start',block:'nearest'})});
-addEventListener('hashchange',()=>{if(!location.hash.startsWith('#mushaf/'))document.body.classList.remove('mfullon')});
+addEventListener('hashchange',()=>{if(!/^#mushaf\/\d/.test(location.hash))document.body.classList.remove('mfullon')});
 addEventListener('keydown',e=>{if(!location.hash.startsWith('#mushaf/'))return;if(e.key==='ArrowLeft')mGo(mp+1);if(e.key==='ArrowRight')mGo(mp-1)});
 /* English */
 let eo=null;
@@ -93,5 +112,5 @@ async function eSurah(app,s,a){await getEN();s=Math.max(1,Math.min(114,s|0||1));
   if(a>1){const el=document.getElementById('ea'+a);if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),50)}else window.scrollTo(0,0);
   if(eo)eo.disconnect();eo=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting)lsS('eq_last',{s:s,a:+x.target.dataset.a})})},{rootMargin:'0px 0px -70% 0px'});document.querySelectorAll('.ea').forEach(x=>eo.observe(x))}
 window.mushafRoute=function(app,hash){if(!hash.startsWith('mushaf/'))document.body.classList.remove('mfullon');if(eo&&!hash.startsWith('emushaf/')){eo.disconnect();eo=null}if(!hash.startsWith('mushaf/'))mp=null;
-  const q=hash.split('/');if(q[0]==='mushaf'){if(q[1])mPage(app,+q[1]);else mIndex(app)}else{if(q[1])eSurah(app,+q[1],+(q[2]||1));else eIndex(app)}};
+  const q=hash.split('/');if(q[0]==='mushaf'){if(q[1]&&q[1]!=='j')mPage(app,+q[1]);else mIndex(app,q[1]==='j')}else{if(q[1])eSurah(app,+q[1],+(q[2]||1));else eIndex(app)}};
 })();
