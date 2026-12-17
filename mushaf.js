@@ -64,8 +64,8 @@ body.mfullon .moon,body.mfullon #player{display:none!important}
 .mfull .mtop span{color:var(--ink);font:600 14px Tajawal,sans-serif;opacity:.85}
 .msl{padding:0 0 env(safe-area-inset-bottom)}
 .msl .mbox{margin:0;border:0;border-radius:0;box-shadow:none;background:var(--pp);color:var(--ink);padding:16px 20px}
-.msl .ml{-webkit-text-stroke:.024em currentColor}
-.mfull.night .msl .ml{-webkit-text-stroke:.016em currentColor}
+.msl .ml,.msl .mb{-webkit-text-stroke:.042em currentColor;paint-order:stroke fill}
+.mfull.night .msl .ml{-webkit-text-stroke:.03em currentColor;paint-order:stroke fill}
 .msl .mbox.big{display:block;overflow-y:auto;overscroll-behavior:contain;padding:10px 12px 40px}
 .mbox.big .mpg{display:block;text-align:justify;line-height:2.15}
 .mbox.big .ml{display:inline;white-space:normal}
