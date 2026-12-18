@@ -1,7 +1,7 @@
 /* تحميل ومشاركة الملفات — راحة اليقين */
 (function(){
-const TE={prep:'Preparing the file…',ready:'✓ File ready — tap here to share',fail:'Could not prepare the file, please try again',nos:'Sharing files is not supported on this device — please use Download',dl:'Download',sh:'Share (WhatsApp…)',started:'Downloading… you will find it in your Downloads',cancel:'Cancel'};
-const TA={prep:'جارٍ تجهيز الملف…',ready:'✓ الملف جاهز — اضغط هنا للمشاركة',fail:'تعذّر تجهيز الملف، حاول مرة أخرى',nos:'مشاركة الملفات غير متاحة على هذا الجهاز — استخدم التحميل',dl:'تحميل',sh:'مشاركة (واتساب…)',started:'جارٍ التحميل… ستجده في «التنزيلات» على جهازك',cancel:'إلغاء'};
+const TE={prep:'Preparing the file…',ready:'✓ File ready — tap here to share',fail:'Could not prepare the file, please try again',nos:'Sharing files is not supported on this device — please use Download',dl:'Download',sh:'Share (WhatsApp…)',started:'Downloading… you will find it in your Downloads',cancel:'Cancel',saving:'Saving inside the app…',saved:'✓ Saved — it now works without internet'};
+const TA={prep:'جارٍ تجهيز الملف…',ready:'✓ الملف جاهز — اضغط هنا للمشاركة',fail:'تعذّر تجهيز الملف، حاول مرة أخرى',nos:'مشاركة الملفات غير متاحة على هذا الجهاز — استخدم التحميل',dl:'تحميل',sh:'مشاركة (واتساب…)',started:'جارٍ التحميل… ستجده في «التنزيلات» على جهازك',cancel:'إلغاء',saving:'جارٍ الحفظ داخل التطبيق…',saved:'✓ تم الحفظ — يعمل الآن بدون إنترنت'};
 const isEN=()=>document.documentElement.lang==='en'||/^#(en|equran|emushaf|eadhkar)(\/|$)/.test(location.hash);
 let T=TA,EN=false;const L=()=>{EN=isEN();T=EN?TE:TA};
 function msg(m){if(typeof toast==='function')toast(m);else if(typeof pmsg==='function')pmsg(m);else alert(m)}
@@ -27,7 +27,10 @@ window.rShareFail=()=>{window._shWait=false;L();msg(T.fail)};
 window.rShareDone=()=>{window._shWait=false};
 window.rShareProg=p=>progMsg(p);
 window.rPrefetch=(u,name)=>{try{if(window.RahaApp){if(RahaApp.prefetch)RahaApp.prefetch(new URL(u,location.href).href,name);return}const c=navigator.connection;if(c&&(c.type==='wifi'||c.type==='ethernet')&&!c.saveData)getBlob(u).catch(()=>{})}catch(e){}};
-window.rDownload=function(u,name){L();if(window.RahaApp){RahaApp.download(new URL(u,location.href).href,name,mimeOf(name));msg(T.started);return}const a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();msg(T.started)};
+window.rSaveProg=p=>{L();msg(T.saving.replace('…','')+' '+arP(p)+' …')};
+window.rSaveDone=()=>{L();msg(T.saved);if(window.markSaved)markSaved()};
+window.rSaveFail=()=>{L();msg(T.fail)};
+window.rDownload=function(u,name){L();const ab=new URL(u,location.href).href;if(window.RahaApp&&RahaApp.save&&/\/rahat-alyaqeen-quran\//.test(ab)){msg(T.saving);RahaApp.save(ab,name);return}if(window.RahaApp){RahaApp.download(new URL(u,location.href).href,name,mimeOf(name));msg(T.started);return}const a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();msg(T.started)};
 window.rShare=async function(u,name,type,title){L();if(window.RahaApp){window._shWait=true;msg(T.prep);RahaApp.share(new URL(u,location.href).href,name,type||mimeOf(name));return}const p=getBlob(u);
   const quick=await Promise.race([p.catch(()=>null),new Promise(r=>setTimeout(()=>r(null),2500))]);
   if(quick){await doShare(quick,name,type,title);return}
