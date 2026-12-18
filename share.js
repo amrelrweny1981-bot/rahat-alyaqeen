@@ -30,7 +30,7 @@ window.rPrefetch=(u,name)=>{try{if(window.RahaApp){if(RahaApp.prefetch)RahaApp.p
 window.rSaveProg=p=>{L();msg(T.saving.replace('…','')+' '+arP(p)+' …')};
 window.rSaveDone=()=>{L();msg(T.saved);if(window.markSaved)markSaved()};
 window.rSaveFail=()=>{L();msg(T.fail)};
-window.rDownload=function(u,name){L();const ab=new URL(u,location.href).href;if(window.RahaApp&&RahaApp.save&&/\/rahat-alyaqeen-quran\//.test(ab)){msg(T.saving);RahaApp.save(ab,name);return}if(window.RahaApp){RahaApp.download(new URL(u,location.href).href,name,mimeOf(name));msg(T.started);return}const a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();msg(T.started)};
+window.rDownload=function(u,name){L();const ab=new URL(u,location.href).href;if(window.RahaApp&&RahaApp.save&&(/\/rahat-alyaqeen-quran\//.test(ab)||(/\/a\/r\//.test(ab)&&RahaApp.bundled&&!RahaApp.bundled(ab)))){msg(T.saving);RahaApp.save(ab,name);return}if(window.RahaApp){RahaApp.download(new URL(u,location.href).href,name,mimeOf(name));msg(T.started);return}const a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();msg(T.started)};
 window.rShare=async function(u,name,type,title){L();if(window.RahaApp){window._shWait=true;msg(T.prep);RahaApp.share(new URL(u,location.href).href,name,type||mimeOf(name));return}const p=getBlob(u);
   const quick=await Promise.race([p.catch(()=>null),new Promise(r=>setTimeout(()=>r(null),2500))]);
   if(quick){await doShare(quick,name,type,title);return}
