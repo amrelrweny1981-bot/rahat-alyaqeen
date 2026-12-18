@@ -62,7 +62,7 @@ body.mfullon .moon,body.mfullon #player{display:none!important}
 .mfull.night{--pp:#000;--ink:#ECE6D6;--rd:#45C6F0;--bd:#C9A24A}
 .mfull .mtop{background:var(--pp);border-bottom:1px solid rgba(140,106,31,.35);padding:calc(4px + env(safe-area-inset-top)) 12px 4px;justify-content:space-between;min-height:40px}
 .mfull .mtop b{color:var(--ink);font:700 17px Amiri,serif}
-.mfull .mtop span{color:var(--ink);font:600 14px Tajawal,sans-serif;opacity:.85}
+.mfull .mtop span{color:var(--ink);font:600 13.5px Tajawal,sans-serif;opacity:.85;white-space:pre}
 .msl{padding:0 0 env(safe-area-inset-bottom)}
 .msl .mbox{margin:0;border:0;border-radius:0;box-shadow:none;background:var(--pp);color:var(--ink);padding:16px 20px}
 .msl .ml,.msl .mb{-webkit-text-stroke:.042em currentColor;paint-order:stroke fill}
@@ -102,7 +102,7 @@ window.mSheet=k=>{const f=document.getElementById('mfull');document.getElementBy
   d.addEventListener('click',e=>{const b=e.target.closest('button');d.remove();if(b){const p=+b.dataset.p;const sl=document.querySelector(`.msl[data-p="${p}"]`);if(sl)sl.scrollIntoView({inline:'start',block:'nearest'});upd(p)}});f.appendChild(d)};
 async function drawSlide(p){if(p<1||p>604)return;const box=document.querySelector(`.msl[data-p="${p}"] .mbox`);if(!box||box.dataset.ok)return;box.dataset.ok=1;await font(p);if(!box.isConnected)return;box.innerHTML=pageHTML(p);fitBox(box,p)}
 function upd(p){mp=p;lsS('mq_last',p);history.replaceState(null,'','#mushaf/'+p);
-  const a=document.getElementById('msur');if(!a)return;a.textContent='سورة '+SN(surOf(p));const qq=M.q?M.q[p-1]:null,qn=qq?(qq[1]||qq[0]):0;document.getElementById('mjz').textContent='الجزء '+arN(juzOf(p))+(qn?' • '+hzT(qn):'')+' • '+arN(p);
+  const a=document.getElementById('msur');if(!a)return;a.textContent='سورة '+SN(surOf(p));const qq=M.q?M.q[p-1]:null,qn=qq?(qq[1]||qq[0]):0;document.getElementById('mjz').textContent='الجزء '+arN(juzOf(p))+(qn?'  |  '+hzT(qn):'')+'  |  صفحة '+arN(p);
   if(qq&&qq[1]){const b=document.getElementById('mhzb');if(b){b.textContent=hzT(qq[1]);b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}}
   document.getElementById('mloc').textContent='سورة '+SN(surOf(p))+' — الجزء '+arN(juzOf(p))+' — صفحة '+arN(p);document.getElementById('mmkt').textContent=lsG('mq_marks',[]).includes(p)?'إزالة العلامة':'حفظ علامة';[p,p+1,p-1,p+2].forEach(drawSlide)}
 window.mGo=p=>{if(p<1||p>604)return;const sl=document.querySelector(`.msl[data-p="${p}"]`);if(sl){sl.scrollIntoView({behavior:Math.abs(p-mp)>1?'instant':'smooth',inline:'start',block:'nearest'});if(Math.abs(p-mp)>1)upd(p)}else location.hash='mushaf/'+p};
