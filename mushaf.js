@@ -86,7 +86,7 @@ body.mfullon .moon,body.mfullon #player{display:none!important}
 .mmenu svg{width:22px;height:22px;flex:none}
 .mhzb{position:absolute;top:28%;left:50%;transform:translate(-50%,-50%);z-index:6;background:rgba(20,22,28,.88);color:#F2D38A;font:700 22px Tajawal,sans-serif;padding:14px 26px;border-radius:16px;border:1px solid #F2D38A66;opacity:0;pointer-events:none}
 .mhzb.on{animation:hzf 1.8s ease forwards}@keyframes hzf{0%{opacity:0}12%{opacity:1}75%{opacity:1}100%{opacity:0}}.mfull .mtop a.mhm{background:transparent;border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:20px}`;
-document.head.appendChild(st);
+st.textContent+='.mfull,.mfull *,.mpg,.mpg *{-webkit-text-size-adjust:none!important;text-size-adjust:none!important}';document.head.appendChild(st);
 
 function pageHTML(p){return `<div class="mpg${p<=2?' mc':''}" style="font-family:QP${p},serif">`+M.p[p-1].map(l=>l[0]==='h'?`<div class="mh">سورة ${E(SN(l[1]))}</div>`:l[0]==='b'?`<div class="mb">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>`:`<div class="ml">${l[1].split(' ').map(w=>w[0]==='\u0001'?`<span class="r">${E(w.slice(1))}</span>`:`<span>${E(w)}</span>`).join(' ')}</div>`).join('')+'</div>'}
 function fitBox(box,p){const W=box.clientWidth-40,H=box.clientHeight-36;
@@ -94,7 +94,7 @@ function fitBox(box,p){const W=box.clientWidth-40,H=box.clientHeight-36;
   M.p[p-1].forEach(l=>{if(l[0]==='t'){t.textContent=l[1].replace(/\u0001/g,'');mx=Math.max(mx,t.getBoundingClientRect().width)}});t.remove();
   const n=M.p[p-1].length;let fs=mx?W/mx*100*(p<=2?.7:.9):24;fs=Math.min(fs,H/n/1.38,60);box.dataset.fs=fs;zoomBox(box)}
 let Z=1;
-function zoomBox(b){if(!b.firstElementChild||!b.dataset.fs)return;const fs=+b.dataset.fs||24,big=Z>1.01;b.classList.toggle('big',big);b.firstElementChild.style.fontSize=(big?fs*Z:fs)+'px'}
+function zoomBox(b){if(!b.firstElementChild||!b.dataset.fs)return;const fs=+b.dataset.fs||24,big=Z>1.01;b.classList.toggle('big',big);b.firstElementChild.style.fontSize=(big?fs*Z:fs)+'px';if(!big&&!b.dataset.fx){let f=fs,k=0;const g=b.firstElementChild;const ov=()=>{if(g.offsetHeight>b.clientHeight-20)return true;const br=b.getBoundingClientRect(),R=document.createRange();return [...g.children].some(l=>{R.selectNodeContents(l);const r=R.getBoundingClientRect();const VW=Math.min(br.width,(b.closest('.msl')||b).clientWidth||9e9,innerWidth);return r.width>VW-8||r.height>l.clientHeight*1.6+4})};while(k++<10&&b.clientHeight>100&&ov()){f*=.88;g.style.fontSize=f+'px'}if(f!==fs){b.dataset.fs=f;b.dataset.fx=1}}}
 function applyZ(all){const l=document.getElementById('mzl');if(l)l.textContent=arN(Math.round(Z*100))+'٪';document.querySelectorAll(all?'.msl .mbox[data-ok]':`.msl[data-p="${mp}"] .mbox[data-ok]`).forEach(zoomBox)}
 window.mZoom=d=>{Z=Math.round(Math.max(1,Math.min(4,Z+d*.25))*100)/100;lsS('mq_zoom',Z);applyZ(1);const sl=document.querySelector(`.msl[data-p="${mp}"]`);if(sl)sl.scrollIntoView({inline:'start',block:'nearest'})};
 window.mSheet=k=>{const f=document.getElementById('mfull');document.getElementById('mmenu').classList.remove('on');const d=document.createElement('div');d.className='msheet';
