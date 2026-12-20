@@ -11,7 +11,7 @@ function progMsg(p){if(window._shWait||window._shWaitWeb){L();msg(T.prep.replace
 async function fetchProg(u){const r=await fetch(u);if(!r.ok)throw 0;const tot=+r.headers.get('content-length')||0;if(!r.body||!tot)return r.blob();
   const rd=r.body.getReader();const parts=[];let got=0,last=-1;for(;;){const x=await rd.read();if(x.done)break;parts.push(x.value);got+=x.value.length;const p=Math.floor(got*100/tot);if(Math.floor(p/5)!==last){last=Math.floor(p/5);progMsg(p)}}
   return new Blob(parts,{type:r.headers.get('content-type')||''})}
-const CN='raha-share-v1';
+const CN='raha-share-v2';try{caches.delete('raha-share-v1')}catch(e){}
 const getBlob=u=>bc[u]||(bc[u]=(async()=>{const a=new URL(u,location.href).href;
   try{const c=await caches.open(CN);const m=await c.match(a);if(m)return await m.blob()}catch(e){}
   const bl=await fetchProg(a);
