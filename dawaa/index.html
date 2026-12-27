@@ -82,7 +82,8 @@ const LS={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const URL_A=id=>'https://audio.islamweb.net/audio/download/'+id;
-const SCH={q:{n:'الإمام ابن قيّم الجوزية',a:'ق',d:'ت ٧٥١هـ — الداء والدواء • زاد المعاد • مدارج السالكين'},t:{n:'شيخ الإسلام ابن تيمية',a:'ت',d:'ت ٧٢٨هـ — العبودية • الواسطية • الجواب الصحيح'}};
+const SCH={hd:{n:'كتب الحديث',a:'📜',d:'البخاري • مسلم • السنن • رياض الصالحين'},sh:{n:'شروح الحديث',a:'📖',d:'فتح الباري • شرح النووي على مسلم'},tf:{n:'كتب التفسير',a:'﴿﴾',d:'ابن كثير • السعدي • الطبري • القرطبي'},sr:{n:'السيرة النبوية',a:'🕌',d:'ابن هشام • الشمائل • زاد المعاد'},q:{n:'الإمام ابن قيّم الجوزية',a:'ق',d:'ت ٧٥١هـ — الداء والدواء • مدارج السالكين'},t:{n:'شيخ الإسلام ابن تيمية',a:'ت',d:'ت ٧٢٨هـ — العبودية • الجواب الصحيح'}};
+const inC=(b,k)=>(b.c||[b.s]).includes(k);
 let BOOKS=null;
 async function books(){if(!BOOKS)BOOKS=await (await fetch('books/index.json')).json();return BOOKS}
 const hdr=(t,s,back)=>`<div class="top"><span class="moon">☾</span><div><h1>${t}</h1>${s?`<div class="sub">${s}</div>`:''}</div>${back!==false?`<button class="bk" onclick="goBack()" aria-label="رجوع">›</button>`:''}</div>`;
@@ -108,7 +109,7 @@ function resume(){const L=LS.g('dq_last');if(!L)return;const s=SH.find(x=>x.id==
 function home(){const L=LS.g('dq_last'),R=LS.g('dq_read');
  app.innerHTML=`<div class="bism">بسم الله الرحمن الرحيم</div>
  <a class="hbig" href="#lessons"><div class="ic">🎧</div><div><b>دروس الدعاة</b><small>دروس ومحاضرات زمان الجميل</small></div></a>
- <a class="hbig" href="#books"><div class="ic">📚</div><div><b>كتب أهل العلم</b><small>ابن القيم • ابن تيمية</small></div></a>
+ <a class="hbig" href="#books"><div class="ic">📚</div><div><b>كتب أهل العلم</b><small>الحديث • التفسير • السيرة • ابن القيم • ابن تيمية</small></div></a>
  <div class="title">دواء القلوب</div><div class="sub" style="text-align:center">صدقة جارية</div>
  <div class="mini">
   <a class="mcard" href="javascript:resume()"><div class="ic">▶</div><span>أكمل الاستماع</span><em>${L?esc(L.t):'لم تستمع بعد'}</em></a>
@@ -121,10 +122,10 @@ function sheikh(id){const s=SH.find(x=>x.id==id);if(!s)return lessons();
 function group(id,gi){const s=SH.find(x=>x.id==id),g=s&&s.g[gi];if(!g)return lessons();
  const cur=Q.sid==id&&Q.gi==gi;
  app.innerHTML=hdr(g[0],s.n+' — '+ar(g[1].length)+' درس')+g[1].map((t,i)=>{const on=cur&&Q.i==i;return `<button class="row${on?' on':''}" onclick="playList('${id}',${gi},${i})"><span class="pl">${on&&!aud.paused?'❚❚':'▶'}</span><div><b style="font-size:17px">${esc(t[1])}</b>${on?'<small>'+(aud.paused?'متوقف':'جارٍ التشغيل')+'</small>':''}</div></button>`}).join('')}
-async function bookHome(){app.innerHTML=hdr('كتب أهل العلم','اختر العالِم');const B=await books();
- app.innerHTML+=Object.entries(SCH).map(([k,s])=>`<a class="row" href="#sch/${k}"><div class="av">${s.a}</div><div><b>${s.n}</b><small>${s.d} • ${ar(B.filter(b=>b.s==k).length)} كتابًا</small></div><span class="ch">‹</span></a>`).join('')+`<div class="note">علماء آخرون يُضافون قريبًا بإذن الله</div>`}
-async function scholar(k){const s=SCH[k];const B=(await books()).filter(b=>b.s==k);
- app.innerHTML=hdr(s.n,'كتبه — '+ar(B.length)+' كتابًا')+B.map((b,i)=>`<a class="row" href="#book/${b.id}"><div class="bkic">${ar(i+1)}</div><div><b>${b.t}</b><small>${b.d}</small></div><span class="ch">‹</span></a>`).join('')}
+async function bookHome(){app.innerHTML=hdr('كتب أهل العلم','الحديث • التفسير • السيرة • العلماء');const B=await books();
+ app.innerHTML+=Object.entries(SCH).map(([k,s])=>`<a class="row" href="#sch/${k}"><div class="av">${s.a}</div><div><b>${s.n}</b><small>${s.d} • ${ar(B.filter(b=>inC(b,k)).length)} كتابًا</small></div><span class="ch">‹</span></a>`).join('')+`<div class="note">يُضاف المزيد قريبًا بإذن الله</div>`}
+async function scholar(k){const s=SCH[k];const B=(await books()).filter(b=>inC(b,k));
+ app.innerHTML=hdr(s.n,ar(B.length)+' كتابًا')+B.map((b,i)=>`<a class="row" href="#book/${b.id}"><div class="bkic">${ar(i+1)}</div><div><b>${b.t}</b><small>${b.d}</small></div><span class="ch">‹</span></a>`).join('')}
 const TOC={};async function toc(id){if(!TOC[id])TOC[id]=await (await fetch('books/'+id+'/toc.json')).json();return TOC[id]}
 async function book(id){const b=(await books()).find(x=>x.id==id);if(!b)return bookHome();const T=await toc(id);const R=LS.g('dq_read');
  app.innerHTML=hdr(b.t,b.d+' — '+ar(T.length)+' فصلًا')+(R&&R.b==id?`<a class="row on" href="#read/${id}/${R.c}"><span class="pl">📖</span><div><b>أكمل من حيث توقفت</b><small>${esc(R.ct||'')}</small></div></a>`:'')+
