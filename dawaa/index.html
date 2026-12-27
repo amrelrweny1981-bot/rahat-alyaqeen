@@ -89,18 +89,23 @@ async function books(){if(!BOOKS)BOOKS=await (await fetch('books/index.json')).j
 const hdr=(t,s,back)=>`<div class="top"><span class="moon">☾</span><div><h1>${t}</h1>${s?`<div class="sub">${s}</div>`:''}</div>${back!==false?`<button class="bk" onclick="goBack()" aria-label="رجوع">›</button>`:''}</div>`;
 function goBack(){if(history.length>1)history.back();else location.hash=''}
 /* ---------- player ---------- */
-let Q={list:[],i:0,sh:'',g:''};
+let Q={list:[],i:0,sh:'',g:''},WANT=false,ERR=false;
 function playList(sid,gi,i){const s=SH.find(x=>x.id==sid),g=s.g[gi];Q={list:g[1],i,sid,gi,sh:s.n,g:g[0]};start(0)}
-function start(pos){const t=Q.list[Q.i];aud.src=URL_A(t[0]);aud.currentTime=0;
+function start(pos){const t=Q.list[Q.i];WANT=true;ERR=false;aud.src=URL_A(t[0])+(pos?'':'');aud.load();
  if(pos){aud.addEventListener('loadedmetadata',function f(){aud.currentTime=pos;aud.removeEventListener('loadedmetadata',f)})}
  aud.play().catch(()=>{});$('#player').classList.add('show');ui();save();render()}
 function save(){const t=Q.list[Q.i];if(!t)return;LS.s('dq_last',{sid:Q.sid,gi:Q.gi,i:Q.i,pos:Math.floor(aud.currentTime||0),t:t[1]})}
-function ui(){const t=Q.list[Q.i];if(!t)return;$('#pt').textContent=t[1];$('#ps').textContent=Q.sh+' — '+Q.g;$('#pp').textContent=aud.paused?'▶':'❚❚'}
+function ui(){const t=Q.list[Q.i];if(!t)return;$('#pt').textContent=t[1];$('#ps').textContent=(WANT&&aud.paused)||ERR?stat():Q.sh+' — '+Q.g;$('#pp').textContent=aud.paused&&!WANT?'▶':'❚❚'}
 const fmt=s=>{s=Math.floor(s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 aud.addEventListener('timeupdate',()=>{if(aud.duration){$('#sk').value=aud.currentTime/aud.duration*1000;$('#tm').textContent=fmt(aud.currentTime)+' / '+fmt(aud.duration)}if(Math.floor(aud.currentTime)%10==0)save()});
-['play','pause'].forEach(e=>aud.addEventListener(e,()=>{ui();render(true)}));
+['play','pause','playing','waiting'].forEach(e=>aud.addEventListener(e,()=>{ui();render(true)}));
+aud.addEventListener('canplay',()=>{if(WANT&&aud.paused)aud.play().catch(()=>{})});
+aud.addEventListener('playing',()=>{ERR=false});
+aud.addEventListener('pause',()=>{if(!aud.ended&&aud.readyState>2)WANT=false});
+aud.addEventListener('error',()=>{if(!aud.src)return;ERR=true;WANT=false;ui();render(true)});
+const stat=()=>ERR?'تعذّر التحميل — اضغط ▶ للمحاولة':(WANT&&(aud.paused||aud.readyState<3))?'جارٍ التحميل…':aud.paused?'متوقف':'جارٍ التشغيل';
 aud.addEventListener('ended',()=>{if(Q.i<Q.list.length-1){Q.i++;start(0)}else ui()});
-$('#pp').onclick=()=>{if(!aud.src){const L=LS.g('dq_last');if(L)resume();return}aud.paused?aud.play():aud.pause()};
+$('#pp').onclick=()=>{if(!aud.src){const L=LS.g('dq_last');if(L)resume();return}if(ERR){start(Math.floor(aud.currentTime||0));return}if(aud.paused){WANT=true;aud.play().catch(()=>{});ui()}else{WANT=false;aud.pause()}};
 $('#pnx').onclick=()=>{if(Q.i<Q.list.length-1){Q.i++;start(0)}};
 $('#px').onclick=()=>{save();aud.pause();$('#player').classList.remove('show');render()};
 $('#sk').oninput=e=>{if(aud.duration)aud.currentTime=e.target.value/1000*aud.duration};
@@ -121,7 +126,7 @@ function sheikh(id){const s=SH.find(x=>x.id==id);if(!s)return lessons();
  app.innerHTML=hdr(s.n,s.d)+s.g.map((g,gi)=>`<a class="row" href="#g/${id}/${gi}"><div class="fold">📁</div><div><b>${g[0]}</b><small>${ar(g[1].length)} ${g[1].length>10?'درسًا':'دروس'}</small></div><span class="ch">‹</span></a>`).join('')}
 function group(id,gi){const s=SH.find(x=>x.id==id),g=s&&s.g[gi];if(!g)return lessons();
  const cur=Q.sid==id&&Q.gi==gi;
- app.innerHTML=hdr(g[0],s.n+' — '+ar(g[1].length)+' درس')+g[1].map((t,i)=>{const on=cur&&Q.i==i;return `<button class="row${on?' on':''}" onclick="playList('${id}',${gi},${i})"><span class="pl">${on&&!aud.paused?'❚❚':'▶'}</span><div><b style="font-size:17px">${esc(t[1])}</b>${on?'<small>'+(aud.paused?'متوقف':'جارٍ التشغيل')+'</small>':''}</div></button>`}).join('')}
+ app.innerHTML=hdr(g[0],s.n+' — '+ar(g[1].length)+' درس')+g[1].map((t,i)=>{const on=cur&&Q.i==i;return `<button class="row${on?' on':''}" onclick="playList('${id}',${gi},${i})"><span class="pl">${on&&(!aud.paused||WANT)?'❚❚':'▶'}</span><div><b style="font-size:17px">${esc(t[1])}</b>${on?'<small>'+stat()+'</small>':''}</div></button>`}).join('')}
 async function bookHome(){app.innerHTML=hdr('كتب أهل العلم','الحديث • التفسير • السيرة • العلماء');const B=await books();
  app.innerHTML+=Object.entries(SCH).map(([k,s])=>`<a class="row" href="#sch/${k}"><div class="av">${s.a}</div><div><b>${s.n}</b><small>${s.d} • ${ar(B.filter(b=>inC(b,k)).length)} كتابًا</small></div><span class="ch">‹</span></a>`).join('')+`<div class="note">يُضاف المزيد قريبًا بإذن الله</div>`}
 async function scholar(k){const s=SCH[k];const B=(await books()).filter(b=>inC(b,k));
