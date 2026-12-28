@@ -96,25 +96,27 @@ async function books(){if(!BOOKS)BOOKS=await (await fetch('books/index.json')).j
 const hdr=(t,s,back)=>`<div class="top"><span class="moon">☾</span><div><h1>${t}</h1>${s?`<div class="sub">${s}</div>`:''}</div>${back!==false?`<button class="bk" onclick="goBack()" aria-label="رجوع">›</button>`:''}</div>`;
 function goBack(){if(history.length>1)history.back();else location.hash=''}
 /* ---------- player ---------- */
-let Q={list:[],i:0,sh:'',g:''},WANT=false,ERR=false;
+let Q={list:[],i:0,sh:'',g:''},WANT=false,ERR=false,LP=0,RT=0,RTT=null,RECON=false;
 function playList(sid,gi,i){const s=SH.find(x=>x.id==sid),g=s.g[gi];Q={list:g[1],i,sid,gi,sh:s.n,g:g[0]};start(0)}
-function start(pos){const t=Q.list[Q.i];WANT=true;ERR=false;aud.src=SRC(t[0]);aud.load();
+function start(pos,keep){const t=Q.list[Q.i];WANT=true;ERR=false;LP=pos||0;clearTimeout(RTT);if(!keep){RT=0;RECON=false}aud.src=SRC(t[0]);aud.load();
  if(pos){aud.addEventListener('loadedmetadata',function f(){aud.currentTime=pos;aud.removeEventListener('loadedmetadata',f)})}
  aud.play().catch(()=>{});$('#player').classList.add('show');ui();save();render()}
-function save(){const t=Q.list[Q.i];if(!t)return;if(Q.book){if(Q.whole)LS.s('dq_ba_'+Q.book,{i:Q.i,pos:Math.floor(aud.currentTime||0)});return}LS.s('dq_last',{sid:Q.sid,gi:Q.gi,i:Q.i,pos:Math.floor(aud.currentTime||0),t:t[1]})}
+function save(){const t=Q.list[Q.i];if(!t)return;if(Q.book){if(Q.whole)LS.s('dq_ba_'+Q.book,{i:Q.i,pos:Math.floor(aud.currentTime||LP||0)});return}LS.s('dq_last',{sid:Q.sid,gi:Q.gi,i:Q.i,pos:Math.floor(aud.currentTime||LP||0),t:t[1]})}
 function ui(){const t=Q.list[Q.i];if(!t)return;$('#pt').textContent=t[1];$('#ps').textContent=(WANT&&aud.paused)||ERR?stat():Q.sh+' — '+Q.g;$('#pp').textContent=aud.paused&&!WANT?'▶':'❚❚'}
 const fmt=s=>{s=Math.floor(s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
-aud.addEventListener('timeupdate',()=>{if(aud.duration){$('#sk').value=aud.currentTime/aud.duration*1000;$('#tm').textContent=fmt(aud.currentTime)+' / '+fmt(aud.duration)}if(Math.floor(aud.currentTime)%10==0)save()});
+aud.addEventListener('timeupdate',()=>{if(aud.currentTime>1)LP=aud.currentTime;if(aud.duration){$('#sk').value=aud.currentTime/aud.duration*1000;$('#tm').textContent=fmt(aud.currentTime)+' / '+fmt(aud.duration)}if(Math.floor(aud.currentTime)%10==0)save()});
 ['play','pause','playing','waiting'].forEach(e=>aud.addEventListener(e,()=>{ui();render(true)}));
 aud.addEventListener('canplay',()=>{if(WANT&&aud.paused)aud.play().catch(()=>{})});
-aud.addEventListener('playing',()=>{ERR=false;window.SKP=0});
+aud.addEventListener('playing',()=>{ERR=false;RT=0;RECON=false;window.SKP=0});
 aud.addEventListener('pause',()=>{if(!aud.ended&&aud.readyState>2)WANT=false});
-aud.addEventListener('error',()=>{if(!aud.src)return;if(Q.book&&Q.u===URL_B&&Q.i<Q.list.length-1&&(window.SKP=(window.SKP||0)+1)<=2){Q.i++;start(0);return}ERR=true;WANT=false;ui();render(true)});
-const stat=()=>ERR?'تعذّر التحميل — اضغط ▶ للمحاولة':(WANT&&(aud.paused||aud.readyState<3))?'جارٍ التحميل…'+(DLP>0&&DLP<100?' '+ar(DLP)+'٪':''):aud.paused?'متوقف':'جارٍ التشغيل';
+aud.addEventListener('error',()=>{if(!aud.src)return;if(Q.book&&Q.u===URL_B&&Q.i<Q.list.length-1&&(window.SKP=(window.SKP||0)+1)<=2){Q.i++;start(0);return}retry()});
+const RD=[2,4,7,12,20,30,45];
+function retry(){clearTimeout(RTT);const go=()=>{if(!WANT&&!RECON)return;start(Math.floor(LP),true)};if(RT<RD.length){RECON=true;WANT=true;const d=RD[RT++]*1000;ui();render(true);if(navigator.onLine===false){const f=()=>{window.removeEventListener('online',f);clearTimeout(RTT);RTT=setTimeout(go,1500)};window.addEventListener('online',f);RTT=setTimeout(go,d*3)}else RTT=setTimeout(go,d);return}RECON=false;ERR=true;WANT=false;ui();render(true)}
+const stat=()=>ERR?'تعذّر التحميل — اضغط ▶ للمحاولة':RECON&&(aud.paused||aud.readyState<3)?(navigator.onLine===false?'النت مقطوع — هيكمّل لوحده أول ما يرجع':'النت ضعيف — جارٍ إعادة المحاولة…'):(WANT&&(aud.paused||aud.readyState<3))?'جارٍ التحميل…'+(DLP>0&&DLP<100?' '+ar(DLP)+'٪':''):aud.paused?'متوقف':'جارٍ التشغيل';
 aud.addEventListener('ended',()=>{if(Q.i<Q.list.length-1){Q.i++;start(0)}else if(Q.book&&Q.next!=null){AUTO={b:Q.book,c:Q.next};location.hash='#read/'+Q.book+'/'+Q.next}else ui()});
-$('#pp').onclick=()=>{if(!aud.src){const L=LS.g('dq_last');if(L)resume();return}if(ERR){start(Math.floor(aud.currentTime||0));return}if(aud.paused){WANT=true;aud.play().catch(()=>{});ui()}else{WANT=false;aud.pause()}};
+$('#pp').onclick=()=>{if(!aud.src){const L=LS.g('dq_last');if(L)resume();return}if(ERR||RECON){start(Math.floor(LP||0));return}if(aud.paused){WANT=true;aud.play().catch(()=>{});ui()}else{WANT=false;aud.pause()}};
 $('#pnx').onclick=()=>{if(Q.i<Q.list.length-1){Q.i++;start(0)}};
-$('#px').onclick=()=>{save();aud.pause();$('#player').classList.remove('show');render()};
+$('#px').onclick=()=>{clearTimeout(RTT);RECON=false;WANT=false;save();aud.pause();$('#player').classList.remove('show');render()};
 $('#sk').oninput=e=>{if(aud.duration)aud.currentTime=e.target.value/1000*aud.duration};
 function resume(){const L=LS.g('dq_last');if(!L)return;const s=SH.find(x=>x.id==L.sid);if(!s)return;Q={list:s.g[L.gi][1],i:L.i,sid:L.sid,gi:L.gi,sh:s.n,g:s.g[L.gi][0]};start(L.pos||0)}
 
@@ -138,7 +140,7 @@ function unfit(){app.style.zoom=''}
 
 /* ---------- smooth playback: full download in app + stall recovery ---------- */
 let stT=null,DLP=-1;
-function reloadAt(){const t=aud.currentTime||0,id=(Q.list[Q.i]||[0])[0];if(!id)return;WANT=true;aud.src=SRC(id);aud.load();
+function reloadAt(){const t=aud.currentTime||LP||0,id=(Q.list[Q.i]||[0])[0];if(!id)return;WANT=true;aud.src=SRC(id);aud.load();
  aud.addEventListener('loadedmetadata',function f(){try{aud.currentTime=t}catch(e){}aud.removeEventListener('loadedmetadata',f)});aud.play().catch(()=>{})}
 function watch(){clearTimeout(stT);stT=setTimeout(()=>{if(WANT&&(aud.paused||aud.readyState<3))reloadAt()},9000)}
 aud.addEventListener('waiting',watch);aud.addEventListener('stalled',watch);
