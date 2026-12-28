@@ -49,6 +49,8 @@ h1{font-family:Amiri,serif;color:#F2D38A;font-size:28px;line-height:1.15}
 .rd p{margin-bottom:.8em}
 .rd h3{color:#F2D38A;font-size:1.05em;margin:1em 0 .4em;text-align:center}
 .rd .q{color:#F2D38A}
+.rd p.now{background:#E9C46A22;border-radius:10px;box-shadow:0 0 0 6px #E9C46A22}.rd.light p.now{background:#E9C46A44}
+.hp{float:right;margin:4px 0 0 8px;width:34px;height:34px;border-radius:50%;border:1px solid #E9C46A88;background:#E9C46A22;font-size:15px;line-height:1}
 .rbar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:8px 0;background:linear-gradient(#0f1538 80%,#0f153800)}
 .rbtn{border:1px solid #F2D38A55;background:#ffffff10;color:#F2D38A;border-radius:12px;padding:7px 12px;font-family:inherit;font-size:14px}
 .nav2{display:flex;gap:10px;margin:20px 0}.nav2 a{flex:1;text-align:center}
@@ -75,13 +77,18 @@ h1{font-family:Amiri,serif;color:#F2D38A;font-size:28px;line-height:1.15}
  <button class="pbt" id="px" aria-label="إغلاق">✕</button>
 </div></div>
 <audio id="aud" preload="auto"></audio>
-<script src="lessons.js"></script>
+<script src="lessons.js"></script><script src="muslim_au.js"></script>
 <script>
 const $=s=>document.querySelector(s), app=$('#app'), aud=$('#aud');
 const LS={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const URL_A=id=>'https://audio.islamweb.net/audio/download/'+id;
+const BUK_MAX=7189,URL_B=n=>n<=1998?'https://archive.org/download/ahadith_albokhari_7563hadith_mouhsine_maroc2015/'+String(n).padStart(4,'0')+'.mp3':'https://archive.org/download/ahadith_albokhari_7563hadith_mouhsine_maroc2014/'+n+'.mp3';
+const URL_M=f=>'https://archive.org/download/saheh-muslim-mp3/'+f;
+const SRC=id=>(Q.u||URL_A)(id);
+const nrm=s=>String(s).replace(/\s*\([٠-٩0-9]+\)\s*$/,'').replace(/[^\u0621-\u064A]/g,'');
+function muslimFile(title){const M=window.MUSLIM_AU||{},k=nrm(title);for(const t in M)if(nrm(t)===k)return M[t];return null}
 const SCH={hd:{n:'كتب الحديث',a:'📜',d:'البخاري • مسلم • السنن • رياض الصالحين'},sh:{n:'شروح الحديث',a:'📖',d:'فتح الباري • شرح النووي على مسلم'},tf:{n:'كتب التفسير',a:'﴿﴾',d:'ابن كثير • السعدي • الطبري • القرطبي'},sr:{n:'السيرة النبوية',a:'🕌',d:'ابن هشام • الشمائل • زاد المعاد'},q:{n:'الإمام ابن قيّم الجوزية',a:'ق',d:'ت ٧٥١هـ — الداء والدواء • مدارج السالكين'},t:{n:'شيخ الإسلام ابن تيمية',a:'ت',d:'ت ٧٢٨هـ — العبودية • الجواب الصحيح'}};
 const inC=(b,k)=>(b.c||[b.s]).includes(k);
 let BOOKS=null;
@@ -91,20 +98,20 @@ function goBack(){if(history.length>1)history.back();else location.hash=''}
 /* ---------- player ---------- */
 let Q={list:[],i:0,sh:'',g:''},WANT=false,ERR=false;
 function playList(sid,gi,i){const s=SH.find(x=>x.id==sid),g=s.g[gi];Q={list:g[1],i,sid,gi,sh:s.n,g:g[0]};start(0)}
-function start(pos){const t=Q.list[Q.i];WANT=true;ERR=false;aud.src=URL_A(t[0])+(pos?'':'');aud.load();
+function start(pos){const t=Q.list[Q.i];WANT=true;ERR=false;aud.src=SRC(t[0]);aud.load();
  if(pos){aud.addEventListener('loadedmetadata',function f(){aud.currentTime=pos;aud.removeEventListener('loadedmetadata',f)})}
  aud.play().catch(()=>{});$('#player').classList.add('show');ui();save();render()}
-function save(){const t=Q.list[Q.i];if(!t)return;LS.s('dq_last',{sid:Q.sid,gi:Q.gi,i:Q.i,pos:Math.floor(aud.currentTime||0),t:t[1]})}
+function save(){const t=Q.list[Q.i];if(!t||Q.book)return;LS.s('dq_last',{sid:Q.sid,gi:Q.gi,i:Q.i,pos:Math.floor(aud.currentTime||0),t:t[1]})}
 function ui(){const t=Q.list[Q.i];if(!t)return;$('#pt').textContent=t[1];$('#ps').textContent=(WANT&&aud.paused)||ERR?stat():Q.sh+' — '+Q.g;$('#pp').textContent=aud.paused&&!WANT?'▶':'❚❚'}
 const fmt=s=>{s=Math.floor(s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 aud.addEventListener('timeupdate',()=>{if(aud.duration){$('#sk').value=aud.currentTime/aud.duration*1000;$('#tm').textContent=fmt(aud.currentTime)+' / '+fmt(aud.duration)}if(Math.floor(aud.currentTime)%10==0)save()});
 ['play','pause','playing','waiting'].forEach(e=>aud.addEventListener(e,()=>{ui();render(true)}));
 aud.addEventListener('canplay',()=>{if(WANT&&aud.paused)aud.play().catch(()=>{})});
-aud.addEventListener('playing',()=>{ERR=false});
+aud.addEventListener('playing',()=>{ERR=false;window.SKP=0});
 aud.addEventListener('pause',()=>{if(!aud.ended&&aud.readyState>2)WANT=false});
-aud.addEventListener('error',()=>{if(!aud.src)return;ERR=true;WANT=false;ui();render(true)});
+aud.addEventListener('error',()=>{if(!aud.src)return;if(Q.book&&Q.u===URL_B&&Q.i<Q.list.length-1&&(window.SKP=(window.SKP||0)+1)<=2){Q.i++;start(0);return}ERR=true;WANT=false;ui();render(true)});
 const stat=()=>ERR?'تعذّر التحميل — اضغط ▶ للمحاولة':(WANT&&(aud.paused||aud.readyState<3))?'جارٍ التحميل…'+(DLP>0&&DLP<100?' '+ar(DLP)+'٪':''):aud.paused?'متوقف':'جارٍ التشغيل';
-aud.addEventListener('ended',()=>{if(Q.i<Q.list.length-1){Q.i++;start(0)}else ui()});
+aud.addEventListener('ended',()=>{if(Q.i<Q.list.length-1){Q.i++;start(0)}else if(Q.book&&Q.next!=null){AUTO={b:Q.book,c:Q.next};location.hash='#read/'+Q.book+'/'+Q.next}else ui()});
 $('#pp').onclick=()=>{if(!aud.src){const L=LS.g('dq_last');if(L)resume();return}if(ERR){start(Math.floor(aud.currentTime||0));return}if(aud.paused){WANT=true;aud.play().catch(()=>{});ui()}else{WANT=false;aud.pause()}};
 $('#pnx').onclick=()=>{if(Q.i<Q.list.length-1){Q.i++;start(0)}};
 $('#px').onclick=()=>{save();aud.pause();$('#player').classList.remove('show');render()};
@@ -117,7 +124,7 @@ const AV=APP?(()=>{try{return APP.ver()}catch(e){return 0}})():0;
 let bgT=null,bgOn=false;
 function bg(on){if(!APP)return;clearTimeout(bgT);if(on){if(!bgOn){bgOn=true;try{APP.playing(true,(Q.list[Q.i]||[0,''])[1]+' — '+Q.sh)}catch(e){}}}
  else bgT=setTimeout(()=>{if(aud.paused){bgOn=false;try{APP.playing(false,'')}catch(e){}}},8000)}
-aud.addEventListener('playing',()=>{bg(true);if(APP&&AV==21){try{APP.prefetch(URL_A((Q.list[Q.i]||[0])[0]),(Q.list[Q.i]||[0,'درس'])[1]+'.mp3')}catch(e){}}});
+aud.addEventListener('playing',()=>{bg(true);if(APP&&AV==21){try{APP.prefetch(SRC((Q.list[Q.i]||[0])[0]),(Q.list[Q.i]||[0,'درس'])[1]+'.mp3')}catch(e){}}});
 aud.addEventListener('pause',()=>bg(false));aud.addEventListener('ended',()=>bg(false));
 function saved(id){if(!APP||AV<21)return false;try{return APP.has(URL_A(id))}catch(e){return false}}
 function keep(on){try{APP&&APP.keepOn(on)}catch(e){}try{if(on&&navigator.wakeLock&&!window._wl)navigator.wakeLock.request('screen').then(l=>{window._wl=l;l.addEventListener('release',()=>{window._wl=null})}).catch(()=>{});if(!on&&window._wl){window._wl.release();window._wl=null}}catch(e){}}
@@ -131,7 +138,7 @@ function unfit(){app.style.zoom=''}
 
 /* ---------- smooth playback: full download in app + stall recovery ---------- */
 let stT=null,DLP=-1;
-function reloadAt(){const t=aud.currentTime||0,id=(Q.list[Q.i]||[0])[0];if(!id)return;WANT=true;aud.src=URL_A(id);aud.load();
+function reloadAt(){const t=aud.currentTime||0,id=(Q.list[Q.i]||[0])[0];if(!id)return;WANT=true;aud.src=SRC(id);aud.load();
  aud.addEventListener('loadedmetadata',function f(){try{aud.currentTime=t}catch(e){}aud.removeEventListener('loadedmetadata',f)});aud.play().catch(()=>{})}
 function watch(){clearTimeout(stT);stT=setTimeout(()=>{if(WANT&&(aud.paused||aud.readyState<3))reloadAt()},9000)}
 aud.addEventListener('waiting',watch);aud.addEventListener('stalled',watch);
@@ -139,12 +146,19 @@ aud.addEventListener('playing',()=>{clearTimeout(stT)});
 window.rCacheProg=p=>{DLP=p;if(WANT&&aud.readyState<3)ui()};
 window.rCached=()=>{DLP=100;if(WANT&&(aud.paused||aud.readyState<3))reloadAt();render(true)};
 let CQ=null;
-function cacheNow(){if(!(APP&&AV>=22))return;const c=Q.list[Q.i];if(!c||CQ===c[0])return;try{if(APP.has(URL_A(c[0])))return;CQ=c[0];APP.cache(URL_A(c[0]),c[1]+'.mp3')}catch(e){}}
+function cacheNow(){if(!(APP&&AV>=22))return;const c=Q.list[Q.i];if(!c||CQ===c[0])return;try{if(APP.has(SRC(c[0])))return;CQ=c[0];APP.cache(SRC(c[0]),c[1]+'.mp3')}catch(e){}}
 const metered=()=>{try{return AV>=23?APP.metered():false}catch(e){return true}};
 aud.addEventListener('playing',()=>{if(!(APP&&AV>=22))return;DLP=-1;const n=Q.list[Q.i+1];
- if(!metered())cacheNow();try{if(n)APP.prefetch(URL_A(n[0]),n[1]+'.mp3')}catch(e){}});
+ if(!metered())cacheNow();try{if(n)APP.prefetch(SRC(n[0]),n[1]+'.mp3')}catch(e){}});
 aud.addEventListener('timeupdate',()=>{if(APP&&AV>=22&&aud.currentTime>120)cacheNow()});
 aud.addEventListener('waiting',()=>{if(aud.currentTime>1)cacheNow()});
+let AUTO=null;
+function mark(){document.querySelectorAll('.rd p.now').forEach(p=>p.classList.remove('now'));if(!Q.book||Q.u!==URL_B)return;const t=Q.list[Q.i];if(!t)return;const p=document.getElementById('h'+t[0]);if(p){p.classList.add('now');try{p.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){p.scrollIntoView()}}}
+aud.addEventListener('play',mark);
+function bookList(id,ci,c){if(id==='bukhari')return c.b.filter(x=>x[2]&&x[2]<=BUK_MAX).map(x=>[x[2],'حديث رقم '+ar(x[2])]);if(id==='muslim'){const f=muslimFile(c.h);return f?[[f,c.h.replace(/\s*\([٠-٩]+\)$/,'')]]:[]}return []}
+let CUR=null;
+function playBook(n){if(!CUR)return;const {id,ci,c,b,T}=CUR;const L=bookList(id,ci,c);if(!L.length)return;let i=0;if(n!=null){i=L.findIndex(x=>x[0]==n);if(i<0)i=0}
+ Q={list:L,i,u:id==='bukhari'?URL_B:URL_M,sh:b.t,g:c.h,book:id,next:(id==='bukhari'&&ci<T.length-1)?ci+1:null};start(0)}
 /* ---------- views ---------- */
 function home(){const L=LS.g('dq_last'),R=LS.g('dq_read');setTimeout(fitHome,30);
  app.innerHTML=`<div class="bism">بسم الله الرحمن الرحيم</div>
@@ -174,11 +188,12 @@ function ftoc(v){v=v.trim();document.querySelectorAll('#tl .row').forEach(r=>r.s
 const PART={};async function part(id,f){const k=id+'/'+f;if(!PART[k])PART[k]=await (await fetch('books/'+k+'.json')).json();return PART[k]}
 function fmtP(t){return esc(t).replace(/﴿([^﴾]*)﴾/g,'<span class="q">﴿$1﴾</span>')}
 async function read(id,ci){ci=+ci;const b=(await books()).find(x=>x.id==id);const T=await toc(id);const e=T[ci];if(!e)return book(id);
- const c=(await part(id,e[1]))[e[2]];const fs=LS.g('dq_fs',21),lt=LS.g('dq_lt',0);
+ const c=(await part(id,e[1]))[e[2]];const fs=LS.g('dq_fs',21),lt=LS.g('dq_lt',0);CUR={id,ci,c,b,T};const HA=bookList(id,ci,c).length>0;
  LS.s('dq_read',{b:id,c:ci,t:b.t,ct:e[0]});
  app.innerHTML=`<div class="rbar"><button class="bk" style="margin:0" onclick="location.hash='#book/${id}'" aria-label="الفهرس">›</button><div style="flex:1;min-width:0"><div style="font-family:Amiri,serif;color:#F2D38A;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${b.t}</div><div class="sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${ar(ci+1)} / ${ar(T.length)}</div></div><button class="rbtn" onclick="fsz(-1)">أ−</button><button class="rbtn" onclick="fsz(1)">أ+</button><button class="rbtn" onclick="lite()">${lt?'☾':'☀'}</button></div>
- <div class="rd${lt?' light':''}" style="--fs:${fs}px"><h3>${esc(c.h)}</h3>${c.b.map(x=>x[0]=='s'?`<h3>${esc(x[1])}</h3>`:`<p>${fmtP(x[1])}</p>`).join('')}</div>
- <div class="nav2">${ci>0?`<a class="rbtn" href="#read/${id}/${ci-1}">› السابق</a>`:''}<a class="rbtn" href="#book/${id}">الفهرس</a>${ci<T.length-1?`<a class="rbtn" href="#read/${id}/${ci+1}">التالي ‹</a>`:''}</div>`;scrollTo(0,0)}
+ ${HA?`<button class="row on" style="margin:8px 0 12px" onclick="playBook()"><span class="pl">🎧</span><div><b style="font-size:17px">${id==='bukhari'?'اقرأ واستمع — من أول هذا الكتاب':'استمع إلى هذا الكتاب كاملًا'}</b><small>${id==='bukhari'?'يُقرأ حديثًا حديثًا ويُظلَّل الحديث المقروء، واضغط 🎧 بجوار أي حديث لتبدأ منه':'تلاوة مسجلة للكتاب كاملًا'}</small></div></button>`:''}
+ <div class="rd${lt?' light':''}" style="--fs:${fs}px"><h3>${esc(c.h)}</h3>${c.b.map(x=>x[0]=='s'?`<h3>${esc(x[1])}</h3>`:(x[2]&&id==='bukhari'?`<p id="h${x[2]}">${x[2]<=BUK_MAX?`<button class="hp" onclick="playBook(${x[2]})" aria-label="استمع">🎧</button>`:''}${fmtP(x[1])}</p>`:`<p>${fmtP(x[1])}</p>`)).join('')}</div>
+ <div class="nav2">${ci>0?`<a class="rbtn" href="#read/${id}/${ci-1}">› السابق</a>`:''}<a class="rbtn" href="#book/${id}">الفهرس</a>${ci<T.length-1?`<a class="rbtn" href="#read/${id}/${ci+1}">التالي ‹</a>`:''}</div>`;scrollTo(0,0);if(AUTO&&AUTO.b===id&&AUTO.c===ci){AUTO=null;setTimeout(()=>playBook(),300)}else mark()}
 function fsz(d){const v=Math.max(15,Math.min(34,LS.g('dq_fs',21)+d*2));LS.s('dq_fs',v);document.querySelector('.rd').style.setProperty('--fs',v+'px')}
 function lite(){LS.s('dq_lt',LS.g('dq_lt',0)?0:1);route()}
 /* ---------- router ---------- */
