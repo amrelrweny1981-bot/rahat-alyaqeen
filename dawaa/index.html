@@ -20,7 +20,7 @@ a{color:inherit;text-decoration:none}
 h1{font-family:Amiri,serif;color:#F2D38A;font-size:28px;line-height:1.15}
 .sub{font-size:13px;opacity:.75;margin-top:2px}
 .bism{text-align:center;font-family:Amiri,serif;font-size:15px;opacity:.85;margin:4px 0 14px}
-.hbig{display:flex;align-items:center;justify-content:center;gap:16px;border-radius:22px;background:linear-gradient(160deg,#8C6A1F,#4A3408);border:2px solid #E9C46A;box-shadow:inset 0 0 0 5px rgba(26,16,0,.35),inset 0 0 0 7px rgba(242,211,138,.4),0 8px 24px rgba(0,0,0,.35);color:#FFE7A8;padding:18px 12px;min-height:150px;margin-bottom:14px}
+.hsl{display:flex;align-items:center;gap:12px;border-radius:18px;border:1.5px solid #E9C46A;background:linear-gradient(160deg,#1E6A51,#0D3D30);color:#FFE7A8;padding:10px 14px;margin:0 0 12px;text-decoration:none}.hsl span{font-size:26px}.hsl div{flex:1}.hsl b{display:block;font-family:Amiri,serif;font-size:20px}.hsl small{display:block;font-size:12px;color:#CFE3DA}.hsl i{font-style:normal;font-size:22px;color:#E9C46A}.hbig{display:flex;align-items:center;justify-content:center;gap:16px;border-radius:22px;background:linear-gradient(160deg,#8C6A1F,#4A3408);border:2px solid #E9C46A;box-shadow:inset 0 0 0 5px rgba(26,16,0,.35),inset 0 0 0 7px rgba(242,211,138,.4),0 8px 24px rgba(0,0,0,.35);color:#FFE7A8;padding:18px 12px;min-height:150px;margin-bottom:14px}
 .hbig b{font-family:Amiri,serif;font-size:28px;line-height:1.2;display:block}
 .hbig small{display:block;font-size:13px;opacity:.85}
 .ic{width:56px;height:56px;border-radius:15px;background:#F2D38A;color:#4A3408;display:grid;place-items:center;font-size:30px;flex:none}
@@ -167,6 +167,7 @@ function home(){const L=LS.g('dq_last'),R=LS.g('dq_read');setTimeout(fitHome,30)
  app.innerHTML=`<div class="bism">بسم الله الرحمن الرحيم</div>
  <a class="hbig" href="#lessons"><div class="ic">🎧</div><div><b>دروس الدعاة</b><small>دروس ومحاضرات الزمن الجميل</small></div></a>
  <a class="hbig" href="#books"><div class="ic">📚</div><div><b>كتب أهل العلم</b><small>الحديث • التفسير • السيرة • ابن القيم • ابن تيمية</small></div></a>
+ <a class="hsl" href="isnad.html"><span>🌳</span><div><b>شجرة الإسناد</b><small>من النبي ﷺ إلى البخاري ومسلم وأصحاب السنن</small></div><i>‹</i></a>
  <div class="title">دواء القلوب</div><div class="sub" style="text-align:center">صدقة جارية</div>
  <div class="mini">
   <a class="mcard" href="javascript:resume()"><div class="ic">▶</div><span>أكمل الاستماع</span><em>${L?esc(L.t):'لم تستمع بعد'}</em></a>
