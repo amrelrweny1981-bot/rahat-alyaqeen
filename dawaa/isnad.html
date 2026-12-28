@@ -195,7 +195,7 @@ q.oninput=()=>{const v=norm(q.value.trim());if(v.length<2){res.style.display='no
  for(let i=0;i<N.length&&out.length<40;i++){if(norm(N[i][3]).includes(v))out.push(i)}out.sort((a,b)=>DEG[b]-DEG[a]);
  res.innerHTML=out.slice(0,20).map(i=>`<div data-i="${i}">${esc(N[i][3])}<small>${RG[i]===13?'صاحب كتاب':RG[i]===1?'صحابي':esc((GEN[RG[i]]||'').replace(/^من /,''))}</small></div>`).join('')||'<div>لا نتائج</div>';res.style.display='block';
  res.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>{const i=+el.dataset.i;res.style.display='none';q.value='';q.blur();select(i);focusOn(i)})};
-function chips(){const want=[['أبو هريرة','أبو هريرة'],['عائشة بنت أبي بكر','عائشة'],['عبد الله بن عمر بن الخطاب','ابن عمر'],['أنس بن مالك بن النضر','أنس بن مالك'],['عبد الله بن العباس','ابن عباس'],['جابر بن عبد الله بن عمرو','جابر'],['ابن شهاب الزهري','الزهري'],['نافع','نافع مولى ابن عمر'],['مالك بن أنس بن مالك بن أبي عامر','الإمام مالك'],['سفيان بن سعيد','سفيان الثوري'],['أحمد بن حنبل','أحمد بن حنبل']];
+function chips(){const want=[['أبو هريرة','أبو هريرة'],['أمّ المؤمنين عائشة','عائشة'],['عبد الله بن عمر بن الخطاب','ابن عمر'],['أنس بن مالك بن النضر','أنس بن مالك'],['عبد الله بن العباس','ابن عباس'],['جابر بن عبد الله بن عمرو','جابر'],['ابن شهاب الزهري','الزهري'],['نافع','نافع مولى ابن عمر'],['مالك بن أنس بن مالك بن أبي عامر','الإمام مالك'],['سفيان الثوري','سفيان الثوري'],['أحمد بن حنبل','أحمد بن حنبل']];
  const el=document.getElementById('chips');el.innerHTML='';
  for(const [k,l] of want){let best=-1;for(let i=0;i<N.length;i++)if(RG[i]%13&&N[i][3].startsWith(k)&&(best<0||DEG[i]>DEG[best]))best=i;if(best<0)continue;const c=document.createElement('span');c.className='chip';c.textContent=l;c.onclick=()=>{select(best);focusOn(best)};el.appendChild(c)}}
 
