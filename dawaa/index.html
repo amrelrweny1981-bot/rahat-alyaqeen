@@ -138,7 +138,13 @@ aud.addEventListener('waiting',watch);aud.addEventListener('stalled',watch);
 aud.addEventListener('playing',()=>{clearTimeout(stT)});
 window.rCacheProg=p=>{DLP=p;if(WANT&&aud.readyState<3)ui()};
 window.rCached=()=>{DLP=100;if(WANT&&(aud.paused||aud.readyState<3))reloadAt();render(true)};
-aud.addEventListener('playing',()=>{if(APP&&AV>=22){const c=Q.list[Q.i],n=Q.list[Q.i+1];DLP=-1;try{if(c&&!APP.has(URL_A(c[0])))APP.cache(URL_A(c[0]),c[1]+'.mp3');if(n)APP.prefetch(URL_A(n[0]),n[1]+'.mp3')}catch(e){}}});
+let CQ=null;
+function cacheNow(){if(!(APP&&AV>=22))return;const c=Q.list[Q.i];if(!c||CQ===c[0])return;try{if(APP.has(URL_A(c[0])))return;CQ=c[0];APP.cache(URL_A(c[0]),c[1]+'.mp3')}catch(e){}}
+const metered=()=>{try{return AV>=23?APP.metered():false}catch(e){return true}};
+aud.addEventListener('playing',()=>{if(!(APP&&AV>=22))return;DLP=-1;const n=Q.list[Q.i+1];
+ if(!metered())cacheNow();try{if(n)APP.prefetch(URL_A(n[0]),n[1]+'.mp3')}catch(e){}});
+aud.addEventListener('timeupdate',()=>{if(APP&&AV>=22&&aud.currentTime>120)cacheNow()});
+aud.addEventListener('waiting',()=>{if(aud.currentTime>1)cacheNow()});
 /* ---------- views ---------- */
 function home(){const L=LS.g('dq_last'),R=LS.g('dq_read');setTimeout(fitHome,30);
  app.innerHTML=`<div class="bism">بسم الله الرحمن الرحيم</div>
