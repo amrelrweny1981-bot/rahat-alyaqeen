@@ -51,7 +51,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#041F18;color:#F4ECD8;
 </head>
 <body>
 <canvas id="cv"></canvas>
-<div class="top"><a class="bk" href="./#" aria-label="رجوع">›</a><div class="ttl"><b>شجرة الإسناد</b><small>من النبي ﷺ في المركز إلى أصحاب الكتب الستة على الأطراف</small></div></div>
+<div class="top"><a class="bk" href="./#" aria-label="رجوع">›</a><div class="ttl"><b>شجرة الإسناد</b><small>من رسول الله ﷺ، جيلًا بعد جيل، إلى أصحاب الكتب الستة</small></div></div>
 <div class="sb"><input id="q" type="search" placeholder="ابحث عن راوٍ… مثل: الزهري، نافع، مالك" autocomplete="off"><div class="res" id="res"></div></div>
 <div class="chips" id="chips"></div>
 <div class="zm"><button id="zi" aria-label="تكبير">＋</button><button id="zo" aria-label="تصغير">－</button><button id="zr" aria-label="الكل">⟲</button></div>
@@ -69,7 +69,7 @@ let W=0,H=0,DPR=1,sc=1,ox=0,oy=0,SEL=-1,HL=null;
 const RC=['#FFD873','#E9C46A','#9FE0C4','#9FE0C4','#8FD6C2','#7FCBC4','#7FCBC4','#86B9E0','#86B9E0','#8AA8E8','#A99BEA','#B497E6','#BE93E0','#FFD873'];
 let BAND=[];
 const GROUPS=[[1,1,'الصحابة رضي الله عنهم','#E9C46A'],[2,6,'التابعون','#8FD6C2'],[7,9,'أتباع التابعين','#86B9E0'],[10,12,'شيوخ أصحاب الكتب','#B497E6']];
-document.getElementById('lg').innerHTML=`<div><i style="background:#FFD873"></i>النبي ﷺ في المركز</div>`+GROUPS.map(g=>`<div><i style="background:${g[3]}"></i>${g[2]}</div>`).join('')+`<div><i style="background:#FFD873;border-radius:3px"></i>أصحاب الكتب الستة</div>`;
+document.getElementById('lg').innerHTML=`<div><i style="background:#FFD873"></i>رسول الله ﷺ</div>`+GROUPS.map(g=>`<div><i style="background:${g[3]}"></i>${g[2]}</div>`).join('')+`<div><i style="background:#FFD873;border-radius:3px"></i>أصحاب الكتب الستة</div>`;
 
 function resize(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;draw()}
 function fit(){const m=Math.min(W,H-150);sc=m/2400*1.02;ox=W/2;oy=(H+90)/2;draw()}
@@ -169,7 +169,7 @@ function chainHTML(){const up=HL.up.slice().reverse();const d=HL.down;const PREF
 function card(i){const x=N[i],c=document.getElementById('card');
  const tops=(L)=>L.slice().sort((a,b)=>DEG[b]-DEG[a]).slice(0,10).map(j=>`<span data-i="${j}">${esc(short(N[j][3]))}</span>`).join('');
  let body='';
- if(i===P){body=`<div class="g">صلى الله عليه وسلم — مركز الشجرة</div><dl><dt>المولد</dt><dd>عام الفيل (٥٣ قبل الهجرة) بمكة</dd><dt>الوفاة</dt><dd>سنة ١١ هـ بالمدينة</dd><dt>في الشجرة</dt><dd>${ar(ST[i].length)} صحابيًّا رووا عنه</dd></dl><h3>من أكثر الصحابة رواية</h3><div class="cl">${tops(ST[i])}</div>`}
+ if(i===P){body=`<div class="g">خاتم النبيين ﷺ، وعنه رُويت السنة</div><dl><dt>المولد</dt><dd>عام الفيل (٥٣ قبل الهجرة) بمكة</dd><dt>الوفاة</dt><dd>سنة ١١ هـ بالمدينة</dd><dt>في الشجرة</dt><dd>${ar(ST[i].length)} صحابيًّا رووا عنه</dd></dl><h3>من أكثر الصحابة رواية</h3><div class="cl">${tops(ST[i])}</div>`}
  else{const gen=RG[i]===13?'من أصحاب الكتب الستة':(GEN[RG[i]]||'');
   body=`<div class="g">${esc(x[9]||gen)}${x[9]?'':''}</div><dl>
   ${x[6]&&RG[i]!==13?`<dt>الحكم</dt><dd>${esc(x[6])}</dd>`:''}

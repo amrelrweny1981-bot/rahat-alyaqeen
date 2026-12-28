@@ -130,7 +130,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#060A1C;color:#F4ECD8;
 </head>
 <body>
 <canvas id="cv"></canvas>
-<div class="top"><a class="bk" id="bk" href="index.html#ssanad" aria-label="رجوع">›</a><div class="ttl"><b>شجرة الإسناد</b><small>من النبي ﷺ في المركز إلى أصحاب الكتب الستة على الأطراف</small></div></div>
+<div class="top"><a class="bk" id="bk" href="index.html#ssanad" aria-label="رجوع">›</a><div class="ttl"><b>شجرة الإسناد</b><small>من رسول الله ﷺ، جيلًا بعد جيل، إلى أصحاب الكتب الستة</small></div></div>
 <div class="sb"><input id="q" type="search" placeholder="ابحث عن راوٍ… مثل: الزهري، نافع، مالك" autocomplete="off"><div class="res" id="res"></div></div>
 <div class="chips" id="chips"></div>
 <div class="zm"><button id="zi" aria-label="تكبير">＋</button><button id="zo" aria-label="تصغير">－</button><button id="zr" aria-label="الكل">⟲</button></div>
@@ -140,7 +140,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#060A1C;color:#F4ECD8;
 <script>
 'use strict';
 const EN=/[?&]lang=en/.test(location.search);
-const T=EN?{t:'Isnad Tree',st:'The Prophet ﷺ at the centre, the six hadith books at the edges',q:'Search a narrator… e.g. Zuhri, Nafi, Malik',ld:'Loading thousands of narrators…',err:'Could not load — check your connection and reopen',p:'The Prophet ﷺ at the centre',g:['The Companions','The Successors (Tabi\'un)','Followers of the Successors','Teachers of the compilers'],au:'The six books',pr:'The Prophet ﷺ',sh:'Teachers',stu:'Students',none:'No results',gr:'Grade',rv:'Narrated by',bo:'Born',di:'Died',pl:'Lands',in:'In the tree',ch:'An example of a connected path in the tree',chn:'A teacher-to-student path inside the tree, showing how a narrator connects to the Prophet ﷺ and to the compilers. It is not the chain of a specific hadith.',src:'Narrators and their links: muslimscholars.info; generations follow Taqrib al-Tahdhib. For learning and illustration — errors are possible.',an:' from ',y:' AH',comp:'Companion',auth:'Compiler',pc:'Companions narrated from him',tp:'Companions with the most narrations',tch:' teachers • ',sts:' students'}:null;
+const T=EN?{t:'Isnad Tree',st:'From the Messenger of Allah ﷺ, generation after generation, to the six books',q:'Search a narrator… e.g. Zuhri, Nafi, Malik',ld:'Loading thousands of narrators…',err:'Could not load — check your connection and reopen',p:'The Messenger of Allah ﷺ',g:['The Companions','The Successors (Tabi\'un)','Followers of the Successors','Teachers of the compilers'],au:'The six books',pr:'The Prophet ﷺ',sh:'Teachers',stu:'Students',none:'No results',gr:'Grade',rv:'Narrated by',bo:'Born',di:'Died',pl:'Lands',in:'In the tree',ch:'An example of a connected path in the tree',chn:'A teacher-to-student path inside the tree, showing how a narrator connects to the Prophet ﷺ and to the compilers. It is not the chain of a specific hadith.',src:'Narrators and their links: muslimscholars.info; generations follow Taqrib al-Tahdhib. For learning and illustration — errors are possible.',an:' from ',y:' AH',comp:'Companion',auth:'Compiler',pc:'Companions narrated from him',tp:'Companions with the most narrations',tch:' teachers • ',sts:' students'}:null;
 if(EN){document.documentElement.lang='en';document.documentElement.dir='ltr'}
 const ar=n=>EN?String(n):String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const NM=i=>EN&&N[i][10]?N[i][10]:N[i][3];
@@ -153,7 +153,7 @@ const RC=['#FFD873','#E9C46A','#9FE0C4','#9FE0C4','#8FD6C2','#7FCBC4','#7FCBC4',
 let BAND=[];
 const GROUPS=[[1,1,EN?T.g[0]:'الصحابة رضي الله عنهم','#E9C46A'],[2,6,EN?T.g[1]:'التابعون','#8FD6C2'],[7,9,EN?T.g[2]:'أتباع التابعين','#86B9E0'],[10,12,EN?T.g[3]:'شيوخ أصحاب الكتب','#B497E6']];
 if(EN){document.title=T.t;document.querySelector('.ttl b').textContent=T.t;document.querySelector('.ttl small').textContent=T.st;document.getElementById('q').placeholder=T.q;document.getElementById('lds').textContent=T.ld;document.querySelector('#ld b').textContent=T.t;const bk=document.getElementById('bk');bk.href='en.html#ssanad';bk.textContent='‹'}
-document.getElementById('lg').innerHTML=`<div><i style="background:#FFD873"></i>${EN?T.p:'النبي ﷺ في المركز'}</div>`+GROUPS.map(g=>`<div><i style="background:${g[3]}"></i>${g[2]}</div>`).join('')+`<div><i style="background:#FFD873;border-radius:3px"></i>${EN?T.au:'أصحاب الكتب الستة'}</div>`;
+document.getElementById('lg').innerHTML=`<div><i style="background:#FFD873"></i>${EN?T.p:'رسول الله ﷺ'}</div>`+GROUPS.map(g=>`<div><i style="background:${g[3]}"></i>${g[2]}</div>`).join('')+`<div><i style="background:#FFD873;border-radius:3px"></i>${EN?T.au:'أصحاب الكتب الستة'}</div>`;
 
 function resize(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;draw()}
 function fit(){const m=Math.min(W,H-150);sc=m/2400*1.02;ox=W/2;oy=(H+90)/2;draw()}
@@ -253,7 +253,7 @@ function chainHTML(){const up=HL.up.slice().reverse();const d=HL.down;const PREF
 function cardEN(i){const x=N[i],c=document.getElementById('card');
  const tops=(L)=>L.slice().sort((a,b)=>DEG[b]-DEG[a]).slice(0,10).map(j=>`<span data-i="${j}">${esc(short(NM(j)))}</span>`).join('');
  let body='';const GE=window.GENEN||{};
- if(i===P){body=`<div class="g">ﷺ — the centre of the tree</div><dl><dt>${T.bo}</dt><dd>Year of the Elephant (53 BH), Makkah</dd><dt>${T.di}</dt><dd>11 AH, Medina</dd><dt>${T.in}</dt><dd>${ST[i].length} ${T.pc}</dd></dl><h3>${T.tp}</h3><div class="cl">${tops(ST[i])}</div>`}
+ if(i===P){body=`<div class="g">The Seal of the Prophets ﷺ, from whom the Sunnah was narrated</div><dl><dt>${T.bo}</dt><dd>Year of the Elephant (53 BH), Makkah</dd><dt>${T.di}</dt><dd>11 AH, Medina</dd><dt>${T.in}</dt><dd>${ST[i].length} ${T.pc}</dd></dl><h3>${T.tp}</h3><div class="cl">${tops(ST[i])}</div>`}
  else{const gen=RG[i]===13?'Compiler of one of the six books':(GE[RG[i]]||'');
   body=`<div class="g">${esc(x[14]||gen)}</div><dl>
   ${x[12]&&RG[i]!==13?`<dt>${T.gr}</dt><dd>${esc(x[12])}</dd>`:''}
@@ -271,7 +271,7 @@ function cardEN(i){const x=N[i],c=document.getElementById('card');
 function card(i){if(EN)return cardEN(i);const x=N[i],c=document.getElementById('card');
  const tops=(L)=>L.slice().sort((a,b)=>DEG[b]-DEG[a]).slice(0,10).map(j=>`<span data-i="${j}">${esc(short(N[j][3]))}</span>`).join('');
  let body='';
- if(i===P){body=`<div class="g">صلى الله عليه وسلم — مركز الشجرة</div><dl><dt>المولد</dt><dd>عام الفيل (٥٣ قبل الهجرة) بمكة</dd><dt>الوفاة</dt><dd>سنة ١١ هـ بالمدينة</dd><dt>في الشجرة</dt><dd>${ar(ST[i].length)} صحابيًّا رووا عنه</dd></dl><h3>من أكثر الصحابة رواية</h3><div class="cl">${tops(ST[i])}</div>`}
+ if(i===P){body=`<div class="g">خاتم النبيين ﷺ، وعنه رُويت السنة</div><dl><dt>المولد</dt><dd>عام الفيل (٥٣ قبل الهجرة) بمكة</dd><dt>الوفاة</dt><dd>سنة ١١ هـ بالمدينة</dd><dt>في الشجرة</dt><dd>${ar(ST[i].length)} صحابيًّا رووا عنه</dd></dl><h3>من أكثر الصحابة رواية</h3><div class="cl">${tops(ST[i])}</div>`}
  else{const gen=RG[i]===13?'من أصحاب الكتب الستة':(GEN[RG[i]]||'');
   body=`<div class="g">${esc(x[9]||gen)}${x[9]?'':''}</div><dl>
   ${x[6]&&RG[i]!==13?`<dt>الحكم</dt><dd>${esc(x[6])}</dd>`:''}
