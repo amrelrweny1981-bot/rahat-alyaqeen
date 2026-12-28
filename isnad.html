@@ -159,7 +159,7 @@ function resize(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=inne
 function fit(){const m=Math.min(W,H-150);sc=m/2400*1.02;ox=W/2;oy=(H+90)/2;draw()}
 addEventListener('resize',resize);
 
-fetch('isnad/data.json').then(r=>r.json()).then(d=>{
+fetch('isnad/data.json?v=3').then(r=>r.json()).then(d=>{
  N=d.n;GEN=d.gen||{};window.GENEN=d.genEn||{};BAND=d.b;const n=N.length;X=new Float32Array(n);Y=new Float32Array(n);RG=new Uint8Array(n);DEG=new Uint16Array(n);
  for(let i=0;i<n;i++){X[i]=N[i][0];Y[i]=N[i][1];RG[i]=N[i][2];if(RG[i]===0)P=i;if(RG[i]===13)AU.push(i);TE.push([]);ST.push([])}
  const e=d.e;for(let k=0;k<e.length;k+=2){const a=e[k],b=e[k+1];ST[a].push(b);TE[b].push(a);DEG[a]++;DEG[b]++}
