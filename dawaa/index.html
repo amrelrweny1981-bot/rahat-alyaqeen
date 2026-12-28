@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html dir="rtl" lang="ar"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0B1030">
+<meta name="theme-color" content="#062B22">
 <title>دواء القلوب</title>
 <style>
 @font-face{font-family:Amiri;src:url(fonts/amiri-arabic-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
@@ -11,7 +11,7 @@
 @font-face{font-family:Tajawal;src:url(fonts/tajawal-arabic-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{font-family:Tajawal,sans-serif;background:#0B1030 radial-gradient(ellipse at 50% 0%,#1F2A5C,#0B1030 70%) fixed;color:#F4E9CF}
+body{font-family:Tajawal,sans-serif;background:#062B22 radial-gradient(ellipse at 50% 0%,#1E6B50,#062B22 70%) fixed;color:#F4E9CF}
 a{color:inherit;text-decoration:none}
 #app{max-width:560px;margin:0 auto;padding:16px 16px 120px;min-height:100%}
 .top{display:flex;align-items:center;gap:12px;margin:6px 0 16px}
@@ -26,7 +26,7 @@ h1{font-family:Amiri,serif;color:#F2D38A;font-size:28px;line-height:1.15}
 .ic{width:56px;height:56px;border-radius:15px;background:#F2D38A;color:#4A3408;display:grid;place-items:center;font-size:30px;flex:none}
 .title{text-align:center;margin:14px 0 2px;font-family:Amiri,serif;color:#F2D38A;font-size:38px}
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.mcard{border-radius:18px;background:linear-gradient(160deg,#25306a,#151c46);border:1.5px solid #F2D38A55;padding:14px 10px;text-align:center;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.mcard{border-radius:18px;background:linear-gradient(160deg,#1E6A51,#0D3D30);border:1.5px solid #F2D38A55;padding:14px 10px;text-align:center;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .mcard .ic{width:40px;height:40px;font-size:18px;border-radius:12px}
 .mcard span{font-size:14px}.mcard em{font-style:normal;font-size:11px;opacity:.7;display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .quote{text-align:center;font-family:Amiri,serif;font-size:14px;opacity:.8;margin-top:16px;line-height:1.8}
@@ -51,12 +51,12 @@ h1{font-family:Amiri,serif;color:#F2D38A;font-size:28px;line-height:1.15}
 .rd .q{color:#F2D38A}
 .rd p.now{background:#E9C46A22;border-radius:10px;box-shadow:0 0 0 6px #E9C46A22}.rd.light p.now{background:#E9C46A44}
 .hp{float:right;margin:4px 0 0 8px;width:34px;height:34px;border-radius:50%;border:1px solid #E9C46A88;background:#E9C46A22;font-size:15px;line-height:1}
-.rbar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:8px 0;background:linear-gradient(#0f1538 80%,#0f153800)}
+.rbar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:8px 0;background:linear-gradient(#0A3227 80%,#0A322700)}
 .rbtn{border:1px solid #F2D38A55;background:#ffffff10;color:#F2D38A;border-radius:12px;padding:7px 12px;font-family:inherit;font-size:14px}
 .nav2{display:flex;gap:10px;margin:20px 0}.nav2 a{flex:1;text-align:center}
 .rd.light{background:#FBF5E6;color:#2b2210;border-radius:14px;padding:14px}.rd.light h3,.rd.light .q{color:#8C6A1F}
 /* player */
-#player{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(160deg,#25306a,#121842);border-top:1.5px solid #E9C46A}
+#player{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(160deg,#1E6A51,#0B3529);border-top:1.5px solid #E9C46A}
 #player.show{display:block}
 .pin{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px}
 #pp{width:46px;height:46px;border-radius:50%;border:none;background:#F2D38A;color:#4A3408;font-size:18px;flex:none}
@@ -77,7 +77,7 @@ h1{font-family:Amiri,serif;color:#F2D38A;font-size:28px;line-height:1.15}
  <button class="pbt" id="px" aria-label="إغلاق">✕</button>
 </div></div>
 <audio id="aud" preload="auto"></audio>
-<script src="lessons.js"></script><script src="muslim_au.js"></script>
+<script src="lessons.js"></script><script src="muslim_au.js"></script><script src="book_au.js"></script>
 <script>
 const $=s=>document.querySelector(s), app=$('#app'), aud=$('#aud');
 const LS={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -101,7 +101,7 @@ function playList(sid,gi,i){const s=SH.find(x=>x.id==sid),g=s.g[gi];Q={list:g[1]
 function start(pos){const t=Q.list[Q.i];WANT=true;ERR=false;aud.src=SRC(t[0]);aud.load();
  if(pos){aud.addEventListener('loadedmetadata',function f(){aud.currentTime=pos;aud.removeEventListener('loadedmetadata',f)})}
  aud.play().catch(()=>{});$('#player').classList.add('show');ui();save();render()}
-function save(){const t=Q.list[Q.i];if(!t||Q.book)return;LS.s('dq_last',{sid:Q.sid,gi:Q.gi,i:Q.i,pos:Math.floor(aud.currentTime||0),t:t[1]})}
+function save(){const t=Q.list[Q.i];if(!t)return;if(Q.book){if(Q.whole)LS.s('dq_ba_'+Q.book,{i:Q.i,pos:Math.floor(aud.currentTime||0)});return}LS.s('dq_last',{sid:Q.sid,gi:Q.gi,i:Q.i,pos:Math.floor(aud.currentTime||0),t:t[1]})}
 function ui(){const t=Q.list[Q.i];if(!t)return;$('#pt').textContent=t[1];$('#ps').textContent=(WANT&&aud.paused)||ERR?stat():Q.sh+' — '+Q.g;$('#pp').textContent=aud.paused&&!WANT?'▶':'❚❚'}
 const fmt=s=>{s=Math.floor(s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 aud.addEventListener('timeupdate',()=>{if(aud.duration){$('#sk').value=aud.currentTime/aud.duration*1000;$('#tm').textContent=fmt(aud.currentTime)+' / '+fmt(aud.duration)}if(Math.floor(aud.currentTime)%10==0)save()});
@@ -155,10 +155,11 @@ aud.addEventListener('waiting',()=>{if(aud.currentTime>1)cacheNow()});
 let AUTO=null;
 function mark(){document.querySelectorAll('.rd p.now').forEach(p=>p.classList.remove('now'));if(!Q.book||Q.u!==URL_B)return;const t=Q.list[Q.i];if(!t)return;const p=document.getElementById('h'+t[0]);if(p){p.classList.add('now');try{p.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){p.scrollIntoView()}}}
 aud.addEventListener('play',mark);
-function bookList(id,ci,c){if(id==='bukhari')return c.b.filter(x=>x[2]&&x[2]<=BUK_MAX).map(x=>[x[2],'حديث رقم '+ar(x[2])]);if(id==='muslim'){const f=muslimFile(c.h);return f?[[f,c.h.replace(/\s*\([٠-٩]+\)$/,'')]]:[]}return []}
+function bookList(id,ci,c){if(window.BOOK_AU&&BOOK_AU[id])return BOOK_AU[id].t;if(id==='saadi'&&window.SAADI_AU){return SAADI_AU[c.h.replace(/\s*\([٠-٩]+\)$/,'')]||[]}if(id==='bukhari')return c.b.filter(x=>x[2]&&x[2]<=BUK_MAX).map(x=>[x[2],'حديث رقم '+ar(x[2])]);if(id==='muslim'){const f=muslimFile(c.h);return f?[[f,c.h.replace(/\s*\([٠-٩]+\)$/,'')]]:[]}return []}
 let CUR=null;
 function playBook(n){if(!CUR)return;const {id,ci,c,b,T}=CUR;const L=bookList(id,ci,c);if(!L.length)return;let i=0;if(n!=null){i=L.findIndex(x=>x[0]==n);if(i<0)i=0}
- Q={list:L,i,u:id==='bukhari'?URL_B:URL_M,sh:b.t,g:c.h,book:id,next:(id==='bukhari'&&ci<T.length-1)?ci+1:null};start(0)}
+ const whole=!!(window.BOOK_AU&&BOOK_AU[id]);let pos=0;if(whole&&n==null){const P=LS.g('dq_ba_'+id,null);if(P){i=Math.min(P.i,L.length-1);pos=P.pos||0}}
+ Q={list:L,i,whole,u:id==='bukhari'?URL_B:id==='muslim'?URL_M:(x=>x),sh:b.t,g:c.h,book:id,next:(id==='bukhari'&&ci<T.length-1)?ci+1:null};start(pos)}
 /* ---------- views ---------- */
 function home(){const L=LS.g('dq_last'),R=LS.g('dq_read');setTimeout(fitHome,30);
  app.innerHTML=`<div class="bism">بسم الله الرحمن الرحيم</div>
@@ -182,7 +183,7 @@ async function scholar(k){const s=SCH[k];const B=(await books()).filter(b=>inC(b
  app.innerHTML=hdr(s.n,ar(B.length)+' كتابًا')+B.map((b,i)=>`<a class="row" href="#book/${b.id}"><div class="bkic">${ar(i+1)}</div><div><b>${b.t}</b><small>${b.d}</small></div><span class="ch">‹</span></a>`).join('')}
 const TOC={};async function toc(id){if(!TOC[id])TOC[id]=await (await fetch('books/'+id+'/toc.json')).json();return TOC[id]}
 async function book(id){const b=(await books()).find(x=>x.id==id);if(!b)return bookHome();const T=await toc(id);const R=LS.g('dq_read');
- app.innerHTML=hdr(b.t,b.d+' — '+ar(T.length)+' فصلًا')+(R&&R.b==id?`<a class="row on" href="#read/${id}/${R.c}"><span class="pl">📖</span><div><b>أكمل من حيث توقفت</b><small>${esc(R.ct||'')}</small></div></a>`:'')+
+ const WA=window.BOOK_AU&&BOOK_AU[id];app.innerHTML=hdr(b.t,b.d+' — '+ar(T.length)+' فصلًا')+(WA?`<button class="row on" onclick="CUR={id:'${id}',ci:0,c:{h:'',b:[]},b:{t:'${b.t.replace(/'/g,"")}'},T:[]};playBook()"><span class="pl">🎧</span><div><b>${LS.g('dq_ba_'+id,null)?'أكمل الاستماع للكتاب':'استمع إلى الكتاب'}</b><small>${WA.by} — ${ar(WA.t.length)} مقطعًا</small></div></button>`:'')+(R&&R.b==id?`<a class="row on" href="#read/${id}/${R.c}"><span class="pl">📖</span><div><b>أكمل من حيث توقفت</b><small>${esc(R.ct||'')}</small></div></a>`:'')+
  (T.length>25?`<input class="search" placeholder="ابحث في فهرس الكتاب…" oninput="ftoc(this.value)">`:'')+`<div class="toc" id="tl">${T.map((c,i)=>`<a class="row" href="#read/${id}/${i}" data-t="${esc(c[0])}"><span class="num">${ar(i+1)}</span><div><b>${esc(c[0])}</b></div></a>`).join('')}</div>`}
 function ftoc(v){v=v.trim();document.querySelectorAll('#tl .row').forEach(r=>r.style.display=!v||r.dataset.t.includes(v)?'':'none')}
 const PART={};async function part(id,f){const k=id+'/'+f;if(!PART[k])PART[k]=await (await fetch('books/'+k+'.json')).json();return PART[k]}
@@ -191,7 +192,7 @@ async function read(id,ci){ci=+ci;const b=(await books()).find(x=>x.id==id);cons
  const c=(await part(id,e[1]))[e[2]];const fs=LS.g('dq_fs',21),lt=LS.g('dq_lt',0);CUR={id,ci,c,b,T};const HA=bookList(id,ci,c).length>0;
  LS.s('dq_read',{b:id,c:ci,t:b.t,ct:e[0]});
  app.innerHTML=`<div class="rbar"><button class="bk" style="margin:0" onclick="location.hash='#book/${id}'" aria-label="الفهرس">›</button><div style="flex:1;min-width:0"><div style="font-family:Amiri,serif;color:#F2D38A;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${b.t}</div><div class="sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${ar(ci+1)} / ${ar(T.length)}</div></div><button class="rbtn" onclick="fsz(-1)">أ−</button><button class="rbtn" onclick="fsz(1)">أ+</button><button class="rbtn" onclick="lite()">${lt?'☾':'☀'}</button></div>
- ${HA?`<button class="row on" style="margin:8px 0 12px" onclick="playBook()"><span class="pl">🎧</span><div><b style="font-size:17px">${id==='bukhari'?'اقرأ واستمع — من أول هذا الكتاب':'استمع إلى هذا الكتاب كاملًا'}</b><small>${id==='bukhari'?'يُقرأ حديثًا حديثًا ويُظلَّل الحديث المقروء، واضغط 🎧 بجوار أي حديث لتبدأ منه':'تلاوة مسجلة للكتاب كاملًا'}</small></div></button>`:''}
+ ${HA?`<button class="row on" style="margin:8px 0 12px" onclick="playBook()"><span class="pl">🎧</span><div><b style="font-size:17px">${id==='bukhari'?'اقرأ واستمع — من أول هذا الكتاب':id==='saadi'?'استمع لتفسير هذه السورة':(window.BOOK_AU&&BOOK_AU[id])?(LS.g('dq_ba_'+id,null)?'أكمل الاستماع للكتاب':'استمع إلى الكتاب'):'استمع إلى هذا الكتاب كاملًا'}</b><small>${id==='bukhari'?'يُقرأ حديثًا حديثًا ويُظلَّل الحديث المقروء، واضغط 🎧 بجوار أي حديث لتبدأ منه':id==='saadi'?'قراءة الشيخ محمد العرفج':(window.BOOK_AU&&BOOK_AU[id])?BOOK_AU[id].by+' — '+ar(BOOK_AU[id].t.length)+' مقطعًا':'تلاوة مسجلة للكتاب كاملًا'}</small></div></button>`:''}
  <div class="rd${lt?' light':''}" style="--fs:${fs}px"><h3>${esc(c.h)}</h3>${c.b.map(x=>x[0]=='s'?`<h3>${esc(x[1])}</h3>`:(x[2]&&id==='bukhari'?`<p id="h${x[2]}">${x[2]<=BUK_MAX?`<button class="hp" onclick="playBook(${x[2]})" aria-label="استمع">🎧</button>`:''}${fmtP(x[1])}</p>`:`<p>${fmtP(x[1])}</p>`)).join('')}</div>
  <div class="nav2">${ci>0?`<a class="rbtn" href="#read/${id}/${ci-1}">› السابق</a>`:''}<a class="rbtn" href="#book/${id}">الفهرس</a>${ci<T.length-1?`<a class="rbtn" href="#read/${id}/${ci+1}">التالي ‹</a>`:''}</div>`;scrollTo(0,0);if(AUTO&&AUTO.b===id&&AUTO.c===ci){AUTO=null;setTimeout(()=>playBook(),300)}else mark()}
 function fsz(d){const v=Math.max(15,Math.min(34,LS.g('dq_fs',21)+d*2));LS.s('dq_fs',v);document.querySelector('.rd').style.setProperty('--fs',v+'px')}
