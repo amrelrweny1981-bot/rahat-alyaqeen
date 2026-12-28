@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#060A1C">
+<title>شجرة الإسناد — راحة اليقين</title>
+<style>
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src:url(fonts/amiri-arabic-400-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src:url(fonts/amiri-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src:url(fonts/amiri-arabic-700-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src:url(fonts/amiri-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src:url(fonts/tajawal-arabic-400-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src:url(fonts/tajawal-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src:url(fonts/tajawal-arabic-500-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src:url(fonts/tajawal-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src:url(fonts/tajawal-arabic-700-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src:url(fonts/tajawal-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#060A1C;color:#F4ECD8;font-family:Tajawal,system-ui,sans-serif}
+#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.top{position:fixed;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;display:flex;gap:8px;align-items:center;background:linear-gradient(#060A1Cee,#060A1C00);z-index:5;pointer-events:none}
+.top>*{pointer-events:auto}
+.bk{width:40px;height:40px;border-radius:50%;border:1px solid #E9C46A88;background:#0E1640cc;color:#F2D38A;font-size:22px;display:grid;place-items:center;text-decoration:none;flex:none}
+.ttl{flex:1;min-width:0}
+.ttl b{display:block;font-family:Amiri,serif;font-size:22px;color:#F2D38A;line-height:1.1}
+.ttl small{display:block;font-size:11.5px;color:#C9D3F2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb{position:fixed;top:calc(env(safe-area-inset-top) + 58px);left:10px;right:10px;z-index:6}
+.sb input{width:100%;height:40px;border-radius:20px;border:1px solid #E9C46A66;background:#0E1640e6;color:#F4ECD8;padding:0 16px;font:inherit;font-size:15px;outline:none}
+.sb input::placeholder{color:#A7B3DE}
+.res{margin-top:6px;max-height:46vh;overflow:auto;border-radius:14px;background:#0E1640f2;border:1px solid #E9C46A44;display:none}
+.res div{padding:10px 14px;border-bottom:1px solid #ffffff12;font-size:14.5px}
+.res div small{color:#AAB6E0;margin-right:6px;font-size:12px}
+.chips{position:fixed;top:calc(env(safe-area-inset-top) + 104px);left:0;right:0;display:flex;gap:6px;overflow-x:auto;padding:0 10px 6px;z-index:5;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:6px 12px;border-radius:16px;border:1px solid #E9C46A77;background:#0E1640d9;color:#F2D38A;font-size:13px;white-space:nowrap;cursor:pointer}
+.zm{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;flex-direction:column;gap:8px;z-index:4}
+.zm button{width:42px;height:42px;border-radius:50%;border:1px solid #E9C46A88;background:#0E1640d9;color:#F2D38A;font-size:20px}
+.lg{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:4;font-size:11.5px;color:#D3DBF5;background:#0E1640c9;border:1px solid #ffffff1a;border-radius:12px;padding:8px 10px;line-height:1.7}
+.lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:6px;vertical-align:middle}
+#ld{position:fixed;inset:0;display:grid;place-items:center;z-index:9;background:#060A1C;text-align:center}
+#ld b{font-family:Amiri,serif;font-size:26px;color:#F2D38A}
+#ld small{display:block;color:#AAB6E0;margin-top:8px}
+.card{position:fixed;left:0;right:0;bottom:0;max-height:62vh;overflow:auto;z-index:8;background:linear-gradient(#141D4D,#0A1033);border-top:2px solid #E9C46A;border-radius:22px 22px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 18px);transform:translateY(105%);transition:transform .25s;box-shadow:0 -10px 30px #0008}
+.card.show{transform:none}
+.card .x{position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid #E9C46A77;background:#0E1640;color:#F2D38A;font-size:16px}
+.card h2{margin:2px 0 4px 44px;font-family:Amiri,serif;font-size:23px;color:#F2D38A;line-height:1.35}
+.card .g{color:#C9D6FF;font-size:14px;margin-bottom:8px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0;font-size:14.5px}
+.card dt{color:#E9C46A}
+.card dd{margin:0;color:#F4ECD8}
+.card h3{font-size:14px;color:#E9C46A;margin:12px 0 6px}
+.card .cl{display:flex;flex-wrap:wrap;gap:6px}
+.card .cl span{padding:5px 10px;border-radius:14px;background:#ffffff10;border:1px solid #ffffff22;font-size:13px;cursor:pointer}
+.chain{font-family:Amiri,serif;font-size:17px;line-height:2;color:#FFF3D6;background:#00000026;border-radius:12px;padding:8px 12px}
+.chain em{font-style:normal;color:#F2D38A}
+.chain u{text-decoration:none;color:#9FE0C4;cursor:pointer}
+.note{font-size:11.5px;color:#A7B3DE;margin-top:10px;line-height:1.6}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div class="top"><a class="bk" id="bk" href="index.html#ssanad" aria-label="رجوع">›</a><div class="ttl"><b>شجرة الإسناد</b><small>من النبي ﷺ في المركز إلى أصحاب الكتب الستة على الأطراف</small></div></div>
+<div class="sb"><input id="q" type="search" placeholder="ابحث عن راوٍ… مثل: الزهري، نافع، مالك" autocomplete="off"><div class="res" id="res"></div></div>
+<div class="chips" id="chips"></div>
+<div class="zm"><button id="zi" aria-label="تكبير">＋</button><button id="zo" aria-label="تصغير">－</button><button id="zr" aria-label="الكل">⟲</button></div>
+<div class="lg" id="lg"></div>
+<div class="card" id="card"></div>
+<div id="ld"><div><b>شجرة الإسناد</b><small id="lds">جارٍ تحميل آلاف الرواة…</small></div></div>
+<script>
+'use strict';
+const EN=/[?&]lang=en/.test(location.search);
+const T=EN?{t:'Isnad Tree',st:'The Prophet ﷺ at the centre, the six hadith books at the edges',q:'Search a narrator… e.g. Zuhri, Nafi, Malik',ld:'Loading thousands of narrators…',err:'Could not load — check your connection and reopen',p:'The Prophet ﷺ at the centre',g:['The Companions','The Successors (Tabi\'un)','Followers of the Successors','Teachers of the compilers'],au:'The six books',pr:'The Prophet ﷺ',sh:'Teachers',stu:'Students',none:'No results',gr:'Grade',rv:'Narrated by',bo:'Born',di:'Died',pl:'Lands',in:'In the tree',ch:'An example of a connected path in the tree',chn:'A teacher-to-student path inside the tree, showing how a narrator connects to the Prophet ﷺ and to the compilers. It is not the chain of a specific hadith.',src:'Narrators and their links: muslimscholars.info; generations follow Taqrib al-Tahdhib. For learning and illustration — errors are possible.',an:' from ',y:' AH',comp:'Companion',auth:'Compiler',pc:'Companions narrated from him',tp:'Companions with the most narrations',tch:' teachers • ',sts:' students'}:null;
+if(EN){document.documentElement.lang='en';document.documentElement.dir='ltr'}
+const ar=n=>EN?String(n):String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const NM=i=>EN&&N[i][10]?N[i][10]:N[i][3];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');
+let N=[],X,Y,RG,DEG,TE=[],ST=[],P=-1,AU=[],GEN={};
+let W=0,H=0,DPR=1,sc=1,ox=0,oy=0,SEL=-1,HL=null;
+// ring palette (time moves outward)
+const RC=['#FFD873','#E9C46A','#9FE0C4','#9FE0C4','#8FD6C2','#7FCBC4','#7FCBC4','#86B9E0','#86B9E0','#8AA8E8','#A99BEA','#B497E6','#BE93E0','#FFD873'];
+let BAND=[];
+const GROUPS=[[1,1,EN?T.g[0]:'الصحابة رضي الله عنهم','#E9C46A'],[2,6,EN?T.g[1]:'التابعون','#8FD6C2'],[7,9,EN?T.g[2]:'أتباع التابعين','#86B9E0'],[10,12,EN?T.g[3]:'شيوخ أصحاب الكتب','#B497E6']];
+if(EN){document.title=T.t;document.querySelector('.ttl b').textContent=T.t;document.querySelector('.ttl small').textContent=T.st;document.getElementById('q').placeholder=T.q;document.getElementById('lds').textContent=T.ld;document.querySelector('#ld b').textContent=T.t;const bk=document.getElementById('bk');bk.href='en.html#ssanad';bk.textContent='‹'}
+document.getElementById('lg').innerHTML=`<div><i style="background:#FFD873"></i>${EN?T.p:'النبي ﷺ في المركز'}</div>`+GROUPS.map(g=>`<div><i style="background:${g[3]}"></i>${g[2]}</div>`).join('')+`<div><i style="background:#FFD873;border-radius:3px"></i>${EN?T.au:'أصحاب الكتب الستة'}</div>`;
+
+function resize(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;draw()}
+function fit(){const m=Math.min(W,H-150);sc=m/2400*1.02;ox=W/2;oy=(H+90)/2;draw()}
+addEventListener('resize',resize);
+
+fetch('isnad/data.json').then(r=>r.json()).then(d=>{
+ N=d.n;GEN=d.gen||{};window.GENEN=d.genEn||{};BAND=d.b;const n=N.length;X=new Float32Array(n);Y=new Float32Array(n);RG=new Uint8Array(n);DEG=new Uint16Array(n);
+ for(let i=0;i<n;i++){X[i]=N[i][0];Y[i]=N[i][1];RG[i]=N[i][2];if(RG[i]===0)P=i;if(RG[i]===13)AU.push(i);TE.push([]);ST.push([])}
+ const e=d.e;for(let k=0;k<e.length;k+=2){const a=e[k],b=e[k+1];ST[a].push(b);TE[b].push(a);DEG[a]++;DEG[b]++}
+ window.E=e;buildGrid();prepLabels();
+ document.getElementById('ld').remove();resize();fit();chips();
+ const h=decodeURIComponent((location.hash||'').slice(1));if(h){const i=N.findIndex(x=>x[3]===h||x[10]===h);if(i>=0)select(i)}
+}).catch(()=>{document.getElementById('lds').textContent=EN?T.err:'تعذّر التحميل — تأكد من الاتصال بالإنترنت ثم أعد فتح الصفحة'});
+
+/* ---------- spatial grid for taps ---------- */
+let GRID=new Map();const GS=40;
+function buildGrid(){for(let i=0;i<N.length;i++){const k=Math.floor(X[i]/GS)+','+Math.floor(Y[i]/GS);let a=GRID.get(k);if(!a)GRID.set(k,a=[]);a.push(i)}}
+function pick(px,py){const wx=(px-ox)/sc,wy=(py-oy)/sc,rr=Math.max(6,22/sc);let best=-1,bd=rr*rr;
+ const gx=Math.floor(wx/GS),gy=Math.floor(wy/GS),s=Math.ceil(rr/GS);
+ for(let a=gx-s;a<=gx+s;a++)for(let b=gy-s;b<=gy+s;b++){const L=GRID.get(a+','+b);if(!L)continue;for(const i of L){const dx=X[i]-wx,dy=Y[i]-wy,dd=dx*dx+dy*dy-(RG[i]%13===0?400:0);if(dd<bd){bd=dd;best=i}}}
+ return best}
+
+/* ---------- labels ---------- */
+let LBL=[];
+function short(s){if(EN){s=s.split(',')[0];const w=s.split(' ');return w.length>4?w.slice(0,4).join(' '):s}s=s.replace(/^(ابو|أبو) /,'أبو ').split(' — ')[0];let w=s.split(' ');if(w.length>4)w=w.slice(0,4);while(w.length>2&&/^(بن|بنت|ابن|أبي|أبو|أم|عبد)$/.test(w[w.length-1]))w.pop();return w.join(' ')}
+const gen2=t=>t.replace(/^أبو /,'أبي ');
+function prepLabels(){LBL=[];for(let i=0;i<N.length;i++)if(RG[i]>0&&RG[i]<13)LBL.push(i);LBL.sort((a,b)=>DEG[b]-DEG[a])}
+
+/* ---------- drawing ---------- */
+let raf=0;function draw(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})}
+function render(){
+ cx.setTransform(DPR,0,0,DPR,0,0);
+ const g=cx.createRadialGradient(ox,oy,0,ox,oy,Math.max(W,H)*0.9);g.addColorStop(0,'#111A47');g.addColorStop(1,'#04071A');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ if(!N.length)return;
+ cx.setTransform(DPR*sc,0,0,DPR*sc,DPR*ox,DPR*oy);
+ const lw=1/sc;
+ // ring bands
+ for(const G of GROUPS){const r0=BAND[G[0]][0],r1=BAND[G[1]][1];cx.beginPath();cx.arc(0,0,r1,0,7);cx.strokeStyle=G[3]+'33';cx.lineWidth=1.2*lw;cx.stroke()}
+ // hexagon of authors
+ cx.beginPath();AU.forEach((i,k)=>{k?cx.lineTo(X[i],Y[i]):cx.moveTo(X[i],Y[i])});cx.closePath();cx.strokeStyle='#E9C46A40';cx.lineWidth=1.5*lw;cx.stroke();
+ const dim=SEL>=0;
+ // edges batched by student ring
+ const e=window.E;cx.lineWidth=0.55*lw;
+ const alpha=dim?0.03:Math.min(0.22,0.1+sc*0.05);
+ for(let r=1;r<=13;r++){cx.beginPath();for(let k=0;k<e.length;k+=2){const b=e[k+1];if(RG[b]!==r)continue;const a=e[k];cx.moveTo(X[a],Y[a]);cx.lineTo(X[b],Y[b])}
+  cx.strokeStyle=hexA(RC[r],alpha);cx.stroke()}
+ // nodes
+ const ZK=Math.max(0.55,Math.min(1.8,sc*2.4));for(let r=1;r<=12;r++){cx.beginPath();cx.fillStyle=hexA(RC[r],dim?0.35:0.95);for(let i=0;i<N.length;i++){if(RG[i]!==r)continue;const s=(0.6+Math.min(3.2,Math.sqrt(DEG[i])*0.28))*ZK*lw;cx.moveTo(X[i]+s,Y[i]);cx.arc(X[i],Y[i],s,0,6.2832)}cx.fill()}
+ // highlight
+ if(HL){cx.lineCap='round';
+  cx.lineWidth=1.1*lw;cx.strokeStyle='#F2D38A88';cx.beginPath();for(const [a,b] of HL.near){cx.moveTo(X[a],Y[a]);cx.lineTo(X[b],Y[b])}cx.stroke();
+  cx.lineWidth=2.6*lw;cx.strokeStyle='#FFD873';cx.beginPath();for(const p of HL.paths){for(let k=1;k<p.length;k++){cx.moveTo(X[p[k-1]],Y[p[k-1]]);cx.lineTo(X[p[k]],Y[p[k]])}}cx.stroke();
+  cx.fillStyle='#FFE9A8';cx.beginPath();for(const i of HL.nodes){cx.moveTo(X[i]+3*lw,Y[i]);cx.arc(X[i],Y[i],3*lw,0,6.2832)}cx.fill();
+  cx.beginPath();cx.arc(X[SEL],Y[SEL],7*lw,0,6.2832);cx.fillStyle='#FFD873';cx.fill();cx.strokeStyle='#fff';cx.lineWidth=1.5*lw;cx.stroke()}
+ // labels (screen space)
+ cx.setTransform(DPR,0,0,DPR,0,0);cx.textAlign='center';cx.textBaseline='middle';
+ const used=[];const fits=(x,y,w)=>{for(const u of used)if(Math.abs(u[0]-x)<(u[2]+w)/2+4&&Math.abs(u[1]-y)<15)return false;used.push([x,y,w]);return true};
+ const sx=i=>ox+X[i]*sc,sy=i=>oy+Y[i]*sc;
+ // group titles on the vertical axis
+ cx.font='600 12px Tajawal,sans-serif';
+ for(const G of GROUPS){const y=oy+(BAND[G[0]][0]+BAND[G[1]][1])/2*sc;if(y>H-10||y<0)continue;const t=G[2],w=cx.measureText(t).width+14;pill(ox,y,t,'#070B26d9',G[3],w);used.push([ox,y,w])}
+ // prophet & authors
+ cx.font='700 17px Amiri,serif';const PT=EN?'The Prophet ﷺ':'النبي ﷺ';pill(sx(P),sy(P),PT,'#7A5A12','#FFE7A8',cx.measureText(PT).width+22,true);used.push([sx(P),sy(P),90]);
+ cx.font='700 14px Amiri,serif';for(const i of AU){const t=NM(i),w=cx.measureText(t).width+20;pill(sx(i),sy(i),t,'#6B4E10','#FFE7A8',w,true);used.push([sx(i),sy(i),w])}
+ // narrator names by importance
+ cx.font='12px Tajawal,sans-serif';let cnt=0;const lim=Math.min(260,Math.floor(30*sc*sc*8+14));
+ const pri=HL?[SEL,...HL.lab]:[];
+ const LST=HL?pri:LBL,lim2=HL?70:lim;for(const i of LST){if(cnt>=lim2)break;const x=sx(i),y=sy(i)-10;if(x<-40||x>W+40||y<150||y>H)continue;const t=short(NM(i));const w=cx.measureText(t).width;if(!fits(x,y,w))continue;
+  cx.fillStyle='#04071Acc';cx.fillText(t,x+1,y+1);cx.fillStyle=(HL&&HL.set.has(i))?'#FFE9A8':(dim?'#ffffff70':'#EAF5EF');cx.fillText(t,x,y);cnt++}
+}
+function pill(x,y,t,bg,fg,w,gold){const h=gold?26:20;cx.fillStyle=bg;cx.strokeStyle=gold?'#F2D38A':'#ffffff22';cx.lineWidth=1;rr(x-w/2,y-h/2,w,h,h/2);cx.fill();cx.stroke();cx.fillStyle=fg;cx.fillText(t,x,y+1)}
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+function hexA(h,a){const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`}
+
+/* ---------- chains ---------- */
+function bfs(s,adj,goal){const prev=new Int32Array(N.length).fill(-2);prev[s]=-1;const q=[s];const found=new Map();
+ for(let h=0;h<q.length;h++){const u=q[h];if(goal(u)&&u!==s){found.set(u,path(prev,u));continue}for(const v of adj[u])if(prev[v]===-2){prev[v]=u;q.push(v)}}return found}
+function path(prev,u){const p=[];while(u>=0){p.push(u);u=prev[u]}return p}
+function select(i){SEL=i;
+ const up=i===P?[]:[...bfs(i,TE,u=>u===P).values()];
+ const down=RG[i]===13?new Map():bfs(i,ST,u=>RG[u]===13);
+ const paths=[...up,...down.values()];
+ const near=[];for(const t of TE[i])near.push([t,i]);for(const s of ST[i])near.push([i,s]);
+ const set=new Set([i]);paths.forEach(p=>p.forEach(x=>set.add(x)));
+ const lab=[...set].filter(x=>RG[x]%13).sort((a,b)=>DEG[b]-DEG[a]);
+ HL={paths,near,nodes:[...set],set,lab,up:up[0]||[i],down};
+ card(i);draw()}
+function clearSel(){SEL=-1;HL=null;document.getElementById('card').classList.remove('show');draw()}
+
+/* ---------- info card ---------- */
+function chainHTML(){const up=HL.up.slice().reverse();const d=HL.down;const PREF=['البخاري','مسلم','أبو داود','الترمذي','النسائي','ابن ماجه'];const F=EN?T.an:' ← عن ';let au=null;for(const nm of PREF){const a=AU.find(x=>N[x][3]===nm);if(a!=null&&d.has(a)){au=a;break}}
+ const down=au!=null?d.get(au):[SEL];
+ const seq=down.concat(up.slice(1));
+ if(seq.length<2)return '';
+ return `<h3>${EN?T.ch:'مثال لطريقٍ متصل في الشجرة'}</h3><div class="chain"${EN?' dir="ltr" style="font-family:inherit;font-size:15px"':''}>${seq.map((x,k)=>{const t=x===P?'<em>'+(EN?T.pr:'النبي ﷺ')+'</em>':(RG[x]===13?'<em>'+esc(NM(x))+'</em>':x===SEL?'<em>'+esc(short(NM(x)))+'</em>':`<u data-i="${x}">${esc(short(NM(x)))}</u>`);return k?(EN?F+t:F+t.replace(/>أبو /,'>أبي ')):t}).join('')}</div>
+ <div class="note">${EN?T.chn:'هذا طريق من شيخٍ إلى تلميذه داخل الشجرة، يوضّح كيف يتصل الراوي بالنبي ﷺ وبأصحاب الكتب. وليس إسنادَ حديثٍ معيّن.'}</div>`}
+function cardEN(i){const x=N[i],c=document.getElementById('card');
+ const tops=(L)=>L.slice().sort((a,b)=>DEG[b]-DEG[a]).slice(0,10).map(j=>`<span data-i="${j}">${esc(short(NM(j)))}</span>`).join('');
+ let body='';const GE=window.GENEN||{};
+ if(i===P){body=`<div class="g">ﷺ — the centre of the tree</div><dl><dt>${T.bo}</dt><dd>Year of the Elephant (53 BH), Makkah</dd><dt>${T.di}</dt><dd>11 AH, Medina</dd><dt>${T.in}</dt><dd>${ST[i].length} ${T.pc}</dd></dl><h3>${T.tp}</h3><div class="cl">${tops(ST[i])}</div>`}
+ else{const gen=RG[i]===13?'Compiler of one of the six books':(GE[RG[i]]||'');
+  body=`<div class="g">${esc(x[14]||gen)}</div><dl>
+  ${x[12]&&RG[i]!==13?`<dt>${T.gr}</dt><dd>${esc(x[12])}</dd>`:''}
+  ${x[13]&&RG[i]!==13?`<dt>${T.rv}</dt><dd>${esc(x[13])}</dd>`:''}
+  ${x[5]?`<dt>${T.bo}</dt><dd>${x[5]}${T.y}</dd>`:''}
+  ${x[4]?`<dt>${T.di}</dt><dd>${x[4]}${T.y}</dd>`:''}
+  ${x[11]?`<dt>${T.pl}</dt><dd>${esc(x[11])}</dd>`:''}
+  <dt>${T.in}</dt><dd>${TE[i].length}${T.tch}${ST[i].length}${T.sts}</dd></dl>
+  ${TE[i].length?`<h3>${T.sh}</h3><div class="cl">${tops(TE[i])}</div>`:''}
+  ${ST[i].length?`<h3>${T.stu}</h3><div class="cl">${tops(ST[i])}</div>`:''}
+  ${chainHTML()}`}
+ c.innerHTML=`<button class="x" aria-label="Close" style="left:auto;right:12px">✕</button><h2 style="margin:2px 44px 4px 0" dir="auto">${i===P?'Prophet Muhammad ﷺ':esc(NM(i))}${i!==P&&x[3]!==NM(i)?`<div style="font-size:17px;opacity:.8">${esc(x[3])}</div>`:''}</h2>${body}<div class="note">${T.src}</div>`;
+ c.classList.add('show');c.scrollTop=0;c.querySelector('.x').onclick=clearSel;
+ c.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>{const j=+el.dataset.i;select(j);focusOn(j)})}
+function card(i){if(EN)return cardEN(i);const x=N[i],c=document.getElementById('card');
+ const tops=(L)=>L.slice().sort((a,b)=>DEG[b]-DEG[a]).slice(0,10).map(j=>`<span data-i="${j}">${esc(short(N[j][3]))}</span>`).join('');
+ let body='';
+ if(i===P){body=`<div class="g">صلى الله عليه وسلم — مركز الشجرة</div><dl><dt>المولد</dt><dd>عام الفيل (٥٣ قبل الهجرة) بمكة</dd><dt>الوفاة</dt><dd>سنة ١١ هـ بالمدينة</dd><dt>في الشجرة</dt><dd>${ar(ST[i].length)} صحابيًّا رووا عنه</dd></dl><h3>من أكثر الصحابة رواية</h3><div class="cl">${tops(ST[i])}</div>`}
+ else{const gen=RG[i]===13?'من أصحاب الكتب الستة':(GEN[RG[i]]||'');
+  body=`<div class="g">${esc(x[9]||gen)}${x[9]?'':''}</div><dl>
+  ${x[6]&&RG[i]!==13?`<dt>الحكم</dt><dd>${esc(x[6])}</dd>`:''}
+  ${x[7]&&RG[i]!==13?`<dt>روى له</dt><dd>${esc(x[7])}</dd>`:''}
+  ${x[5]?`<dt>المولد</dt><dd>سنة ${ar(x[5])} هـ</dd>`:''}
+  ${x[4]?`<dt>الوفاة</dt><dd>سنة ${ar(x[4])} هـ</dd>`:''}
+  ${x[8]?`<dt>البلدان</dt><dd>${esc(x[8])}</dd>`:''}
+  <dt>في الشجرة</dt><dd>${ar(TE[i].length)} من الشيوخ • ${ar(ST[i].length)} من التلاميذ</dd></dl>
+  ${TE[i].length?`<h3>من شيوخه</h3><div class="cl">${tops(TE[i])}</div>`:''}
+  ${ST[i].length?`<h3>من تلاميذه</h3><div class="cl">${tops(ST[i])}</div>`:''}
+  ${chainHTML()}`}
+ c.innerHTML=`<button class="x" aria-label="إغلاق">✕</button><h2>${i===P?'النبي محمد ﷺ':esc(x[3])}</h2>${body}<div class="note">بيانات الرواة وصلاتهم من موسوعة علماء المسلمين (muslimscholars.info)، وترتيب الطبقات على تقريب التهذيب. للتعليم والتقريب، وقد يقع فيها خطأ.</div>`;
+ c.classList.add('show');c.scrollTop=0;
+ c.querySelector('.x').onclick=clearSel;
+ c.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>{const j=+el.dataset.i;select(j);focusOn(j)})}
+function focusOn(i){const t=Math.min(0.7,Math.max(sc,0.42));const target={sc:t,ox:W/2-X[i]*t,oy:H*0.3-Y[i]*t};animTo(target)}
+function animTo(T){const s0={sc,ox,oy},t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/350),e=1-Math.pow(1-k,3);sc=s0.sc+(T.sc-s0.sc)*e;ox=s0.ox+(T.ox-s0.ox)*e;oy=s0.oy+(T.oy-s0.oy)*e;render();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+
+/* ---------- search & chips ---------- */
+const norm=s=>s.replace(/[أإآا]/g,'ا').replace(/ة/g,'ه').replace(/[ىي]/g,'ي').replace(/[\u064B-\u0652ـ]/g,'');
+const q=document.getElementById('q'),res=document.getElementById('res');
+q.oninput=()=>{const raw=q.value.trim().toLowerCase().replace(/['’`]/g,''),v=norm(q.value.trim());if(v.length<2){res.style.display='none';return}const out=[];
+ for(let i=0;i<N.length&&out.length<40;i++){if(norm(N[i][3]).includes(v)||(N[i][10]&&N[i][10].toLowerCase().replace(/['’`]/g,'').includes(raw)))out.push(i)}out.sort((a,b)=>DEG[b]-DEG[a]);
+ res.innerHTML=out.slice(0,20).map(i=>EN?`<div data-i="${i}" dir="auto">${esc(NM(i))}<small>${RG[i]===13?T.auth:RG[i]===1?T.comp:esc(GENEN[RG[i]]||'')}</small></div>`:`<div data-i="${i}">${esc(N[i][3])}<small>${RG[i]===13?'صاحب كتاب':RG[i]===1?'صحابي':esc((GEN[RG[i]]||'').replace(/^من /,''))}</small></div>`).join('')||`<div>${EN?T.none:'لا نتائج'}</div>`;res.style.display='block';
+ res.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>{const i=+el.dataset.i;res.style.display='none';q.value='';q.blur();select(i);focusOn(i)})};
+const CHEN={'أبو هريرة':'Abu Hurayrah','عائشة':'Aishah','ابن عمر':'Ibn Umar','أنس بن مالك':'Anas ibn Malik','ابن عباس':'Ibn Abbas','جابر':'Jabir','الزهري':'al-Zuhri','نافع مولى ابن عمر':'Nafi\'','الإمام مالك':'Imam Malik','سفيان الثوري':'Sufyan al-Thawri','أحمد بن حنبل':'Ahmad ibn Hanbal'};
+function chips(){const want=[['أبو هريرة','أبو هريرة'],['عائشة بنت أبي بكر','عائشة'],['عبد الله بن عمر بن الخطاب','ابن عمر'],['أنس بن مالك بن النضر','أنس بن مالك'],['عبد الله بن العباس','ابن عباس'],['جابر بن عبد الله بن عمرو','جابر'],['ابن شهاب الزهري','الزهري'],['نافع','نافع مولى ابن عمر'],['مالك بن أنس بن مالك بن أبي عامر','الإمام مالك'],['سفيان بن سعيد','سفيان الثوري'],['أحمد بن حنبل','أحمد بن حنبل']];
+ const el=document.getElementById('chips');el.innerHTML='';
+ for(const [k,l] of want){let best=-1;for(let i=0;i<N.length;i++)if(RG[i]%13&&N[i][3].startsWith(k)&&(best<0||DEG[i]>DEG[best]))best=i;if(best<0)continue;const c=document.createElement('span');c.className='chip';c.textContent=EN?(CHEN[l]||l):l;c.onclick=()=>{select(best);focusOn(best)};el.appendChild(c)}}
+
+/* ---------- gestures ---------- */
+const pts=new Map();let moved=0,last=null,pinch=null;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;res.style.display='none';if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),sc,ox,oy,mx:(a[0]+b[0])/2,my:(a[1]+b[1])/2}}last=[e.clientX,e.clientY]});
+cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);const dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pts.size===2&&pinch){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);const ns=Math.max(0.15,Math.min(8,pinch.sc*d/pinch.d));const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
+  ox=mx-(pinch.mx-pinch.ox)*ns/pinch.sc;oy=my-(pinch.my-pinch.oy)*ns/pinch.sc;sc=ns;moved=99;draw();return}
+ if(pts.size===1){moved+=Math.abs(dx)+Math.abs(dy);if(moved>6){ox+=dx;oy+=dy;draw()}}});
+const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(pts.size<2)pinch=null;
+ if(pts.size===0&&moved<=6){const i=pick(e.clientX,e.clientY);if(i>=0)select(i);else if(SEL>=0)clearSel()}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*0.0015))},{passive:false});
+function zoomAt(x,y,f){const ns=Math.max(0.15,Math.min(8,sc*f));ox=x-(x-ox)*ns/sc;oy=y-(y-oy)*ns/sc;sc=ns;draw()}
+document.getElementById('zi').onclick=()=>zoomAt(W/2,H/2,1.6);
+document.getElementById('zo').onclick=()=>zoomAt(W/2,H/2,1/1.6);
+document.getElementById('zr').onclick=()=>{clearSel();fit()};
+document.getElementById('bk').onclick=e=>{if(history.length>1){e.preventDefault();history.back()}};
+resize();
+</script>
+</body>
+</html>
