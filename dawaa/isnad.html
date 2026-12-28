@@ -58,6 +58,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#041F18;color:#F4ECD8;
 <div class="lg" id="lg"></div>
 <div class="card" id="card"></div>
 <div id="ld"><div><b>شجرة الإسناد</b><small id="lds">جارٍ تحميل آلاف الرواة…</small></div></div>
+<script>try{const IV='6';fetch('isnad/v.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(t&&t!==IV&&sessionStorage.getItem('iv')!==t){sessionStorage.setItem('iv',t);location.replace(location.pathname+'?'+(/lang=en/.test(location.search)?'lang=en&':'')+'v='+t+location.hash)}}).catch(()=>{})}catch(e){}</script>
 <script>
 'use strict';
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
