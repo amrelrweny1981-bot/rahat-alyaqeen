@@ -74,7 +74,7 @@ h1{font-family:Amiri,serif;color:#F2D38A;font-size:28px;line-height:1.15}
   <div class="seek"><span id="tm">0:00</span><input id="sk" type="range" min="0" max="1000" value="0"></div></div>
  <button class="pbt" id="px" aria-label="إغلاق">✕</button>
 </div></div>
-<audio id="aud" preload="none"></audio>
+<audio id="aud" preload="auto"></audio>
 <script src="lessons.js"></script>
 <script>
 const $=s=>document.querySelector(s), app=$('#app'), aud=$('#aud');
@@ -103,7 +103,7 @@ aud.addEventListener('canplay',()=>{if(WANT&&aud.paused)aud.play().catch(()=>{})
 aud.addEventListener('playing',()=>{ERR=false});
 aud.addEventListener('pause',()=>{if(!aud.ended&&aud.readyState>2)WANT=false});
 aud.addEventListener('error',()=>{if(!aud.src)return;ERR=true;WANT=false;ui();render(true)});
-const stat=()=>ERR?'تعذّر التحميل — اضغط ▶ للمحاولة':(WANT&&(aud.paused||aud.readyState<3))?'جارٍ التحميل…':aud.paused?'متوقف':'جارٍ التشغيل';
+const stat=()=>ERR?'تعذّر التحميل — اضغط ▶ للمحاولة':(WANT&&(aud.paused||aud.readyState<3))?'جارٍ التحميل…'+(DLP>0&&DLP<100?' '+ar(DLP)+'٪':''):aud.paused?'متوقف':'جارٍ التشغيل';
 aud.addEventListener('ended',()=>{if(Q.i<Q.list.length-1){Q.i++;start(0)}else ui()});
 $('#pp').onclick=()=>{if(!aud.src){const L=LS.g('dq_last');if(L)resume();return}if(ERR){start(Math.floor(aud.currentTime||0));return}if(aud.paused){WANT=true;aud.play().catch(()=>{});ui()}else{WANT=false;aud.pause()}};
 $('#pnx').onclick=()=>{if(Q.i<Q.list.length-1){Q.i++;start(0)}};
@@ -117,7 +117,7 @@ const AV=APP?(()=>{try{return APP.ver()}catch(e){return 0}})():0;
 let bgT=null,bgOn=false;
 function bg(on){if(!APP)return;clearTimeout(bgT);if(on){if(!bgOn){bgOn=true;try{APP.playing(true,(Q.list[Q.i]||[0,''])[1]+' — '+Q.sh)}catch(e){}}}
  else bgT=setTimeout(()=>{if(aud.paused){bgOn=false;try{APP.playing(false,'')}catch(e){}}},8000)}
-aud.addEventListener('playing',()=>{bg(true);if(APP&&AV>=21){try{APP.prefetch(URL_A((Q.list[Q.i]||[0])[0]),(Q.list[Q.i]||[0,'درس'])[1]+'.mp3')}catch(e){}}});
+aud.addEventListener('playing',()=>{bg(true);if(APP&&AV==21){try{APP.prefetch(URL_A((Q.list[Q.i]||[0])[0]),(Q.list[Q.i]||[0,'درس'])[1]+'.mp3')}catch(e){}}});
 aud.addEventListener('pause',()=>bg(false));aud.addEventListener('ended',()=>bg(false));
 function saved(id){if(!APP||AV<21)return false;try{return APP.has(URL_A(id))}catch(e){return false}}
 function keep(on){try{APP&&APP.keepOn(on)}catch(e){}try{if(on&&navigator.wakeLock&&!window._wl)navigator.wakeLock.request('screen').then(l=>{window._wl=l;l.addEventListener('release',()=>{window._wl=null})}).catch(()=>{});if(!on&&window._wl){window._wl.release();window._wl=null}}catch(e){}}
@@ -128,6 +128,17 @@ window.dqBack=function(){if(location.hash&&location.hash!=='#'){history.back();r
 function fitHome(){app.style.zoom='';if(location.hash&&location.hash!=='#')return;let z=1;for(let k=0;k<8&&document.documentElement.scrollHeight>innerHeight+2&&z>.66;k++){z-=.05;app.style.zoom=z}}
 addEventListener('resize',()=>{if(!location.hash||location.hash==='#')fitHome()});
 function unfit(){app.style.zoom=''}
+
+/* ---------- smooth playback: full download in app + stall recovery ---------- */
+let stT=null,DLP=-1;
+function reloadAt(){const t=aud.currentTime||0,id=(Q.list[Q.i]||[0])[0];if(!id)return;WANT=true;aud.src=URL_A(id);aud.load();
+ aud.addEventListener('loadedmetadata',function f(){try{aud.currentTime=t}catch(e){}aud.removeEventListener('loadedmetadata',f)});aud.play().catch(()=>{})}
+function watch(){clearTimeout(stT);stT=setTimeout(()=>{if(WANT&&(aud.paused||aud.readyState<3))reloadAt()},9000)}
+aud.addEventListener('waiting',watch);aud.addEventListener('stalled',watch);
+aud.addEventListener('playing',()=>{clearTimeout(stT)});
+window.rCacheProg=p=>{DLP=p;if(WANT&&aud.readyState<3)ui()};
+window.rCached=()=>{DLP=100;if(WANT&&(aud.paused||aud.readyState<3))reloadAt();render(true)};
+aud.addEventListener('playing',()=>{if(APP&&AV>=22){const c=Q.list[Q.i],n=Q.list[Q.i+1];DLP=-1;try{if(c&&!APP.has(URL_A(c[0])))APP.cache(URL_A(c[0]),c[1]+'.mp3');if(n)APP.prefetch(URL_A(n[0]),n[1]+'.mp3')}catch(e){}}});
 /* ---------- views ---------- */
 function home(){const L=LS.g('dq_last'),R=LS.g('dq_read');setTimeout(fitHome,30);
  app.innerHTML=`<div class="bism">بسم الله الرحمن الرحيم</div>
@@ -144,7 +155,7 @@ function sheikh(id){const s=SH.find(x=>x.id==id);if(!s)return lessons();
  app.innerHTML=hdr(s.n,s.d)+s.g.map((g,gi)=>`<a class="row" href="#g/${id}/${gi}"><div class="fold">📁</div><div><b>${g[0]}</b><small>${ar(g[1].length)} ${g[1].length>10?'درسًا':'دروس'}</small></div><span class="ch">‹</span></a>`).join('')}
 function group(id,gi){const s=SH.find(x=>x.id==id),g=s&&s.g[gi];if(!g)return lessons();
  const cur=Q.sid==id&&Q.gi==gi;
- app.innerHTML=hdr(g[0],s.n+' — '+ar(g[1].length)+' درس')+(APP&&AV>=21?'<div class="note" style="margin-top:-6px">💡 على الواي فاي يُحفظ كل درس تسمعه، فتسمعه بعد ذلك بدون نت</div>':'')+g[1].map((t,i)=>{const on=cur&&Q.i==i;return `<button class="row${on?' on':''}" onclick="playList('${id}',${gi},${i})"><span class="pl">${on&&(!aud.paused||WANT)?'❚❚':'▶'}</span><div><b style="font-size:17px">${esc(t[1])}</b>${on?'<small>'+stat()+'</small>':(saved(t[0])?'<small style="color:#9fd8a0">✓ محفوظ للاستماع بدون نت</small>':'')}</div></button>`}).join('')}
+ app.innerHTML=hdr(g[0],s.n+' — '+ar(g[1].length)+' درس')+(APP&&AV>=21?'<div class="note" style="margin-top:-6px">💡 يُحفظ الدرس على جهازك أثناء الاستماع، فيستمر بلا تقطيع وتسمعه بعد ذلك بدون نت</div>':'')+g[1].map((t,i)=>{const on=cur&&Q.i==i;return `<button class="row${on?' on':''}" onclick="playList('${id}',${gi},${i})"><span class="pl">${on&&(!aud.paused||WANT)?'❚❚':'▶'}</span><div><b style="font-size:17px">${esc(t[1])}</b>${on?'<small>'+stat()+'</small>':(saved(t[0])?'<small style="color:#9fd8a0">✓ محفوظ للاستماع بدون نت</small>':'')}</div></button>`}).join('')}
 async function bookHome(){app.innerHTML=hdr('كتب أهل العلم','الحديث • التفسير • السيرة • العلماء');const B=await books();
  app.innerHTML+=Object.entries(SCH).map(([k,s])=>`<a class="row" href="#sch/${k}"><div class="av">${s.a}</div><div><b>${s.n}</b><small>${s.d} • ${ar(B.filter(b=>inC(b,k)).length)} كتابًا</small></div><span class="ch">‹</span></a>`).join('')+`<div class="note">يُضاف المزيد قريبًا بإذن الله</div>`}
 async function scholar(k){const s=SCH[k];const B=(await books()).filter(b=>inC(b,k));
