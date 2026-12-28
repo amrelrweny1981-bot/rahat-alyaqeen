@@ -178,7 +178,7 @@ function pick(px,py){const wx=(px-ox)/sc,wy=(py-oy)/sc,rr=Math.max(6,22/sc);let 
 
 /* ---------- labels ---------- */
 let LBL=[];
-function short(s){if(EN){s=s.split(',')[0];const w=s.split(' ');return w.length>4?w.slice(0,4).join(' '):s}s=s.replace(/^(ابو|أبو) /,'أبو ').split(' — ')[0];let w=s.split(' ');if(w.length>4)w=w.slice(0,4);while(w.length>2&&/^(بن|بنت|ابن|أبي|أبو|أم|عبد)$/.test(w[w.length-1]))w.pop();return w.join(' ')}
+function short(s){if(EN){s=s.split(',')[0];const w=s.split(' ');return w.length>4?w.slice(0,4).join(' '):s}s=s.replace(/^(ابو|أبو) /,'أبو ').split(' — ')[0];const C=/^(بن|بنت|ابن|إبن|أبي|ابي|أبى|ابى|أبو|ابو|أم|ام|عبد|ذي|ذو|مولى|والد|والدة|من|عن|في|و)$/;const all=s.split(' ');let k=Math.min(3,all.length);while(k<all.length&&k<6&&C.test(all[k-1]))k++;let w=all.slice(0,k);while(w.length>1&&C.test(w[w.length-1]))w.pop();return w.join(' ')}
 const gen2=t=>t.replace(/^أبو /,'أبي ');
 function prepLabels(){LBL=[];for(let i=0;i<N.length;i++)if(RG[i]>0&&RG[i]<13)LBL.push(i);LBL.sort((a,b)=>DEG[b]-DEG[a])}
 
