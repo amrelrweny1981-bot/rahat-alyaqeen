@@ -83,7 +83,8 @@ const $=s=>document.querySelector(s), app=$('#app'), aud=$('#aud');
 const LS={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const URL_A=id=>'https://audio.islamweb.net/audio/download/'+id;
+const ARC=id=>typeof id==='string'&&id.slice(0,2)==='a:';
+const URL_A=id=>ARC(id)?'https://archive.org/download/'+id.slice(2).split('/').map(encodeURIComponent).join('/'):'https://audio.islamweb.net/audio/download/'+id;
 const BUK_MAX=7189,URL_B=n=>n<=1998?'https://archive.org/download/ahadith_albokhari_7563hadith_mouhsine_maroc2015/'+String(n).padStart(4,'0')+'.mp3':'https://archive.org/download/ahadith_albokhari_7563hadith_mouhsine_maroc2014/'+n+'.mp3';
 const URL_M=f=>'https://archive.org/download/saheh-muslim-mp3/'+f;
 const SRC=id=>(Q.u||URL_A)(id);
@@ -116,7 +117,7 @@ aud.addEventListener('error',()=>{if(!aud.src)return;if(Q.book&&Q.u===URL_B&&Q.i
 const RD=[2,4,7,12,20,30,45];
 function nativeMode(){NMODE=true;RECON=true;WANT=true;NTRY=0;NLAST=-1;CQ=null;cacheNow();ui();render(true);
  const chk=()=>{if(!NMODE)return;if(DLP===NLAST){if(++NTRY>6){NMODE=false;RECON=false;ERR=true;WANT=false;ui();render(true);return}CQ=null;cacheNow()}NLAST=DLP;NWT=setTimeout(chk,30000)};NWT=setTimeout(chk,30000)}
-function retry(){clearTimeout(RTT);if(NMODE)return;if(RT>=1&&APP&&AV>=22&&AV<24){nativeMode();return}const go=()=>{if(!WANT&&!RECON)return;start(Math.floor(LP),true)};if(RT<RD.length){RECON=true;WANT=true;const d=RD[RT++]*1000;ui();render(true);if(navigator.onLine===false){const f=()=>{window.removeEventListener('online',f);clearTimeout(RTT);RTT=setTimeout(go,1500)};window.addEventListener('online',f);RTT=setTimeout(go,d*3)}else RTT=setTimeout(go,d);return}RECON=false;ERR=true;WANT=false;ui();render(true)}
+function retry(){clearTimeout(RTT);if(NMODE)return;if(RT>=1&&APP&&AV>=22&&AV<24&&!ARC((Q.list[Q.i]||[0])[0])){nativeMode();return}const go=()=>{if(!WANT&&!RECON)return;start(Math.floor(LP),true)};if(RT<RD.length){RECON=true;WANT=true;const d=RD[RT++]*1000;ui();render(true);if(navigator.onLine===false){const f=()=>{window.removeEventListener('online',f);clearTimeout(RTT);RTT=setTimeout(go,1500)};window.addEventListener('online',f);RTT=setTimeout(go,d*3)}else RTT=setTimeout(go,d);return}RECON=false;ERR=true;WANT=false;ui();render(true)}
 const stat=()=>ERR?'تعذّر التحميل — اضغط ▶ للمحاولة':RECON&&(aud.paused||aud.readyState<3)?(navigator.onLine===false?'النت مقطوع — هيكمّل لوحده أول ما يرجع':NMODE?'جارٍ تجهيز الدرس للتشغيل…'+(DLP>0&&DLP<100?' '+ar(DLP)+'٪':''):'جارٍ إعادة الاتصال…'):(WANT&&(aud.paused||aud.readyState<3))?'جارٍ التحميل…'+(DLP>0&&DLP<100?' '+ar(DLP)+'٪':''):aud.paused?'متوقف':'جارٍ التشغيل';
 aud.addEventListener('ended',()=>{if(Q.i<Q.list.length-1){Q.i++;start(0)}else if(Q.book&&Q.next!=null){AUTO={b:Q.book,c:Q.next};location.hash='#read/'+Q.book+'/'+Q.next}else ui()});
 $('#pp').onclick=()=>{if(!aud.src){const L=LS.g('dq_last');if(L)resume();return}if(ERR||RECON){start(Math.floor(LP||0));return}if(aud.paused){WANT=true;aud.play().catch(()=>{});ui()}else{WANT=false;aud.pause()}};
@@ -137,9 +138,9 @@ const AV=APP?(()=>{try{return APP.ver()}catch(e){return 0}})():0;
 let bgT=null,bgOn=false;
 function bg(on){if(!APP)return;clearTimeout(bgT);if(on){if(!bgOn){bgOn=true;try{APP.playing(true,(Q.list[Q.i]||[0,''])[1]+' — '+Q.sh)}catch(e){}}}
  else bgT=setTimeout(()=>{if(aud.paused){bgOn=false;try{APP.playing(false,'')}catch(e){}}},8000)}
-aud.addEventListener('playing',()=>{bg(true);if(APP&&AV==21){try{APP.prefetch(SRC((Q.list[Q.i]||[0])[0]),(Q.list[Q.i]||[0,'درس'])[1]+'.mp3')}catch(e){}}});
+aud.addEventListener('playing',()=>{bg(true);if(APP&&AV==21&&!ARC((Q.list[Q.i]||[0])[0])){try{APP.prefetch(SRC((Q.list[Q.i]||[0])[0]),(Q.list[Q.i]||[0,'درس'])[1]+'.mp3')}catch(e){}}});
 aud.addEventListener('pause',()=>bg(false));aud.addEventListener('ended',()=>bg(false));
-function saved(id){if(!APP||AV<21)return false;try{return APP.has(URL_A(id))}catch(e){return false}}
+function saved(id){if(!APP||AV<21||ARC(id))return false;try{return APP.has(URL_A(id))}catch(e){return false}}
 function keep(on){try{APP&&APP.keepOn(on)}catch(e){}try{if(on&&navigator.wakeLock&&!window._wl)navigator.wakeLock.request('screen').then(l=>{window._wl=l;l.addEventListener('release',()=>{window._wl=null})}).catch(()=>{});if(!on&&window._wl){window._wl.release();window._wl=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&location.hash.startsWith('#read/'))keep(true)});
 if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('nexttrack',()=>{if(Q.i<Q.list.length-1){Q.i++;start(0)}});navigator.mediaSession.setActionHandler('previoustrack',()=>{if(Q.i>0){Q.i--;start(0)}})}catch(e){}
@@ -159,10 +160,10 @@ aud.addEventListener('playing',()=>{clearTimeout(stT)});
 window.rCacheProg=p=>{DLP=p;if(WANT&&aud.readyState<3){ui();if(NMODE)render(true)}};
 window.rCached=()=>{DLP=100;NMODE=false;clearTimeout(NWT);if(WANT&&(aud.paused||aud.readyState<3))reloadAt();render(true);pfNext()};
 let CQ=null;
-function cacheNow(){if(!(APP&&AV>=22))return;const c=Q.list[Q.i];if(!c||CQ===c[0])return;try{if(APP.has(SRC(c[0])))return;CQ=c[0];APP.cache(SRC(c[0]),c[1]+'.mp3')}catch(e){}}
+function cacheNow(){if(!(APP&&AV>=22))return;const c=Q.list[Q.i];if(!c||CQ===c[0]||ARC(c[0]))return;try{if(APP.has(SRC(c[0])))return;CQ=c[0];APP.cache(SRC(c[0]),c[1]+'.mp3')}catch(e){}}
 const metered=()=>{try{return AV>=23?APP.metered():false}catch(e){return true}};
 aud.addEventListener('playing',()=>{if(!(APP&&AV>=22))return;if(!metered())cacheNow();else{try{if(APP.has(SRC(Q.list[Q.i][0])))pfNext()}catch(e){}}});
-function pfNext(){const n=Q.list[Q.i+1];try{if(n&&APP&&AV>=22)APP.prefetch(SRC(n[0]),n[1]+'.mp3')}catch(e){}}
+function pfNext(){const n=Q.list[Q.i+1];if(n&&ARC(n[0]))return;try{if(n&&APP&&AV>=22)APP.prefetch(SRC(n[0]),n[1]+'.mp3')}catch(e){}}
 aud.addEventListener('timeupdate',()=>{if(APP&&AV>=22&&aud.currentTime>120){KEEP=true;cacheNow()}});
 let AUTO=null;
 function mark(){document.querySelectorAll('.rd p.now').forEach(p=>p.classList.remove('now'));if(!Q.book||Q.u!==URL_B)return;const t=Q.list[Q.i];if(!t)return;const p=document.getElementById('h'+t[0]);if(p){p.classList.add('now');try{p.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){p.scrollIntoView()}}}
