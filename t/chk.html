@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><pre id=o>...</pre><script src="../dawaa/lessons.js?r=1"></script><script>
+const ids=(new URLSearchParams(location.search).get('s')||'').split(',');let L=[];
+for(const s of window.SH)if(ids.includes(s.id))for(const g of s.g)for(const l of g[1])if(String(l[0]).startsWith('a:'))L.push([s.id,l[0].slice(2),l[1]]);
+const U=p=>'https://archive.org/download/'+p.split('/').map(encodeURIComponent).join('/');
+let bad=[],ok=0,i=0;async function w(){while(i<L.length){const x=L[i++];try{const r=await fetch(U(x[1]),{headers:{Range:'bytes=0-1'}});if(r.status==206||r.status==200)ok++;else bad.push(r.status+' '+x.join(' | '))}catch(e){bad.push('ERR '+x.join(' | '))}o.textContent='checking '+(ok+bad.length)+'/'+L.length}}
+Promise.all([w(),w(),w(),w(),w(),w()]).then(()=>o.textContent='DONE ok='+ok+' bad='+bad.length+'\n'+bad.join('\n'));
+</script>
