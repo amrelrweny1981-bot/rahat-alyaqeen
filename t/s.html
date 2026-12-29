@@ -1,6 +1,7 @@
 <!DOCTYPE html><meta charset="utf-8"><body><pre id=o>...</pre><script>
+function fix(t){if(!/[\u00C0-\u00FF]/.test(t))return t;try{const b=new Uint8Array([...t].map(c=>c.charCodeAt(0)&255));return new TextDecoder('windows-1256').decode(b)}catch(e){return t}}
 const p=new URLSearchParams(location.search),o=document.getElementById('o');
 if(p.get('q')){fetch('https://archive.org/advancedsearch.php?q='+encodeURIComponent(p.get('q'))+'&fl[]=identifier&fl[]=title&fl[]=item_size&fl[]=downloads&sort[]=downloads+desc&rows='+(p.get('n')||80)+'&output=json').then(r=>r.json()).then(d=>{o.textContent='FOUND '+d.response.numFound+'\n'+d.response.docs.map(x=>x.identifier+' | '+x.title+' | '+Math.round((x.item_size||0)/1e6)+'MB | '+x.downloads).join('\n')})}
 else{const id=p.get('id'),f=p.get('f')||'';fetch('https://archive.org/metadata/'+id).then(r=>r.json()).then(d=>{const fs=(d.files||[]).filter(x=>/\.mp3$/i.test(x.name)&&x.source==='original'&&x.name.includes(f));
-o.textContent='N='+fs.length+' '+(d.metadata&&d.metadata.title)+'\n'+fs.map(x=>x.name+'|'+(x.title||'')+'|'+Math.round(+x.length||0)+'s|'+Math.round((x.size||0)/1e6)+'MB').join('\n')})}
+o.textContent='N='+fs.length+' '+(d.metadata&&d.metadata.title)+'\n'+fs.map(x=>x.name+'|'+fix(x.title||'')+'|'+Math.round((+x.length||0)/60)+'m|'+Math.round((x.size||0)/1e6)).join('\n')})}
 </script>
