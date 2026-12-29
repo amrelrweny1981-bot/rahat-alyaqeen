@@ -1,5 +1,5 @@
 <!DOCTYPE html><meta charset="utf-8"><body><pre id=o>...</pre><script>
 const p=new URLSearchParams(location.search),id=p.get('id'),f=p.get('f')||'';
 fetch('https://archive.org/metadata/'+id).then(r=>r.json()).then(d=>{const fs=(d.files||[]).filter(x=>/\.mp3$/i.test(x.name)&&(x.source==='original'||!p.get('orig'))&&x.name.includes(f));
-document.getElementById('o').textContent='N='+fs.length+' title='+(d.metadata&&d.metadata.title)+'\n'+fs.map(x=>x.name+'|'+(x.length||'')+'|'+Math.round((x.size||0)/1e6)).join('\n')}).catch(e=>document.getElementById('o').textContent='ERR '+e)
+document.getElementById('o').textContent='N='+fs.length+' title='+(d.metadata&&d.metadata.title)+'\n'+fs.map(x=>x.name+'|'+(x.title||'')+'|'+(x.album||'')+'|'+(x.length||'')+'|'+Math.round((x.size||0)/1e6)).join('\n')}).catch(e=>document.getElementById('o').textContent='ERR '+e)
 </script>
