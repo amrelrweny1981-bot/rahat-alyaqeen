@@ -32,6 +32,7 @@ h1{font-family:Amiri,serif;color:#F2D38A;font-size:28px;line-height:1.15}
 .quote{text-align:center;font-family:Amiri,serif;font-size:14px;opacity:.8;margin-top:16px;line-height:1.8}
 .row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#ffffff0d;border:1px solid #F2D38A33;margin-bottom:10px;width:100%;text-align:right;color:inherit;font-family:inherit;cursor:pointer}
 .row.on{border-color:#E9C46A;background:#E9C46A1a}
+.row{direction:rtl}.lw{position:relative}.row.hasdl{padding-left:62px}.dlb{position:absolute;left:10px;top:50%;transform:translateY(-60%);width:44px;height:44px;border-radius:50%;border:1.5px solid #E9C46A88;background:#0B3529;color:#F2D38A;font-size:17px;font-family:Tajawal,sans-serif;display:grid;place-items:center;cursor:pointer}.dlb.ok{color:#9fd8a0;border-color:#9fd8a088}.dlall{display:block;width:100%;margin:0 0 12px;padding:11px 14px;border-radius:14px;border:1.5px dashed #E9C46A99;background:#E9C46A12;color:#F2D38A;font-family:Tajawal,sans-serif;font-size:15px;cursor:pointer}
 .av{width:52px;height:52px;border-radius:50%;background:linear-gradient(160deg,#8C6A1F,#4A3408);border:1.5px solid #E9C46A;display:grid;place-items:center;font-family:Amiri,serif;color:#FFE7A8;font-size:22px;flex:none}
 .row b{font-family:Amiri,serif;font-size:19px;color:#F4E9CF;display:block;line-height:1.35}
 .row.on b{color:#F2D38A}
@@ -83,8 +84,9 @@ const $=s=>document.querySelector(s), app=$('#app'), aud=$('#aud');
 const LS={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const ARC=id=>typeof id==='string'&&id.slice(0,2)==='a:';
-const URL_A=id=>ARC(id)?'https://archive.org/download/'+id.slice(2).split('/').map(encodeURIComponent).join('/'):'https://audio.islamweb.net/audio/download/'+id;
+const ARC=id=>typeof id==='string'&&id.slice(0,2)==='a:'&&AV<25;
+const ISA=id=>typeof id==='string'&&id.slice(0,2)==='a:';
+const URL_A=id=>ISA(id)?'https://archive.org/download/'+id.slice(2).split('/').map(encodeURIComponent).join('/'):'https://audio.islamweb.net/audio/download/'+id;
 const BUK_MAX=7189,URL_B=n=>n<=1998?'https://archive.org/download/ahadith_albokhari_7563hadith_mouhsine_maroc2015/'+String(n).padStart(4,'0')+'.mp3':'https://archive.org/download/ahadith_albokhari_7563hadith_mouhsine_maroc2014/'+n+'.mp3';
 const URL_M=f=>'https://archive.org/download/saheh-muslim-mp3/'+f;
 const SRC=id=>(Q.u||URL_A)(id);
@@ -100,7 +102,7 @@ function goBack(){if(history.length>1)history.back();else location.hash=''}
 let Q={list:[],i:0,sh:'',g:''},WANT=false,ERR=false,LP=0,RT=0,RTT=null,RECON=false,NMODE=false,NWT=null,NTRY=0,NLAST=-1;
 function playList(sid,gi,i){const s=SH.find(x=>x.id==sid),g=s.g[gi];Q={list:g[1],i,sid,gi,sh:s.n,g:g[0]};start(0)}
 let CURU='',KEEP=false;
-function nat(u,n){if(!(APP&&AV>=24&&/islamweb\.net/.test(u)))return;try{if(CURU&&CURU!==u&&!KEEP&&metered())APP.cancel(CURU);if(CURU!==u)KEEP=false;CURU=u;if(!APP.has(u))APP.stream(u,(n||'درس')+'.mp3')}catch(e){}}
+function nat(u,n){if(!(APP&&AV>=24&&(/islamweb\.net/.test(u)||(AV>=25&&/archive\.org/.test(u)))))return;try{if(CURU&&CURU!==u&&!KEEP&&metered())APP.cancel(CURU);if(CURU!==u)KEEP=false;CURU=u;if(!APP.has(u))APP.stream(u,(n||'درس')+'.mp3')}catch(e){}}
 window.rCacheFail=()=>{if(WANT&&AV>=24&&(aud.paused||aud.readyState<3))retry()};
 function start(pos,keep){const t=Q.list[Q.i];nat(SRC(t[0]),t[1]);WANT=true;ERR=false;LP=pos||0;clearTimeout(RTT);if(!keep){RT=0;RECON=false;NMODE=false;clearTimeout(NWT);DLP=-1}aud.src=SRC(t[0]);aud.load();
  if(pos){aud.addEventListener('loadedmetadata',function f(){aud.currentTime=pos;aud.removeEventListener('loadedmetadata',f)})}
@@ -129,7 +131,7 @@ function resume(){const L=LS.g('dq_last');if(!L)return;const s=SH.find(x=>x.id==
 /* ---------- app bridge (same as راحة اليقين) ---------- */
 const APP=(()=>{try{return window.RahaApp&&RahaApp.ok()?RahaApp:null}catch(e){return null}})();
 const AV=APP?(()=>{try{return APP.ver()}catch(e){return 0}})():0;
-(function(){if(!APP||AV>=24)return;const t=LS.g('dq_upd',0);if(Date.now()-t<2*864e5)return;
+(function(){if(!APP||AV>=25)return;const t=LS.g('dq_upd',0);if(Date.now()-t<2*864e5)return;
  const d=document.createElement('div');d.id='upd';d.setAttribute('style','position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:99;background:linear-gradient(160deg,#1E6A51,#0B3529);border:1.5px solid #E9C46A;border-radius:18px;padding:12px 14px;color:#FFF3D6;font-family:Tajawal,sans-serif;box-shadow:0 8px 24px #0009;display:flex;gap:10px;align-items:center');
  d.innerHTML='<div style="flex:1;line-height:1.5"><b style="color:#F2D38A;font-size:16px">نسخة جديدة من التطبيق</b><div style="font-size:13.5px">تشغيل الدروس أسرع، ويكمّل لوحده لو النت قطع</div></div><a href="app.apk" style="background:#F2D38A;color:#3A2A05;border-radius:14px;padding:9px 14px;font-weight:700;text-decoration:none;white-space:nowrap">تحديث</a><button aria-label="إغلاق" style="background:none;border:0;color:#F2D38A;font-size:20px">✕</button>';
  d.querySelector('button').onclick=()=>{LS.s('dq_upd',Date.now());d.remove()};
@@ -187,9 +189,18 @@ function home(){const L=LS.g('dq_last'),R=LS.g('dq_read');setTimeout(fitHome,30)
 function lessons(){app.innerHTML=hdr('دروس الدعاة','اختر الشيخ')+SH.map(s=>{const n=s.g.reduce((a,g)=>a+g[1].length,0);return `<a class="row" href="#sh/${s.id}"><div class="av">${s.a}</div><div><b>${s.n}</b><small>${s.d} • ${ar(n)} درسًا</small></div><span class="ch">‹</span></a>`}).join('')+`<div class="note">الدروس من الشبكة الإسلامية (إسلام ويب) — تحتاج اتصالًا بالإنترنت</div>`}
 function sheikh(id){const s=SH.find(x=>x.id==id);if(!s)return lessons();
  app.innerHTML=hdr(s.n,s.d)+s.g.map((g,gi)=>`<a class="row" href="#g/${id}/${gi}"><div class="fold">📁</div><div><b>${g[0]}</b><small>${ar(g[1].length)} ${g[1].length>10?'درسًا':'دروس'}</small></div><span class="ch">‹</span></a>`).join('')}
+const DLQ={q:[],cur:null,p:0,n:{}};
+function dlNext(){if(DLQ.cur||!DLQ.q.length)return;const id=DLQ.q.shift();if(saved(id)){dlNext();return}DLQ.cur=id;DLQ.p=0;try{APP.save(URL_A(id),(DLQ.n[id]||'درس')+'.mp3')}catch(e){DLQ.cur=null}render(true)}
+function dlOne(sid,gi,i){const t=SH.find(x=>x.id==sid).g[gi][1][i];if(saved(t[0])){toastM('✓ الدرس محفوظ — يشتغل بدون نت');return}if(DLQ.cur===t[0]||DLQ.q.includes(t[0]))return;DLQ.n[t[0]]=t[1];DLQ.q.push(t[0]);dlNext();render(true)}
+function dlAll(sid,gi){const L=SH.find(x=>x.id==sid).g[gi][1].filter(t=>!saved(t[0])&&DLQ.cur!==t[0]&&!DLQ.q.includes(t[0]));if(!L.length){toastM('✓ كل دروس القسم محفوظة');return}
+ if(metered()&&!confirm('أنت على نت الموبايل، وتحميل '+ar(L.length)+' درس قد يستهلك باقة كبيرة. هل تريد المتابعة؟'))return;L.forEach(t=>{DLQ.n[t[0]]=t[1];DLQ.q.push(t[0])});dlNext();render(true)}
+window.rSaveProg=p=>{DLQ.p=p;const b=document.querySelector('.dlb.cur');render(true)};
+window.rSaveDone=()=>{DLQ.cur=null;render(true);dlNext()};
+window.rSaveFail=()=>{const id=DLQ.cur;DLQ.cur=null;toastM('تعذّر تحميل درس — حاول مرة أخرى');render(true);dlNext()};
+function toastM(m){let t=document.getElementById('tst');if(!t){t=document.createElement('div');t.id='tst';t.setAttribute('style','position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#0B3529;border:1px solid #E9C46A;color:#FFF3D6;padding:10px 16px;border-radius:14px;z-index:120;font-family:Tajawal,sans-serif;font-size:14.5px;max-width:86vw;text-align:center');document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3000)}
 function group(id,gi){const s=SH.find(x=>x.id==id),g=s&&s.g[gi];if(!g)return lessons();
  const cur=Q.sid==id&&Q.gi==gi;
- app.innerHTML=hdr(g[0],s.n+' — '+ar(g[1].length)+' درس')+(APP&&AV>=21?'<div class="note" style="margin-top:-6px">💡 يُحفظ الدرس على جهازك أثناء الاستماع، فيستمر بلا تقطيع وتسمعه بعد ذلك بدون نت</div>':'')+g[1].map((t,i)=>{const on=cur&&Q.i==i;return `<button class="row${on?' on':''}" onclick="playList('${id}',${gi},${i})"><span class="pl">${on&&(!aud.paused||WANT)?'❚❚':'▶'}</span><div><b style="font-size:17px">${esc(t[1])}</b>${on?'<small>'+stat()+'</small>':(saved(t[0])?'<small style="color:#9fd8a0">✓ محفوظ للاستماع بدون نت</small>':'')}</div></button>`}).join('')}
+ app.innerHTML=hdr(g[0],s.n+' — '+ar(g[1].length)+' درس')+(APP&&AV>=25?`<button class="dlall" onclick="dlAll('${id}',${gi})">⬇ تحميل كل دروس القسم للاستماع بدون نت</button>`:'')+(APP&&AV>=21?'<div class="note" style="margin-top:-6px">💡 يُحفظ الدرس على جهازك أثناء الاستماع، فيستمر بلا تقطيع وتسمعه بعد ذلك بدون نت</div>':'')+g[1].map((t,i)=>{const on=cur&&Q.i==i;const dl=APP&&AV>=25;const sv=dl&&saved(t[0]);const dp=DLQ.cur===t[0]?DLQ.p:(DLQ.q.includes(t[0])?-1:null);return (dl?'<div class="lw">':'')+`<button class="row${on?' on':''}${dl?' hasdl':''}" onclick="playList('${id}',${gi},${i})"><span class="pl">${on&&(!aud.paused||WANT)?'❚❚':'▶'}</span><div><b style="font-size:17px">${esc(t[1])}</b>${on?'<small>'+stat()+'</small>':(saved(t[0])?'<small style="color:#9fd8a0">✓ محفوظ للاستماع بدون نت</small>':'')}</div></button>`+(dl?`<button class="dlb${sv?' ok':''}" aria-label="تحميل" onclick="dlOne('${id}',${gi},${i})">${sv?'✓':dp==null?'⬇':dp<0?'…':ar(dp)+'٪'}</button></div>`:'')}).join('')}
 async function bookHome(){app.innerHTML=hdr('كتب أهل العلم','الحديث • التفسير • السيرة • العلماء');const B=await books();
  app.innerHTML+=Object.entries(SCH).map(([k,s])=>`<a class="row" href="#sch/${k}"><div class="av">${s.a}</div><div><b>${s.n}</b><small>${s.d} • ${ar(B.filter(b=>inC(b,k)).length)} كتابًا</small></div><span class="ch">‹</span></a>`).join('')+`<div class="note">يُضاف المزيد قريبًا بإذن الله</div>`}
 async function scholar(k){const s=SCH[k];const B=(await books()).filter(b=>inC(b,k));
