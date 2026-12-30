@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><pre id=o>...</pre><script>
+const K='https://api3.islamhouse.com/v3/paV29H2gm56kvLPy/main/';
+const C=[768,179666,200217,692,795,192525];const A={};let n=0;
+async function run(){for(const c of C){for(let p=1;p<20;p++){let j;try{j=await (await fetch(K+`get-category-items/${c}/audios/en/en/${p}/50/json`)).json()}catch(e){break}
+ const d=j.data||[];if(!d.length)break;for(const x of d){if(!(x.attachments||[]).some(a=>/MP3|M4A|MP4/i.test(a.extension_type)))continue;n++;const w=(x.prepared_by||[]).map(a=>a.title).filter(Boolean).join(' + ')||'(none)';(A[w]=A[w]||[]).push(c+':'+x.id+':'+x.title)}
+ if(!(j.links||{}).next)break}}
+ o.textContent='TOTAL '+n+'\n'+Object.entries(A).sort((a,b)=>b[1].length-a[1].length).map(([w,l])=>l.length+' | '+w+(l.length<=3?' || '+l.join(' ;; '):'')).join('\n')}
+run()
+</script>
