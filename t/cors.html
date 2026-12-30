@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><pre id=o>...</pre><script>
+const K='https://api3.islamhouse.com/v3/paV29H2gm56kvLPy/main/';
+Promise.all([fetch(K+'get-item/2835521/en/json').then(r=>r.json()).then(j=>'ITEM OK: '+j.title+' | '+(j.attachments||[]).length).catch(e=>'ITEM FAIL '+e),
+fetch('https://d1.islamhouse.com/data/en/ih_sounds/single/en-introducing-the-beauty-of-islam.mp3',{method:'HEAD'}).then(r=>'MP3 '+r.status).catch(e=>'MP3 FAIL '+e)]).then(a=>o.textContent=a.join('\n'))
+</script>
