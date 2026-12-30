@@ -92,7 +92,7 @@ function get(path){if(MEM[path])return Promise.resolve(MEM[path]);let c=null;try
 const isAu=a=>/^(MP3|M4A)$/i.test(a.extension_type||'');
 const isBk=a=>/^(PDF|EPUB)$/i.test(a.extension_type||'');
 const who=x=>(x.prepared_by||[]).map(a=>a.title).filter(Boolean).filter(t=>!/^https?:/.test(t)).join(' • ');
-function top(t,s,back){return `<div class="top">${back?'<button class="bk" onclick="history.back()" aria-label="Back">‹</button>':''}<div><h1>${t}</h1>${s?`<div class="sub">${s}</div>`:''}</div></div>`}
+function hdr(t,s,back){return `<div class="top">${back?'<button class="bk" onclick="history.back()" aria-label="Back">‹</button>':''}<div><h1>${t}</h1>${s?`<div class="sub">${s}</div>`:''}</div></div>`}
 function err(){return `<div class="note">Could not load. Please check your internet connection.<br><button class="more" onclick="route()">Try again</button></div>`}
 
 function home(){app.innerHTML=`<div class="bism">بسم الله الرحمن الرحيم</div>
@@ -104,30 +104,30 @@ function home(){app.innerHTML=`<div class="bism">بسم الله الرحمن ا
 <div class="note">Content from IslamHouse.com • A continuing charity (Sadaqah Jariyah)</div>`}
 
 function sections(kind){const L=kind==='listen'?LISTEN:READ;
- app.innerHTML=top(kind==='listen'?'Listen':'Read',kind==='listen'?'Lectures and reminders in English':'Books of knowledge in English',1)+
+ app.innerHTML=hdr(kind==='listen'?'Listen':'Read',kind==='listen'?'Lectures and reminders in English':'Books of knowledge in English',1)+
  L.map(([id,t,s,e])=>`<button class="row" onclick="go('#/${kind}/${id}')"><div class="fold">${e}</div><div class="tx"><b>${esc(t)}</b><small>${esc(s)}</small></div><span class="ch">›</span></button>`).join('')}
 
 const ST={};
 function cat(kind,id){const L=kind==='listen'?LISTEN:READ;const c=L.find(x=>x[0]==id)||[id,'',''];
  const key=kind+id;const st=ST[key]||(ST[key]={items:[],page:0,done:false});
  const ty=kind==='listen'?'audios':'books',ok=kind==='listen'?isAu:isBk;
- const draw=(loading)=>{app.innerHTML=top(esc(c[1]),esc(c[2]),1)+st.items.map(x=>kind==='listen'
+ const draw=(loading)=>{app.innerHTML=hdr(esc(c[1]),esc(c[2]),1)+st.items.map(x=>kind==='listen'
   ?`<button class="row" onclick="go('#/a/${x.id}')"><div class="pl">▶</div><div class="tx"><b>${esc(x.title)}</b><small>${esc(who(x))}${x.num_attachments>1?' • '+x.num_attachments+' parts':''}</small></div><span class="ch">›</span></button>`
   :`<button class="row" onclick="go('#/b/${x.id}')"><div class="bkic">📖</div><div class="tx"><b>${esc(x.title)}</b><small>${esc(who(x))}</small></div><span class="ch">›</span></button>`).join('')+
   (loading?'<div class="spin">Loading…</div>':st.done?(st.items.length?'':'<div class="note">Nothing here yet.</div>'):`<button class="more" onclick="more()">Show more</button>`)};
  window.more=()=>{draw(true);get(`get-category-items/${id}/${ty}/en/en/${st.page+1}/30/json`).then(j=>{st.page++;const d=(j.data||[]).filter(x=>(x.attachments||[]).some(ok));
    const seen=new Set(st.items.map(x=>x.id));d.forEach(x=>{if(!seen.has(x.id))st.items.push(x)});const L2=j.links||{};if(!L2.next||!(j.data||[]).length)st.done=true;
-   if(location.hash===`#/${kind}/${id}`){if(!st.done&&st.items.length<8){more();return}draw(false)}}).catch(()=>{app.innerHTML=top(esc(c[1]),'',1)+err()})};
+   if(location.hash===`#/${kind}/${id}`){if(!st.done&&st.items.length<8){more();return}draw(false)}}).catch(()=>{app.innerHTML=hdr(esc(c[1]),'',1)+err()})};
  if(!st.page)more();else draw(false)}
 
 let Q={list:[],i:0,title:'',by:''};
-function audioItem(id){app.innerHTML=top('…','',1)+'<div class="spin">Loading…</div>';
+function audioItem(id){app.innerHTML=hdr('…','',1)+'<div class="spin">Loading…</div>';
  get(`get-item/${id}/en/json`).then(x=>{const tr=(x.attachments||[]).filter(isAu);
-  app.innerHTML=top(esc(x.title),esc(who(x)),1)+(x.description?`<div class="desc">${esc(x.description)}</div>`:'')+
+  app.innerHTML=hdr(esc(x.title),esc(who(x)),1)+(x.description?`<div class="desc">${esc(x.description)}</div>`:'')+
   (tr.length>1?`<button class="btn" onclick="playQ(${id},0)">▶ Play all <i>${tr.length} parts</i></button>`:'')+
   tr.map((a,i)=>`<button class="row${Q.id==id&&Q.i==i?' on':''}" onclick="playQ(${id},${i})"><div class="pl">▶</div><div class="tx"><b>${esc(a.description||('Part '+(i+1)))}</b><small>${esc(a.size||'')}</small></div></button>`).join('')+
   (tr.length?'':'<div class="note">No audio files in this item.</div>');
-  window._it=x}).catch(()=>{app.innerHTML=top('','',1)+err()})}
+  window._it=x}).catch(()=>{app.innerHTML=hdr('','',1)+err()})}
 function playQ(id,i){const x=MEM[`get-item/${id}/en/json`];if(!x)return;const tr=(x.attachments||[]).filter(isAu);Q={id,list:tr.map(a=>[a.url,a.description||x.title]),i,title:x.title,by:who(x)};start()}
 function start(){const c=Q.list[Q.i];if(!c)return;aud.src=c[0];aud.play().catch(()=>{});pl.classList.add('show');pt.textContent=c[1];ps.textContent=Q.title+(Q.by?' — '+Q.by:'');
  try{navigator.mediaSession.metadata=new MediaMetadata({title:c[1],artist:Q.by||'IslamHouse',album:Q.title})}catch(e){}
@@ -145,11 +145,11 @@ sk.oninput=()=>{if(aud.duration)aud.currentTime=sk.value/1000*aud.duration};
 aud.onended=()=>{if(Q.i<Q.list.length-1){Q.i++;start()}};
 try{navigator.mediaSession.setActionHandler('nexttrack',()=>{if(Q.i<Q.list.length-1){Q.i++;start()}});navigator.mediaSession.setActionHandler('previoustrack',()=>{if(Q.i>0){Q.i--;start()}})}catch(e){}
 
-function bookItem(id){app.innerHTML=top('…','',1)+'<div class="spin">Loading…</div>';
+function bookItem(id){app.innerHTML=hdr('…','',1)+'<div class="spin">Loading…</div>';
  get(`get-item/${id}/en/json`).then(x=>{const f=(x.attachments||[]).filter(isBk);
-  app.innerHTML=top(esc(x.title),esc(who(x)),1)+(x.description?`<div class="desc">${esc(x.description)}</div>`:'')+
+  app.innerHTML=hdr(esc(x.title),esc(who(x)),1)+(x.description?`<div class="desc">${esc(x.description)}</div>`:'')+
   f.map(a=>`<a class="btn" href="${esc(a.url)}" target="_blank" rel="noopener">📖 ${esc(a.description&&a.description!==x.title?a.description:'Open the book')} <i>${esc(a.extension_type)} • ${esc(a.size||'')}</i></a>`).join('')+
-  '<div class="note">The book opens in your phone\'s PDF reader.</div>'}).catch(()=>{app.innerHTML=top('','',1)+err()})}
+  '<div class="note">The book opens in your phone\'s PDF reader.</div>'}).catch(()=>{app.innerHTML=hdr('','',1)+err()})}
 
 function go(h){location.hash=h}
 function route(){const h=location.hash||'#/';let m;window.scrollTo(0,0);
