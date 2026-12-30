@@ -185,7 +185,7 @@ function home(){const L=LS.g('dq_last'),R=LS.g('dq_read');setTimeout(fitHome,30)
   <a class="mcard" href="javascript:resume()"><div class="ic">▶</div><span>أكمل الاستماع</span><em>${L?esc(L.t):'لم تستمع بعد'}</em></a>
   <a class="mcard" href="${R?'#read/'+R.b+'/'+R.c:'#books'}"><div class="ic">📖</div><span>أكمل القراءة</span><em>${R?esc(R.t):'لم تقرأ بعد'}</em></a>
  </div>
- <div class="quote">«إذا مات الإنسان انقطع عنه عمله إلا من ثلاثة: إلا من صدقة جارية، أو علم يُنتفع به، أو ولد صالح يدعو له» — رواه مسلم</div>`}
+ <div class="quote">«إذا مات الإنسان انقطع عنه عمله إلا من ثلاثة: إلا من صدقة جارية، أو علم يُنتفع به، أو ولد صالح يدعو له» — رواه مسلم</div><div style="text-align:center;margin-top:14px"><a href="en.html" style="display:inline-block;font-family:sans-serif;font-size:13px;color:#F2D38A;border:1px solid #F2D38A66;border-radius:14px;padding:4px 14px">English — Remedy of the Hearts</a></div>`}
 function lessons(){app.innerHTML=hdr('دروس الدعاة','اختر الشيخ')+SH.map(s=>{const n=s.g.reduce((a,g)=>a+g[1].length,0);return `<a class="row" href="#sh/${s.id}"><div class="av">${s.a}</div><div><b>${s.n}</b><small>${s.d} • ${ar(n)} درسًا</small></div><span class="ch">‹</span></a>`}).join('')+`<div class="note">الدروس من الشبكة الإسلامية (إسلام ويب) — تحتاج اتصالًا بالإنترنت</div>`}
 function sheikh(id){const s=SH.find(x=>x.id==id);if(!s)return lessons();
  app.innerHTML=hdr(s.n,s.d)+s.g.map((g,gi)=>`<a class="row" href="#g/${id}/${gi}"><div class="fold">📁</div><div><b>${g[0]}</b><small>${ar(g[1].length)} ${g[1].length>10?'درسًا':'دروس'}</small></div><span class="ch">‹</span></a>`).join('')}
