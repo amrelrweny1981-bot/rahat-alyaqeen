@@ -113,6 +113,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:#060A1C;color:#F4ECD8;
 #ld small{display:block;color:#AAB6E0;margin-top:8px}
 .card{position:fixed;left:0;right:0;bottom:0;max-height:62vh;overflow:auto;z-index:8;background:linear-gradient(#141D4D,#0A1033);border-top:2px solid #E9C46A;border-radius:22px 22px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 18px);transform:translateY(105%);transition:transform .25s;box-shadow:0 -10px 30px #0008}
 .card.show{transform:none}
+.card:not(.full){overflow:hidden;padding-top:12px}
+.card:not(.full) .bd{display:none}
+.card .hd{cursor:pointer}
+.card:not(.full) h2{font-size:20px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .sub{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:#C9D6FF}
+.card .sub span{flex:1;min-width:0}
+.card .mo{flex:none;padding:6px 14px;border-radius:16px;border:1px solid #E9C46A;background:#E9C46A22;color:#F2D38A;font:inherit;font-size:13.5px}
+.card.full .sub{display:none}
+body.sel .lg{display:none}
+body.sel .zm{bottom:calc(env(safe-area-inset-bottom) + 104px)}
 .card .x{position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid #E9C46A77;background:#0E1640;color:#F2D38A;font-size:16px}
 .card h2{margin:2px 0 4px 44px;font-family:Amiri,serif;font-size:23px;color:#F2D38A;line-height:1.35}
 .card .g{color:#C9D6FF;font-size:14px;margin-bottom:8px}
@@ -137,7 +147,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#060A1C;color:#F4ECD8;
 <div class="lg" id="lg"></div>
 <div class="card" id="card"></div>
 <div id="ld"><div><b>شجرة الإسناد</b><small id="lds">جارٍ تحميل آلاف الرواة…</small></div></div>
-<script>try{const IV='6';fetch('isnad/v.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(t&&t!==IV&&sessionStorage.getItem('iv')!==t){sessionStorage.setItem('iv',t);location.replace(location.pathname+'?'+(/lang=en/.test(location.search)?'lang=en&':'')+'v='+t+location.hash)}}).catch(()=>{})}catch(e){}</script>
+<script>try{const IV='7';fetch('isnad/v.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(t&&t!==IV&&sessionStorage.getItem('iv')!==t){sessionStorage.setItem('iv',t);location.replace(location.pathname+'?'+(/lang=en/.test(location.search)?'lang=en&':'')+'v='+t+location.hash)}}).catch(()=>{})}catch(e){}</script>
 <script>
 'use strict';
 const EN=/[?&]lang=en/.test(location.search);
@@ -242,7 +252,7 @@ function select(i){SEL=i;
  const lab=[...set].filter(x=>RG[x]%13).sort((a,b)=>DEG[b]-DEG[a]);
  HL={paths,near,nodes:[...set],set,lab,up:up[0]||[i],down};
  card(i);draw()}
-function clearSel(){SEL=-1;HL=null;document.getElementById('card').classList.remove('show');draw()}
+function clearSel(){SEL=-1;HL=null;const c=document.getElementById('card');c.classList.remove('show','full');document.body.classList.remove('sel');draw()}
 
 /* ---------- info card ---------- */
 function chainHTML(){const up=HL.up.slice().reverse();const d=HL.down;const PREF=['البخاري','مسلم','أبو داود','الترمذي','النسائي','ابن ماجه'];const F=EN?T.an:' ← عن ';let au=null;for(const nm of PREF){const a=AU.find(x=>N[x][3]===nm);if(a!=null&&d.has(a)){au=a;break}}
@@ -266,8 +276,7 @@ function cardEN(i){const x=N[i],c=document.getElementById('card');
   ${TE[i].length?`<h3>${T.sh}</h3><div class="cl">${tops(TE[i])}</div>`:''}
   ${ST[i].length?`<h3>${T.stu}</h3><div class="cl">${tops(ST[i])}</div>`:''}
   ${chainHTML()}`}
- c.innerHTML=`<button class="x" aria-label="Close" style="left:auto;right:12px">✕</button><h2 style="margin:2px 44px 4px 0" dir="auto">${i===P?'Prophet Muhammad ﷺ':esc(NM(i))}${i!==P&&x[3]!==NM(i)?`<div style="font-size:17px;opacity:.8">${esc(x[3])}</div>`:''}</h2>${body}<div class="note">${T.src}</div>`;
- c.classList.add('show');c.scrollTop=0;c.querySelector('.x').onclick=clearSel;
+ finish(c,`<h2 style="margin:2px 44px 4px 0" dir="auto">${i===P?'Prophet Muhammad ﷺ':esc(NM(i))}</h2>`,i===P?'The Seal of the Prophets ﷺ':(x[14]||(RG[i]===13?'Compiler of one of the six books':(GE[RG[i]]||''))),(i!==P&&x[3]!==NM(i)?`<div style="font-family:Amiri,serif;font-size:17px;opacity:.8">${esc(x[3])}</div>`:'')+body+`<div class="note">${T.src}</div>`,true);
  c.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>{const j=+el.dataset.i;select(j);focusOn(j)})}
 function card(i){if(EN)return cardEN(i);const x=N[i],c=document.getElementById('card');
  const tops=(L)=>L.slice().sort((a,b)=>DEG[b]-DEG[a]).slice(0,10).map(j=>`<span data-i="${j}">${esc(short(N[j][3]))}</span>`).join('');
@@ -284,11 +293,21 @@ function card(i){if(EN)return cardEN(i);const x=N[i],c=document.getElementById('
   ${TE[i].length?`<h3>من شيوخه</h3><div class="cl">${tops(TE[i])}</div>`:''}
   ${ST[i].length?`<h3>من تلاميذه</h3><div class="cl">${tops(ST[i])}</div>`:''}
   ${chainHTML()}`}
- c.innerHTML=`<button class="x" aria-label="إغلاق">✕</button><h2>${i===P?'النبي محمد ﷺ':esc(x[3])}</h2>${body}<div class="note">بيانات الرواة وصلاتهم من موسوعة علماء المسلمين (muslimscholars.info)، وترتيب الطبقات على تقريب التهذيب. للتعليم والتقريب، وقد يقع فيها خطأ.</div>`;
- c.classList.add('show');c.scrollTop=0;
- c.querySelector('.x').onclick=clearSel;
+ finish(c,`<h2>${i===P?'النبي محمد ﷺ':esc(x[3])}</h2>`,i===P?'خاتم النبيين ﷺ':(x[9]||(RG[i]===13?'من أصحاب الكتب الستة':(GEN[RG[i]]||''))),body+`<div class="note">بيانات الرواة وصلاتهم من موسوعة علماء المسلمين (muslimscholars.info)، وترتيب الطبقات على تقريب التهذيب. للتعليم والتقريب، وقد يقع فيها خطأ.</div>`,false);
  c.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>{const j=+el.dataset.i;select(j);focusOn(j)})}
-function focusOn(i){const t=Math.min(0.7,Math.max(sc,0.42));const target={sc:t,ox:W/2-X[i]*t,oy:H*0.3-Y[i]*t};animTo(target)}
+function finish(c,h2,sub,body,en){
+ const nd=HL&&HL.down?HL.down.size:0;
+ const info=SEL===P?'':(en?`<b style="color:#FFD873">━</b> paths to the Prophet ﷺ${nd?' and '+nd+' compiler'+(nd>1?'s':''):''}`:`<b style="color:#FFD873">━</b> طرقه إلى النبي ﷺ${nd?' وإلى '+ar(nd)+' من أصحاب الكتب':''}`);
+ c.innerHTML=`<button class="x" aria-label="${en?'Close':'إغلاق'}"${en?' style="left:auto;right:12px"':''}>✕</button><div class="hd">${h2}<div class="sub"><span>${esc(sub)}${info?'<br>'+info:''}</span><button class="mo">${en?'Details ▲':'▲ التفاصيل'}</button></div></div><div class="bd">${body}</div>`;
+ c.classList.remove('full');c.classList.add('show');c.scrollTop=0;document.body.classList.add('sel');
+ c.querySelector('.x').onclick=e=>{e.stopPropagation();clearSel()};
+ c.querySelector('.hd').onclick=()=>{c.classList.toggle('full');c.scrollTop=0};
+ c.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>{const j=+el.dataset.i;select(j);focusOn(j)})}
+function fitHL(){if(!HL)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const i of HL.nodes){x0=Math.min(x0,X[i]);x1=Math.max(x1,X[i]);y0=Math.min(y0,Y[i]);y1=Math.max(y1,Y[i])}
+ const top=150,bot=H-(document.getElementById('card').offsetHeight||100)-14,vh=Math.max(120,bot-top),pad=40;
+ const bw=Math.max(80,x1-x0),bh=Math.max(80,y1-y0);const t=Math.max(0.15,Math.min(1.2,Math.min((W-pad*2)/bw,(vh-pad)/bh)));
+ animTo({sc:t,ox:W/2-(x0+x1)/2*t,oy:top+vh/2-(y0+y1)/2*t})}
+function focusOn(i){requestAnimationFrame(fitHL);return;const t=Math.min(0.7,Math.max(sc,0.42));const target={sc:t,ox:W/2-X[i]*t,oy:H*0.3-Y[i]*t};animTo(target)}
 function animTo(T){const s0={sc,ox,oy},t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/350),e=1-Math.pow(1-k,3);sc=s0.sc+(T.sc-s0.sc)*e;ox=s0.ox+(T.ox-s0.ox)*e;oy=s0.oy+(T.oy-s0.oy)*e;render();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 
 /* ---------- search & chips ---------- */
@@ -311,7 +330,7 @@ cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pt
   ox=mx-(pinch.mx-pinch.ox)*ns/pinch.sc;oy=my-(pinch.my-pinch.oy)*ns/pinch.sc;sc=ns;moved=99;draw();return}
  if(pts.size===1){moved+=Math.abs(dx)+Math.abs(dy);if(moved>6){ox+=dx;oy+=dy;draw()}}});
 const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(pts.size<2)pinch=null;
- if(pts.size===0&&moved<=6){const i=pick(e.clientX,e.clientY);if(i>=0)select(i);else if(SEL>=0)clearSel()}};
+ if(pts.size===0&&moved<=6){const i=pick(e.clientX,e.clientY);if(i>=0){select(i);focusOn(i)}else if(SEL>=0)clearSel()}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*0.0015))},{passive:false});
 function zoomAt(x,y,f){const ns=Math.max(0.15,Math.min(8,sc*f));ox=x-(x-ox)*ns/sc;oy=y-(y-oy)*ns/sc;sc=ns;draw()}
