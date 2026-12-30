@@ -154,7 +154,7 @@ body.sel .zm{bottom:calc(env(safe-area-inset-bottom) + 104px)}
 <div class="lg" id="lg"></div>
 <div class="card" id="card"></div>
 <div id="ld"><div><b>شجرة الإسناد</b><small id="lds">جارٍ تحميل الرواة…</small></div></div>
-<script>try{const IV='12';fetch('isnad/v.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(t&&t!==IV&&sessionStorage.getItem('iv')!==t){sessionStorage.setItem('iv',t);location.replace(location.pathname+'?'+(/lang=en/.test(location.search)?'lang=en&':'')+'v='+t+location.hash)}}).catch(()=>{})}catch(e){}</script>
+<script>try{const IV='13';fetch('isnad/v.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(t&&t!==IV&&sessionStorage.getItem('iv')!==t){sessionStorage.setItem('iv',t);location.replace(location.pathname+'?'+(/lang=en/.test(location.search)?'lang=en&':'')+'v='+t+location.hash)}}).catch(()=>{})}catch(e){}</script>
 <script>
 'use strict';
 const EN=/[?&]lang=en/.test(location.search);
@@ -239,11 +239,11 @@ function render(){
  cx.font='700 17px Amiri,serif';const PT=EN?'The Prophet ﷺ':'النبي ﷺ';pill(sx(P),sy(P),PT,'#7A5A12','#FFE7A8',cx.measureText(PT).width+22,true);used.push([sx(P),sy(P),90]);
  cx.font='700 14px Amiri,serif';for(const i of AU){const t=NM(i),w=cx.measureText(t).width+20;pill(sx(i),sy(i),t,'#6B4E10','#FFE7A8',w,true);used.push([sx(i),sy(i),w])}
  // narrator names by importance
- cx.font='12px Tajawal,sans-serif';let cnt=0;const lim=Math.min(260,Math.floor(30*sc*sc*8+14));
+ cx.font='700 11.5px Tajawal,sans-serif';let cnt=0;const lim=Math.min(260,Math.floor(30*sc*sc*8+14));
  const pri=HL?[SEL,...HL.lab]:[];
- if(HL&&SEL!==P&&RG[SEL]!==13){cx.font='700 14px Tajawal,sans-serif';const t=short(NM(SEL)),w=cx.measureText(t).width+20,x=sx(SEL),y=sy(SEL)+(Y[SEL]>=0?24:-24);pill(x,y,t,'#0B4F6E','#E6F8FF',w);cx.strokeStyle='#38C6FF';cx.lineWidth=1.5;rr(x-w/2,y-10,w,20,10);cx.stroke();used.push([x,y,w]);cx.font='12px Tajawal,sans-serif'}
+ if(HL&&SEL!==P&&RG[SEL]!==13){cx.font='700 14px Tajawal,sans-serif';const t=short(NM(SEL)),w=cx.measureText(t).width+20,x=sx(SEL),y=sy(SEL)+(Y[SEL]>=0?24:-24);pill(x,y,t,'#0B4F6E','#E6F8FF',w);cx.strokeStyle='#38C6FF';cx.lineWidth=1.5;rr(x-w/2,y-10,w,20,10);cx.stroke();used.push([x,y,w]);cx.font='700 11.5px Tajawal,sans-serif'}
  const LST=HL?pri.filter(j=>j!==SEL):LBL,lim2=HL?70:lim;for(const i of LST){if(cnt>=lim2)break;const x=sx(i),y=sy(i)-10;if(x<-40||x>W+40||y<150||y>H)continue;const t=short(NM(i));const w=cx.measureText(t).width;if(!fits(x,y,w))continue;
-  cx.fillStyle='#04071Acc';cx.fillText(t,x+1,y+1);cx.fillStyle=(HL&&HL.set.has(i))?'#FFE9A8':(dim?'#ffffff70':'#EAF5EF');cx.fillText(t,x,y);cnt++}
+  cx.lineJoin='round';cx.lineWidth=3.5;cx.strokeStyle=dim?'#04071Aaa':'#04071A';cx.strokeText(t,x,y);cx.fillStyle=(HL&&HL.set.has(i))?'#FFE9A8':(dim?'#ffffffb0':'#FFFFFF');cx.fillText(t,x,y);cnt++}
 }
 function pill(x,y,t,bg,fg,w,gold){const h=gold?26:20;cx.fillStyle=bg;cx.strokeStyle=gold?'#F2D38A':'#ffffff22';cx.lineWidth=1;rr(x-w/2,y-h/2,w,h,h/2);cx.fill();cx.stroke();cx.fillStyle=fg;cx.fillText(t,x,y+1)}
 function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
