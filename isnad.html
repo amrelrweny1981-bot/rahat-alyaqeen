@@ -146,12 +146,12 @@ body.sel .zm{bottom:calc(env(safe-area-inset-bottom) + 104px)}
 <div class="top"><a class="bk" id="bk" href="index.html#ssanad" aria-label="رجوع">›</a><div class="ttl"><b>شجرة الإسناد</b><small>من رسول الله ﷺ، جيلًا بعد جيل، إلى أصحاب الكتب الستة</small></div></div>
 <div class="sb"><input id="q" type="search" placeholder="ابحث عن راوٍ… مثل: الزهري، نافع، مالك" autocomplete="off"><div class="res" id="res"></div></div>
 <div class="chips" id="chips"></div>
-<div class="wn" id="wn"><b>تنبيه:</b> هذه الشجرة رسمٌ تقريبي للتعليم. تضم رواة الكتب الستة الموجودين في «تقريب التهذيب» لابن حجر، أما الصلات بين الشيوخ والتلاميذ فمأخوذة من قاعدة بيانات لم يراجعها أهل الحديث، وقد يقع فيها خطأ. <u>فلا يُنقل منها إسنادٌ ولا حكمٌ على حديث.</u><button id="wnx">فهمت</button></div>
+<div class="wn" id="wn"><b>الهدف:</b> زيادة اليقين، برسمٍ يقرّب الصورة ويُظهر كثرة الطرق التي وصلتنا بها السنة عن النبي ﷺ، جيلًا بعد جيل.<br><b>تنبيه:</b> هذه الشجرة رسمٌ تقريبي للتعليم. تضم رواة الكتب الستة الموجودين في «تقريب التهذيب» لابن حجر، أما الصلات بين الشيوخ والتلاميذ فمأخوذة من قاعدة بيانات لم يراجعها أهل الحديث، وقد يقع فيها خطأ. <u>فلا يُنقل منها إسنادٌ ولا حكمٌ على حديث.</u><button id="wnx">فهمت</button></div>
 <div class="zm"><button id="zi" aria-label="تكبير">＋</button><button id="zo" aria-label="تصغير">－</button><button id="zr" aria-label="الكل">⟲</button></div>
 <div class="lg" id="lg"></div>
 <div class="card" id="card"></div>
 <div id="ld"><div><b>شجرة الإسناد</b><small id="lds">جارٍ تحميل آلاف الرواة…</small></div></div>
-<script>try{const IV='8';fetch('isnad/v.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(t&&t!==IV&&sessionStorage.getItem('iv')!==t){sessionStorage.setItem('iv',t);location.replace(location.pathname+'?'+(/lang=en/.test(location.search)?'lang=en&':'')+'v='+t+location.hash)}}).catch(()=>{})}catch(e){}</script>
+<script>try{const IV='9';fetch('isnad/v.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(t&&t!==IV&&sessionStorage.getItem('iv')!==t){sessionStorage.setItem('iv',t);location.replace(location.pathname+'?'+(/lang=en/.test(location.search)?'lang=en&':'')+'v='+t+location.hash)}}).catch(()=>{})}catch(e){}</script>
 <script>
 'use strict';
 const EN=/[?&]lang=en/.test(location.search);
@@ -343,7 +343,7 @@ document.getElementById('zo').onclick=()=>zoomAt(W/2,H/2,1/1.6);
 document.getElementById('zr').onclick=()=>{clearSel();fit()};
 document.getElementById('bk').onclick=e=>{if(history.length>1){e.preventDefault();history.back()}};
 try{if(sessionStorage.getItem('wn'))document.getElementById('wn').remove()}catch(e){}
-{const w=document.getElementById('wn');if(w){if(EN){w.dir='ltr';w.innerHTML='<b>Note:</b> This tree is an approximate educational map. It includes narrators of the six books listed in Ibn Hajar\'s «Taqrib al-Tahdhib», but the teacher–student links come from a database not reviewed by hadith scholars and may contain errors. <u>Do not cite any isnad or hadith ruling from it.</u><button id="wnx">Got it</button>'}
+{const w=document.getElementById('wn');if(w){if(EN){w.dir='ltr';w.innerHTML='<b>The aim:</b> to strengthen certainty, with a picture that brings the image closer and shows how many paths carried the Sunnah from the Prophet ﷺ, generation after generation.<br><b>Note:</b> This tree is an approximate educational map. It includes narrators of the six books listed in Ibn Hajar\'s «Taqrib al-Tahdhib», but the teacher–student links come from a database not reviewed by hadith scholars and may contain errors. <u>Do not cite any isnad or hadith ruling from it.</u><button id="wnx">Got it</button>'}
  document.getElementById('wnx').onclick=()=>{w.remove();try{sessionStorage.setItem('wn','1')}catch(e){}}}}
 resize();
 </script>
