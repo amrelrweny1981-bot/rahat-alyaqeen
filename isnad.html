@@ -104,9 +104,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#060A1C;color:#F4ECD8;
 .chips{position:fixed;top:calc(env(safe-area-inset-top) + 104px);left:0;right:0;display:flex;gap:6px;overflow-x:auto;padding:0 10px 6px;z-index:5;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;padding:6px 12px;border-radius:16px;border:1px solid #E9C46A77;background:#0E1640d9;color:#F2D38A;font-size:13px;white-space:nowrap;cursor:pointer}
-.wn{position:fixed;top:calc(env(safe-area-inset-top) + 146px);left:10px;right:10px;z-index:6;background:#2A1F05f0;border:1px solid #E9C46A;border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.7;color:#FFF3D6}
+.wn{position:fixed;top:calc(env(safe-area-inset-top) + 142px);left:10px;right:10px;z-index:6;background:#2A1F05e8;border:1px solid #E9C46A99;border-radius:12px;padding:6px 10px 6px 34px;font-size:11px;line-height:1.55;color:#FFF3D6}
 .wn b{color:#FFD873}.wn u{text-decoration:none;color:#FFD873}
-.wn button{display:block;margin:6px 0 0 auto;padding:4px 16px;border-radius:14px;border:1px solid #E9C46A;background:#E9C46A;color:#2A1F05;font:inherit;font-weight:700}
+.wn button{position:absolute;left:6px;top:6px;width:22px;height:22px;border-radius:50%;border:1px solid #E9C46A;background:#E9C46A;color:#2A1F05;font-size:11px;line-height:1;padding:0}
+[dir=ltr] .wn{padding:6px 34px 6px 10px}[dir=ltr] .wn button{left:auto;right:6px}
 .zm{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;flex-direction:column;gap:8px;z-index:4}
 .zm button{width:42px;height:42px;border-radius:50%;border:1px solid #E9C46A88;background:#0E1640d9;color:#F2D38A;font-size:20px}
 .lg{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:4;font-size:11.5px;color:#D3DBF5;background:#0E1640c9;border:1px solid #ffffff1a;border-radius:12px;padding:8px 10px;line-height:1.7}
@@ -146,16 +147,16 @@ body.sel .zm{bottom:calc(env(safe-area-inset-bottom) + 104px)}
 <div class="top"><a class="bk" id="bk" href="index.html#ssanad" aria-label="رجوع">›</a><div class="ttl"><b>شجرة الإسناد</b><small>من رسول الله ﷺ، جيلًا بعد جيل، إلى أصحاب الكتب الستة</small></div></div>
 <div class="sb"><input id="q" type="search" placeholder="ابحث عن راوٍ… مثل: الزهري، نافع، مالك" autocomplete="off"><div class="res" id="res"></div></div>
 <div class="chips" id="chips"></div>
-<div class="wn" id="wn"><b>الهدف:</b> زيادة اليقين، برسمٍ يقرّب الصورة ويُظهر كثرة الطرق التي وصلتنا بها السنة عن النبي ﷺ، جيلًا بعد جيل.<br><b>تنبيه:</b> هذه الشجرة رسمٌ تقريبي للتعليم. تضم رواة الكتب الستة الموجودين في «تقريب التهذيب» لابن حجر، أما الصلات بين الشيوخ والتلاميذ فمأخوذة من قاعدة بيانات لم يراجعها أهل الحديث، وقد يقع فيها خطأ. <u>فلا يُنقل منها إسنادٌ ولا حكمٌ على حديث.</u><button id="wnx">فهمت</button></div>
+<div class="wn" id="wn"><button id="wnx" aria-label="إغلاق">✕</button><b>الهدف:</b> زيادة اليقين بإظهار كثرة الطرق التي نُقلت بها السنة عن النبي ﷺ. الرواة هنا <b>الثقات والصدوقون فقط</b> من رواة الكتب الستة بحكم ابن حجر في «تقريب التهذيب»، ومنه تواريخ الوفاة. أما الصلات بين الشيوخ والتلاميذ فتقريبية غير مراجَعة، <u>فلا يُنقل منها إسناد.</u></div>
 <div class="zm"><button id="zi" aria-label="تكبير">＋</button><button id="zo" aria-label="تصغير">－</button><button id="zr" aria-label="الكل">⟲</button></div>
 <div class="lg" id="lg"></div>
 <div class="card" id="card"></div>
-<div id="ld"><div><b>شجرة الإسناد</b><small id="lds">جارٍ تحميل آلاف الرواة…</small></div></div>
-<script>try{const IV='10';fetch('isnad/v.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(t&&t!==IV&&sessionStorage.getItem('iv')!==t){sessionStorage.setItem('iv',t);location.replace(location.pathname+'?'+(/lang=en/.test(location.search)?'lang=en&':'')+'v='+t+location.hash)}}).catch(()=>{})}catch(e){}</script>
+<div id="ld"><div><b>شجرة الإسناد</b><small id="lds">جارٍ تحميل الرواة…</small></div></div>
+<script>try{const IV='11';fetch('isnad/v.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(t&&t!==IV&&sessionStorage.getItem('iv')!==t){sessionStorage.setItem('iv',t);location.replace(location.pathname+'?'+(/lang=en/.test(location.search)?'lang=en&':'')+'v='+t+location.hash)}}).catch(()=>{})}catch(e){}</script>
 <script>
 'use strict';
 const EN=/[?&]lang=en/.test(location.search);
-const T=EN?{t:'Isnad Tree',st:'From the Messenger of Allah ﷺ, generation after generation, to the six books',q:'Search a narrator… e.g. Zuhri, Nafi, Malik',ld:'Loading thousands of narrators…',err:'Could not load — check your connection and reopen',p:'The Messenger of Allah ﷺ',g:['The Companions','The Successors (Tabi\'un)','Followers of the Successors','Teachers of the compilers'],au:'The six books',pr:'The Prophet ﷺ',sh:'Teachers',stu:'Students',none:'No results',gr:'Grade',rv:'Narrated by',bo:'Born',di:'Died',pl:'Lands',in:'In the tree',ch:'An example of a connected path in the tree',chn:'A teacher-to-student path inside the tree, showing how a narrator connects to the Prophet ﷺ and to the compilers. It is not the chain of a specific hadith.',src:'Narrators: those of the six books listed in Ibn Hajar\'s Taqrib al-Tahdhib (source of the grades and generations). Teacher–student links: muslimscholars.info, not reviewed by hadith scholars. For learning only — do not cite any isnad from it.',an:' from ',y:' AH',comp:'Companion',auth:'Compiler',pc:'Companions narrated from him',tp:'Companions with the most narrations',tch:' teachers • ',sts:' students'}:null;
+const T=EN?{t:'Isnad Tree',st:'From the Messenger of Allah ﷺ, generation after generation, to the six books',q:'Search a narrator… e.g. Zuhri, Nafi, Malik',ld:'Loading the narrators…',err:'Could not load — check your connection and reopen',p:'The Messenger of Allah ﷺ',g:['The Companions','The Successors (Tabi\'un)','Followers of the Successors','Teachers of the compilers'],au:'The six books',pr:'The Prophet ﷺ',sh:'Teachers',stu:'Students',none:'No results',gr:'Grade',rv:'Narrated by',bo:'Born',di:'Died',pl:'Lands',in:'In the tree',ch:'An example of a connected path in the tree',chn:'A teacher-to-student path inside the tree, showing how a narrator connects to the Prophet ﷺ and to the compilers. It is not the chain of a specific hadith.',src:'Narrators: only the trustworthy and truthful narrators of the six books per Ibn Hajar\'s Taqrib al-Tahdhib (source of the grades, generations and death years). Teacher–student links: muslimscholars.info, not reviewed by hadith scholars. For learning only — do not cite any isnad from it.',an:' from ',y:' AH',comp:'Companion',auth:'Compiler',pc:'Companions narrated from him',tp:'Companions with the most narrations',tch:' teachers • ',sts:' students'}:null;
 if(EN){document.documentElement.lang='en';document.documentElement.dir='ltr'}
 const ar=n=>EN?String(n):String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const NM=i=>EN&&N[i][10]?N[i][10]:N[i][3];
@@ -171,10 +172,10 @@ if(EN){document.title=T.t;document.querySelector('.ttl b').textContent=T.t;docum
 document.getElementById('lg').innerHTML=`<div><i style="background:#FFD873"></i>${EN?T.p:'رسول الله ﷺ'}</div>`+GROUPS.map(g=>`<div><i style="background:${g[3]}"></i>${g[2]}</div>`).join('')+`<div><i style="background:#FFD873;border-radius:3px"></i>${EN?T.au:'أصحاب الكتب الستة'}</div>`;
 
 function resize(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;draw()}
-function fit(){const m=Math.min(W,H-150);sc=m/2400*1.02;ox=W/2;oy=(H+90)/2;draw()}
+function fit(){const wn=document.getElementById('wn');const top=wn?wn.getBoundingClientRect().bottom+8:150,av=H-top-60;const m=Math.min(W,av);sc=m/2400*1.02;ox=W/2;oy=top+av/2;draw()}
 addEventListener('resize',resize);
 
-fetch('isnad/data.json?v=4').then(r=>r.json()).then(d=>{
+fetch('isnad/data.json?v=5').then(r=>r.json()).then(d=>{
  N=d.n;GEN=d.gen||{};window.GENEN=d.genEn||{};BAND=d.b;const n=N.length;X=new Float32Array(n);Y=new Float32Array(n);RG=new Uint8Array(n);DEG=new Uint16Array(n);
  for(let i=0;i<n;i++){X[i]=N[i][0];Y[i]=N[i][1];RG[i]=N[i][2];if(RG[i]===0)P=i;if(RG[i]===13)AU.push(i);TE.push([]);ST.push([]);TM.push([]);SM.push([])}
  const e=d.e,m=d.m||[];for(let k=0;k<e.length;k+=2){const a=e[k],b=e[k+1];ST[a].push(b);TE[b].push(a);DEG[a]++;DEG[b]++;if(m[k/2]){SM[a].push(b);TM[b].push(a)}}
@@ -300,7 +301,7 @@ function card(i){if(EN)return cardEN(i);const x=N[i],c=document.getElementById('
   ${TE[i].length?`<h3>من شيوخه</h3><div class="cl">${tops(TE[i])}</div>`:''}
   ${ST[i].length?`<h3>من تلاميذه</h3><div class="cl">${tops(ST[i])}</div>`:''}
   ${chainHTML()}`}
- finish(c,`<h2>${i===P?'النبي محمد ﷺ':esc(x[3])}</h2>`,i===P?'خاتم النبيين ﷺ':(x[9]||(RG[i]===13?'من أصحاب الكتب الستة':(GEN[RG[i]]||''))),body+`<div class="note">الرواة: رواة الكتب الستة كما في «تقريب التهذيب» لابن حجر، ومنه الحكم والطبقة. الصلات بين الشيوخ والتلاميذ من موسوعة علماء المسلمين (muslimscholars.info)، وهي غير مراجَعة من أهل الحديث. للتعليم والتقريب فقط، ولا يُنقل منها إسناد.</div>`,false);
+ finish(c,`<h2>${i===P?'النبي محمد ﷺ':esc(x[3])}</h2>`,i===P?'خاتم النبيين ﷺ':(x[9]||(RG[i]===13?'من أصحاب الكتب الستة':(GEN[RG[i]]||''))),body+`<div class="note">الرواة: الثقات والصدوقون من رواة الكتب الستة بحكم ابن حجر في «تقريب التهذيب»، ومنه الحكم والطبقة وتاريخ الوفاة. الصلات بين الشيوخ والتلاميذ من موسوعة علماء المسلمين (muslimscholars.info)، وهي غير مراجَعة من أهل الحديث. للتعليم والتقريب فقط، ولا يُنقل منها إسناد.</div>`,false);
  c.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>{const j=+el.dataset.i;select(j);focusOn(j)})}
 function finish(c,h2,sub,body,en){
  const nd=HL&&HL.down?HL.down.size:0;
@@ -315,6 +316,7 @@ function fitHL(){if(!HL)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const i of 
  const bw=Math.max(80,x1-x0),bh=Math.max(80,y1-y0);const t=Math.max(0.15,Math.min(1.2,Math.min((W-pad*2)/bw,(vh-pad)/bh)));
  animTo({sc:t,ox:W/2-(x0+x1)/2*t,oy:top+vh/2-(y0+y1)/2*t})}
 function focusOn(i){requestAnimationFrame(fitHL);return;const t=Math.min(0.7,Math.max(sc,0.42));const target={sc:t,ox:W/2-X[i]*t,oy:H*0.3-Y[i]*t};animTo(target)}
+function animFit(){const s0={sc,ox,oy};fit();const T={sc,ox,oy};sc=s0.sc;ox=s0.ox;oy=s0.oy;animTo(T)}
 function animTo(T){const s0={sc,ox,oy},t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/350),e=1-Math.pow(1-k,3);sc=s0.sc+(T.sc-s0.sc)*e;ox=s0.ox+(T.ox-s0.ox)*e;oy=s0.oy+(T.oy-s0.oy)*e;render();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 
 /* ---------- search & chips ---------- */
@@ -346,8 +348,8 @@ document.getElementById('zo').onclick=()=>zoomAt(W/2,H/2,1/1.6);
 document.getElementById('zr').onclick=()=>{clearSel();fit()};
 document.getElementById('bk').onclick=e=>{if(history.length>1){e.preventDefault();history.back()}};
 try{if(sessionStorage.getItem('wn'))document.getElementById('wn').remove()}catch(e){}
-{const w=document.getElementById('wn');if(w){if(EN){w.dir='ltr';w.innerHTML='<b>The aim:</b> to strengthen certainty, with a picture that brings the image closer and shows how many paths carried the Sunnah from the Prophet ﷺ, generation after generation.<br><b>Note:</b> This tree is an approximate educational map. It includes narrators of the six books listed in Ibn Hajar\'s «Taqrib al-Tahdhib», but the teacher–student links come from a database not reviewed by hadith scholars and may contain errors. <u>Do not cite any isnad or hadith ruling from it.</u><button id="wnx">Got it</button>'}
- document.getElementById('wnx').onclick=()=>{w.remove();try{sessionStorage.setItem('wn','1')}catch(e){}}}}
+{const w=document.getElementById('wn');if(w){if(EN){w.dir='ltr';w.innerHTML='<button id="wnx" aria-label="Close">✕</button><b>Aim:</b> to strengthen certainty by showing the many paths of the Sunnah. Only the <b>trustworthy and truthful</b> narrators of the six books, as graded by Ibn Hajar in «Taqrib al-Tahdhib» (also the source of death years). Links are approximate — <u>do not cite an isnad from it.</u>'}
+ document.getElementById('wnx').onclick=()=>{w.remove();try{sessionStorage.setItem('wn','1')}catch(e){};if(SEL<0)animFit()}}}
 resize();
 </script>
 </body>
