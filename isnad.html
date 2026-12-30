@@ -127,6 +127,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#060A1C;color:#F4ECD8;
 .card .sub span{flex:1;min-width:0}
 .card .mo{flex:none;padding:6px 14px;border-radius:16px;border:1px solid #E9C46A;background:#E9C46A22;color:#F2D38A;font:inherit;font-size:13.5px}
 .card.full .sub{display:none}
+.card .dn{display:none}
+.card.full .dn{display:block;position:sticky;top:-16px;z-index:2;margin:-16px -16px 10px;padding:10px 0 8px;text-align:center;background:#141D4D;border-bottom:1px solid #E9C46A44;color:#F2D38A;font-size:14px;cursor:pointer}
+.card.full .dn i{display:block;width:44px;height:4px;border-radius:3px;background:#E9C46A99;margin:0 auto 6px}
 body.sel .lg{display:none}
 body.sel .zm{bottom:calc(env(safe-area-inset-bottom) + 104px)}
 .card .x{position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid #E9C46A77;background:#0E1640;color:#F2D38A;font-size:16px}
@@ -154,7 +157,7 @@ body.sel .zm{bottom:calc(env(safe-area-inset-bottom) + 104px)}
 <div class="lg" id="lg"></div>
 <div class="card" id="card"></div>
 <div id="ld"><div><b>شجرة الإسناد</b><small id="lds">جارٍ تحميل الرواة…</small></div></div>
-<script>try{const IV='13';fetch('isnad/v.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(t&&t!==IV&&sessionStorage.getItem('iv')!==t){sessionStorage.setItem('iv',t);location.replace(location.pathname+'?'+(/lang=en/.test(location.search)?'lang=en&':'')+'v='+t+location.hash)}}).catch(()=>{})}catch(e){}</script>
+<script>var HS={s:0,f:0,skip:0};try{const IV='14';fetch('isnad/v.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(t&&t!==IV&&sessionStorage.getItem('iv')!==t){sessionStorage.setItem('iv',t);location.replace(location.pathname+'?'+(/lang=en/.test(location.search)?'lang=en&':'')+'v='+t+location.hash)}}).catch(()=>{})}catch(e){}</script>
 <script>
 'use strict';
 const EN=/[?&]lang=en/.test(location.search);
@@ -262,7 +265,7 @@ function select(i){SEL=i;
  const lab=[...set].filter(x=>RG[x]%13).sort((a,b)=>DEG[b]-DEG[a]);
  HL={paths,upP:up,downP:[...down.values()],near,nodes:[...set],set,lab,up:up[0]||[i],down};
  card(i);draw()}
-function clearSel(){SEL=-1;HL=null;const c=document.getElementById('card');c.classList.remove('show','full');document.body.classList.remove('sel');draw()}
+function clearSel(fromPop){if(!fromPop&&HS.s){const n=HS.s+(HS.f||0);HS.s=0;HS.f=0;HS.skip=1;history.go(-n)}SEL=-1;HL=null;const c=document.getElementById('card');c.classList.remove('show','full');document.body.classList.remove('sel');draw()}
 
 /* ---------- info card ---------- */
 function chainHTML(){const up=HL.up.slice().reverse();const d=HL.down;const PREF=['البخاري','مسلم','أبو داود','الترمذي','النسائي','ابن ماجه'];const F=EN?T.an:' ← عن ';let au=null;for(const nm of PREF){const a=AU.find(x=>N[x][3]===nm);if(a!=null&&d.has(a)){au=a;break}}
@@ -308,10 +311,10 @@ function card(i){if(EN)return cardEN(i);const x=N[i],c=document.getElementById('
 function finish(c,h2,sub,body,en){
  const nd=HL&&HL.down?HL.down.size:0;
  const info=SEL===P?'':(en?`<b style="color:#FFD873">━</b> to the Prophet ﷺ${nd?` &nbsp;<b style="color:#5EE89A">━</b> to ${nd} compiler${nd>1?'s':''}`:''}`:`<b style="color:#FFD873">━</b> طرقه إلى النبي ﷺ${nd?` &nbsp;<b style="color:#5EE89A">━</b> إلى ${ar(nd)} من أصحاب الكتب`:''}`);
- c.innerHTML=`<button class="x" aria-label="${en?'Close':'إغلاق'}"${en?' style="left:auto;right:12px"':''}>✕</button><div class="hd">${h2}<div class="sub"><span>${esc(sub)}${info?'<br>'+info:''}</span><button class="mo">${en?'Details ▲':'▲ التفاصيل'}</button></div></div><div class="bd">${body}</div>`;
- c.classList.remove('full');c.classList.add('show');c.scrollTop=0;document.body.classList.add('sel');
+ c.innerHTML=`<div class="dn"><i></i>${en?'▼ Hide details':'▼ إخفاء التفاصيل'}</div><button class="x" aria-label="${en?'Close':'إغلاق'}"${en?' style="left:auto;right:12px"':''}>✕</button><div class="hd">${h2}<div class="sub"><span>${esc(sub)}${info?'<br>'+info:''}</span><button class="mo">${en?'Details ▲':'▲ التفاصيل'}</button></div></div><div class="bd">${body}</div>`;
+ c.classList.remove('full');c.classList.add('show');c.scrollTop=0;document.body.classList.add('sel');if(!HS.s){HS.s=1;history.pushState({s:1},'')}
  c.querySelector('.x').onclick=e=>{e.stopPropagation();clearSel()};
- c.querySelector('.hd').onclick=()=>{c.classList.toggle('full');c.scrollTop=0};
+ c.querySelector('.hd').onclick=()=>{if(!c.classList.contains('full'))openFull()};c.querySelector('.dn').onclick=e=>{e.stopPropagation();closeFull()};
  c.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>{const j=+el.dataset.i;select(j);focusOn(j)})}
 function fitHL(){if(!HL)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const i of HL.nodes){x0=Math.min(x0,X[i]);x1=Math.max(x1,X[i]);y0=Math.min(y0,Y[i]);y1=Math.max(y1,Y[i])}
  const top=150,bot=H-(document.getElementById('card').offsetHeight||100)-14,vh=Math.max(120,bot-top),pad=40;
@@ -348,7 +351,12 @@ function zoomAt(x,y,f){const ns=Math.max(0.15,Math.min(8,sc*f));ox=x-(x-ox)*ns/s
 document.getElementById('zi').onclick=()=>zoomAt(W/2,H/2,1.6);
 document.getElementById('zo').onclick=()=>zoomAt(W/2,H/2,1/1.6);
 document.getElementById('zr').onclick=()=>{clearSel();fit()};
-document.getElementById('bk').onclick=e=>{if(history.length>1){e.preventDefault();history.back()}};
+
+function openFull(){const c=document.getElementById('card');c.classList.add('full');c.scrollTop=0;if(!HS.f){HS.f=1;history.pushState({f:1},'')}}
+function closeFull(){const c=document.getElementById('card');if(HS.f){history.back()}else{c.classList.remove('full');c.scrollTop=0}}
+addEventListener('popstate',()=>{if(HS.skip>0){HS.skip--;return}const c=document.getElementById('card');if(HS.f){HS.f=0;c.classList.remove('full');c.scrollTop=0;return}if(HS.s){HS.s=0;clearSel(true)}});
+(function(){let y0=null;const c=document.getElementById('card');c.addEventListener('touchstart',e=>{y0=(c.classList.contains('full')&&c.scrollTop<=0)?e.touches[0].clientY:null},{passive:true});c.addEventListener('touchmove',e=>{if(y0!==null&&e.touches[0].clientY-y0>70){y0=null;closeFull()}},{passive:true})})();
+document.getElementById('bk').onclick=e=>{const n=HS.s+HS.f;if(history.length>1+n){e.preventDefault();HS.skip=n;HS.s=0;HS.f=0;history.go(-(n+1))}};
 try{if(sessionStorage.getItem('wn'))document.getElementById('wn').remove()}catch(e){}
 {const w=document.getElementById('wn');if(w){if(EN){w.dir='ltr';w.innerHTML='<button id="wnx" aria-label="Close">✕</button><span class="wl"><b>Not all narrators —</b> only the trustworthy and truthful, per Ibn Hajar, to strengthen certainty. <a id="wnm">More</a></span><span class="wd">Aim: to show the many paths of the Sunnah from the Prophet ﷺ. Narrators of the six books in Ibn Hajar\'s «Taqrib al-Tahdhib», also the source of grades and death years. The links are approximate and unreviewed — <u>do not cite an isnad from it.</u></span>'}
  document.getElementById('wnm').onclick=()=>{w.classList.add('open')};document.getElementById('wnx').onclick=()=>{w.remove();try{sessionStorage.setItem('wn','1')}catch(e){};if(SEL<0)animFit()}}}
