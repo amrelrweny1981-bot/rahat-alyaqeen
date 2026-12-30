@@ -86,6 +86,18 @@ const app=document.getElementById('app'),aud=document.getElementById('aud');
 const APP=window.RahaApp||window.DawaaApp||null;
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const MEM={};
+let AV=0;try{AV=APP&&APP.ver?APP.ver():0}catch(e){}
+const NAT=u=>APP&&AV>=26&&/islamhouse\.com/.test(u)&&/\.mp3$/i.test(u);
+const has=u=>{try{return NAT(u)&&APP.has(u)}catch(e){return false}};
+const metered=()=>{try{return APP.metered()}catch(e){return false}};
+let CURU=null;
+function nat(u,n){if(!NAT(u))return;try{if(CURU&&CURU!==u&&metered()&&!has(CURU))APP.cancel(CURU);CURU=u;if(!APP.has(u))APP.stream(u,(n||'lecture').replace(/[^\w .-]/g,'')+'.mp3')}catch(e){}}
+const DL={q:[],cur:null,p:0};
+function dlAll(id){const x=MEM[`get-item/${id}/en/json`];if(!x)return;(x.attachments||[]).filter(isAu).forEach(a=>{if(NAT(a.url)&&!has(a.url)&&DL.q.indexOf(a.url)<0&&DL.cur!==a.url)DL.q.push(a.url)});dlNext();route()}
+function dlNext(){if(DL.cur||!DL.q.length)return;DL.cur=DL.q.shift();DL.p=0;try{APP.save(DL.cur,'lecture.mp3')}catch(e){DL.cur=null}}
+window.rSaveProg=p=>{DL.p=p;const e=document.getElementById('dlp');if(e)e.textContent='Downloading… '+Math.round(p>1?p:p*100)+'%'};
+window.rSaveDone=()=>{DL.cur=null;dlNext();if(/^#\/a\//.test(location.hash))route()};
+window.rSaveFail=()=>{DL.cur=null;dlNext();if(/^#\/a\//.test(location.hash))route()};
 function get(path){if(MEM[path])return Promise.resolve(MEM[path]);let c=null;try{c=JSON.parse(localStorage.getItem('ih:'+path)||'null')}catch(e){}
  if(c&&Date.now()-c.t<864e5){MEM[path]=c.d;return Promise.resolve(c.d)}
  return fetch(K+path).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{MEM[path]=d;try{localStorage.setItem('ih:'+path,JSON.stringify({t:Date.now(),d}))}catch(e){}return d}).catch(e=>{if(c){MEM[path]=c.d;return c.d}throw e})}
@@ -125,11 +137,12 @@ function audioItem(id){app.innerHTML=hdr('…','',1)+'<div class="spin">Loading�
  get(`get-item/${id}/en/json`).then(x=>{const tr=(x.attachments||[]).filter(isAu);
   app.innerHTML=hdr(esc(x.title),esc(who(x)),1)+(x.description?`<div class="desc">${esc(x.description)}</div>`:'')+
   (tr.length>1?`<button class="btn" onclick="playQ(${id},0)">▶ Play all <i>${tr.length} parts</i></button>`:'')+
-  tr.map((a,i)=>`<button class="row${Q.id==id&&Q.i==i?' on':''}" onclick="playQ(${id},${i})"><div class="pl">▶</div><div class="tx"><b>${esc(a.description||('Part '+(i+1)))}</b><small>${esc(a.size||'')}</small></div></button>`).join('')+
+  (tr.some(a=>NAT(a.url))?(tr.filter(a=>NAT(a.url)).every(a=>has(a.url))?`<div class="note" style="color:#9fd8a0">✓ Saved on your phone — plays without internet</div>`:(DL.cur&&tr.some(a=>a.url===DL.cur)||tr.some(a=>DL.q.indexOf(a.url)>=0))?`<div class="btn" id="dlp">Downloading…</div>`:`<button class="btn" onclick="dlAll(${id})">⬇ Download for offline listening <i>${tr.length>1?'all parts':''}</i></button>`):(APP&&AV&&AV<26?'<div class="note">Update the app to download lectures for offline listening.</div>':''))+
+  tr.map((a,i)=>`<button class="row${Q.id==id&&Q.i==i?' on':''}" onclick="playQ(${id},${i})"><div class="pl">▶</div><div class="tx"><b>${esc(a.description||('Part '+(i+1)))}</b><small>${esc(a.size||'')}${has(a.url)?' • ✓ saved':''}</small></div></button>`).join('')+
   (tr.length?'':'<div class="note">No audio files in this item.</div>');
   window._it=x}).catch(()=>{app.innerHTML=hdr('','',1)+err()})}
 function playQ(id,i){const x=MEM[`get-item/${id}/en/json`];if(!x)return;const tr=(x.attachments||[]).filter(isAu);Q={id,list:tr.map(a=>[a.url,a.description||x.title]),i,title:x.title,by:who(x)};start()}
-function start(){const c=Q.list[Q.i];if(!c)return;aud.src=c[0];aud.play().catch(()=>{});pl.classList.add('show');pt.textContent=c[1];ps.textContent=Q.title+(Q.by?' — '+Q.by:'');
+function start(){const c=Q.list[Q.i];if(!c)return;nat(c[0],c[1]);aud.src=c[0];aud.play().catch(()=>{});pl.classList.add('show');pt.textContent=c[1];ps.textContent=Q.title+(Q.by?' — '+Q.by:'');
  try{navigator.mediaSession.metadata=new MediaMetadata({title:c[1],artist:Q.by||'IslamHouse',album:Q.title})}catch(e){}
  if(APP&&APP.keepOn)try{APP.keepOn(true)}catch(e){}
  document.querySelectorAll('.row.on').forEach(r=>r.classList.remove('on'));if(location.hash==='#/a/'+Q.id){const r=app.querySelectorAll('.row')[Q.i];if(r)r.classList.add('on')}}
