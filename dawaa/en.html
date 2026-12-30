@@ -89,7 +89,7 @@ const MEM={};
 function get(path){if(MEM[path])return Promise.resolve(MEM[path]);let c=null;try{c=JSON.parse(localStorage.getItem('ih:'+path)||'null')}catch(e){}
  if(c&&Date.now()-c.t<864e5){MEM[path]=c.d;return Promise.resolve(c.d)}
  return fetch(K+path).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{MEM[path]=d;try{localStorage.setItem('ih:'+path,JSON.stringify({t:Date.now(),d}))}catch(e){}return d}).catch(e=>{if(c){MEM[path]=c.d;return c.d}throw e})}
-const isAu=a=>/^(MP3|M4A)$/i.test(a.extension_type||'');
+const isAu=a=>/^(MP3|M4A|MP4)$/i.test(a.extension_type||'');
 const isBk=a=>/^(PDF|EPUB)$/i.test(a.extension_type||'');
 const who=x=>[...new Set((x.prepared_by||[]).map(a=>a.title).filter(t=>t&&!/https?:|www\.|website/i.test(t)))].slice(0,2).join(' • ');
 function hdr(t,s,back){return `<div class="top">${back?'<button class="bk" onclick="history.back()" aria-label="Back">‹</button>':''}<div><h1>${t}</h1>${s?`<div class="sub">${s}</div>`:''}</div></div>`}
