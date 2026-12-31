@@ -1,3 +1,0 @@
-<!doctype html><meta charset="utf-8"><pre id=o>...</pre><script>
-fetch('https://mp3quran.net/api/v3/reciters?language=ar').then(r=>r.json()).then(j=>{o.textContent=j.reciters.filter(r=>/صوفي/.test(r.name)).map(r=>r.id+' '+r.name+'\n'+r.moshaf.map(m=>'  '+m.name+' | '+m.server+' | '+m.surah_total).join('\n')).join('\n')}).catch(e=>o.textContent='ERR '+e)
-</script>
