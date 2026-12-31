@@ -54,7 +54,7 @@ h1{font-family:Georgia,"Times New Roman",serif;color:#F2D38A;font-size:25px;line
 #sk{flex:1;accent-color:#E9C46A}
 #tm{font-size:11px;opacity:.8;min-width:78px;text-align:center}
 .pbt{background:none;border:none;color:#F2D38A;font-size:18px;width:32px;height:32px;flex:none}
-</style></head><body>
+.engc{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;margin:14px auto 0;width:max-content}.engo{width:58px;height:58px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:linear-gradient(160deg,#8C6A1F,#4A3408);border:1px solid rgba(255,220,140,.6);box-shadow:0 4px 14px rgba(0,0,0,.35);color:#FFE7A8}.engo svg{width:18px;height:18px}.engo b{font:700 12.5px/1.1 "EB Garamond",Georgia,serif}.engc small{font:600 11.5px/1.2 "EB Garamond",Georgia,serif;color:#F2D38A}</style></head><body>
 <div id="app"></div>
 <audio id="aud" preload="auto"></audio>
 <div id="player"><div class="pin">
@@ -112,7 +112,7 @@ function home(){app.innerHTML=`<div class="bism">بسم الله الرحمن ا
 <button class="hbig" onclick="go('#/listen')"><div class="ic">🎧</div><div><b>Listen</b><small>Lectures and reminders: discover Islam, softening the hearts, the Quran in English</small></div></button>
 <button class="hbig" onclick="go('#/read')"><div class="ic">📚</div><div><b>Read</b><small>Books of the scholars: Quran translations, tafsir, hadith and fiqh</small></div></button>
 <div class="quote">“Verily, in the remembrance of Allah do hearts find rest.”<br><span style="font-size:12px;opacity:.8">— The Quran, 13:28 (meaning)</span></div>
-<div class="lnk"><a href="index.html">العربية</a><a href="../en.html">The Comfort of Certainty</a></div>
+<a class="engc" href="index.html" dir="rtl"><span class="engo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><b style="font:700 15px/1.1 Amiri,serif">عربي</b></span><small style="font:700 13px/1.2 Amiri,serif">دواء القلوب</small></a><div class="lnk"><a href="../en.html">The Comfort of Certainty</a></div>
 <div class="note">Content from IslamHouse.com • A continuing charity (Sadaqah Jariyah)</div>`}
 
 function sections(kind){const L=kind==='listen'?LISTEN:READ;
