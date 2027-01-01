@@ -1,5 +1,0 @@
-<!doctype html><meta charset="utf-8"><pre id=o>...</pre><script>
-(async()=>{const j=await (await fetch('https://archive.org/metadata/666--anasheed---mp3----without---music---nashid---anashid----anashed-onshodah')).json();
-const fs=(j.files||[]).filter(f=>/\.mp3$/i.test(f.name)&&f.source!=='derivative').sort((a,b)=>parseInt(a.name)-parseInt(b.name));
-o.textContent=fs.map(f=>parseInt(f.name)+':'+(f.title||'').replace(/_?uP_bY_mUSLEm/gi,'')+'/'+(f.artist||'')+'/'+Math.round(+f.length||0)).join(' ; ')})()
-</script>
