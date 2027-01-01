@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><pre id=o>...</pre><script>
+const qs=['التفحيط','تفحيط','مفحط','المفحط','أبو علي أنشودة','ابو علي انشودة','التفحيط أبو علي'];
+(async()=>{const out=[];for(const q of qs){try{const j=await (await fetch('https://archive.org/advancedsearch.php?q='+encodeURIComponent('"'+q+'"')+'&fl[]=identifier&fl[]=title&fl[]=mediatype&rows=20&output=json')).json();out.push('## '+q+' ('+j.response.numFound+')');j.response.docs.forEach(d=>out.push(d.identifier+' | '+d.title+' | '+d.mediatype))}catch(e){out.push('ERR '+q)}}
+ try{const j=await (await fetch('https://archive.org/metadata/666--anasheed---mp3----without---music---nashid---anashid----anashed-onshodah')).json();(j.files||[]).filter(f=>/تفحيط|فحط|منتكس|التائب|السيارة/.test(f.title||'')).forEach(f=>out.push('666: '+f.name+' | '+f.title))}catch(e){}
+ o.textContent=out.join('\n')})()
+</script>
