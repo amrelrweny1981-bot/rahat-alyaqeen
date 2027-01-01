@@ -1,3 +1,0 @@
-<!doctype html><meta charset="utf-8"><pre id=o>...</pre><script>
-(async()=>{const out=[];for(const id of ['khalid-abu-shadi','jaalnah-noora']){const m=await (await fetch('https://archive.org/metadata/'+id)).json();out.push('## '+id+' | '+String(m.metadata.description||'').replace(/<[^>]+>/g,' ').slice(0,200));out.push((m.files||[]).filter(f=>/\.(mp3|m4a)$/i.test(f.name)&&f.source=='original').map(f=>f.name+'~'+Math.round((+f.length||0)/60)+'m').join(' ; '))}o.textContent=out.join('\n')+'\nDONE2'})()
-</script>

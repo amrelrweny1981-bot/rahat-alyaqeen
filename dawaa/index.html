@@ -86,7 +86,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const ARC=id=>typeof id==='string'&&id.slice(0,2)==='a:'&&AV<25;
 const ISA=id=>typeof id==='string'&&id.slice(0,2)==='a:';
-const URL_A=id=>ISA(id)?'https://archive.org/download/'+id.slice(2).split('/').map(encodeURIComponent).join('/'):'https://audio.islamweb.net/audio/download/'+id;
+const URL_A=id=>(typeof id==='string'&&/^https:/.test(id))?id:ISA(id)?'https://archive.org/download/'+id.slice(2).split('/').map(encodeURIComponent).join('/'):'https://audio.islamweb.net/audio/download/'+id;
 const BUK_MAX=7189,URL_B=n=>n<=1998?'https://archive.org/download/ahadith_albokhari_7563hadith_mouhsine_maroc2015/'+String(n).padStart(4,'0')+'.mp3':'https://archive.org/download/ahadith_albokhari_7563hadith_mouhsine_maroc2014/'+n+'.mp3';
 const URL_M=f=>'https://archive.org/download/saheh-muslim-mp3/'+f;
 const SRC=id=>(Q.u||URL_A)(id);
