@@ -1,6 +1,3 @@
 <!doctype html><meta charset="utf-8"><pre id=o>...</pre><script>
-const qs=['لا تصالح','لاتصالح','أمل دنقل','أخي أنت حر','وراء السدود','سوف تبكي عليك العيون','أخي سوف تبكي'];
-(async()=>{const out=[];for(const q of qs){try{const j=await (await fetch('https://archive.org/advancedsearch.php?q='+encodeURIComponent('"'+q+'"')+'&fl[]=identifier&fl[]=title&fl[]=mediatype&fl[]=uploader&rows=15&output=json')).json();out.push('## '+q+' ('+j.response.numFound+')');j.response.docs.forEach(d=>out.push(d.identifier+' | '+String(d.title).slice(0,120)+' | '+d.mediatype))}catch(e){out.push('ERR '+q)}}
- try{const j=await (await fetch('https://archive.org/metadata/666--anasheed---mp3----without---music---nashid---anashid----anashed-onshodah')).json();(j.files||[]).filter(f=>/أخي|تبكي/.test(f.title||'')).forEach(f=>out.push('666: '+f.name+' | '+f.title+' | '+Math.round(+f.length)))}catch(e){}
- o.textContent=out.join('\n')})()
+(async()=>{const out=[];for(const id of ['FreeBehindTheWeir_201304','demmouche_20160830','mohebalkhayr']){const j=await (await fetch('https://archive.org/metadata/'+id)).json();out.push('## '+id+' | '+JSON.stringify({t:(j.metadata||{}).title,d:String((j.metadata||{}).description||'').slice(0,200),c:(j.metadata||{}).collection}));(j.files||[]).filter(f=>/\.mp3$/i.test(f.name)).forEach(f=>out.push(f.name+' | '+Math.round(+f.length||0)+'s | '+f.source))}o.textContent=out.join('\n')})().catch(e=>o.textContent='ERR '+e)
 </script>
