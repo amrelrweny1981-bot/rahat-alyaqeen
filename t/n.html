@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><pre id=o>...</pre><script>
+const qs=['المقيط','محمد المقيط بدون إيقاع','المقيط بدون ايقاع','muqit','al-muqit','almuqit'];
+(async()=>{const out=[];for(const q of qs){try{const j=await (await fetch('https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'+AND+mediatype:audio&fl[]=identifier&fl[]=title&rows=40&output=json')).json();out.push('## '+q+' ('+j.response.numFound+')');j.response.docs.forEach(d=>out.push(d.identifier+' | '+String(d.title).slice(0,120)))}catch(e){out.push('ERR '+q)}}o.textContent=out.join('\n')})()
+</script>
