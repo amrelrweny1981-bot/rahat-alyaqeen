@@ -1,0 +1,3 @@
+<!doctype html><meta charset="utf-8"><pre id=o>...</pre><script>
+(async()=>{const out=[];for(const q of ['title:(أبو شادي) AND mediatype:audio','title:(ابو شادي) AND mediatype:audio','creator:(أبو شادي)','abushady OR "abu shady" OR abushadi OR "khaled abou shady"']){try{const j=await (await fetch('https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl[]=identifier&fl[]=title&fl[]=item_size&rows=40&output=json')).json();out.push('## '+q+' ('+j.response.numFound+')');out.push(j.response.docs.map(d=>d.identifier+' | '+d.title+' | '+Math.round((d.item_size||0)/1e6)+'MB').join('\n'))}catch(e){out.push('ERR '+q)}}o.textContent=out.join('\n')+'\nDONE'})()
+</script>
