@@ -306,7 +306,7 @@ function card(i){if(EN)return cardEN(i);const x=N[i],c=document.getElementById('
   ${TE[i].length?`<h3>من شيوخه</h3><div class="cl">${tops(TE[i])}</div>`:''}
   ${ST[i].length?`<h3>من تلاميذه</h3><div class="cl">${tops(ST[i])}</div>`:''}
   ${chainHTML()}`}
- finish(c,`<h2>${i===P?'النبي محمد ﷺ':esc(x[3])}</h2>`,i===P?'خاتم النبيين ﷺ':(x[9]||(RG[i]===13?'من أصحاب الكتب الستة':(GEN[RG[i]]||''))),body+`<div class="note">الرواة: الثقات والصدوقون من رواة الكتب الستة بحكم ابن حجر في «تقريب التهذيب»، ومنه الحكم والطبقة وتاريخ الوفاة. الصلات بين الشيوخ والتلاميذ من موسوعة علماء المسلمين (muslimscholars.info)، وهي غير مراجَعة من أهل الحديث. للتعليم والتقريب فقط، ولا يُنقل منها إسناد.</div>`,false);
+ finish(c,`<h2>${i===P?'النبي محمد ﷺ':esc(x[3])}</h2>`,i===P?'خاتم النبيين ﷺ':(x[9]||(RG[i]===13?'من أصحاب الكتب الستة':(GEN[RG[i]]||''))),body+`<div class="note">الرواة: الثقات والصدوقون من رواة الكتب الستة بحكم ابن حجر في «تقريب التهذيب»، ومنه الحكم والطبقة وتاريخ الوفاة. الصلات بين الشيوخ والتلاميذ من موسوعة علماء المسلمين ⁨(muslimscholars.info)⁩، وهي غير مراجَعة من أهل الحديث. للتعليم والتقريب فقط، ولا يُنقل منها إسناد.</div>`,false);
  c.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>{const j=+el.dataset.i;select(j);focusOn(j)})}
 function finish(c,h2,sub,body,en){
  const nd=HL&&HL.down?HL.down.size:0;
