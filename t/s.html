@@ -1,3 +1,0 @@
-<!doctype html><meta charset="utf-8"><pre id=o>...</pre><script>
-(async()=>{const out=[];for(const id of ['Seera_sheikhNabilAl3awadhy','KheirNisaa_sheikhNabilAl3awadhy']){const j=await (await fetch('https://archive.org/metadata/'+id)).json();out.push('## '+id+' | '+(j.metadata||{}).title);(j.files||[]).filter(f=>/\.mp3$/i.test(f.name)&&f.source==='original').sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true})).forEach(f=>out.push(f.name+' | '+(f.title||'')+' | '+Math.round((+f.length||0)/60)+'m'))}o.textContent=out.join('\n')})().catch(e=>o.textContent='ERR '+e)
-</script>
