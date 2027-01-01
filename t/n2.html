@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><pre id=o>...</pre><script>
+(async()=>{const out=[];for(const q of ['title:(النفيس) AND title:(نشيد OR أناشيد OR اناشيد OR انشودة OR أنشودة OR انشوده)','title:(nafees OR nafis) AND (nasheed OR anasheed OR nasheeds)','soloum-wosool-alnafees OR Alnafees_201504 OR alshar7-alnafees OR NafeesAlMkan']){try{const j=await (await fetch('https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl[]=identifier&fl[]=title&rows=50&output=json')).json();out.push('## '+q+' ('+j.response.numFound+')');out.push(j.response.docs.map(d=>d.identifier+' | '+d.title).join('\n'))}catch(e){out.push('ERR '+q)}}
+for(const id of ['soloum-wosool-alnafees','Alnafees_201504','NafeesAlMkan']){try{const j=await (await fetch('https://archive.org/metadata/'+id)).json();out.push('# '+id+' | '+String((j.metadata||{}).description||'').replace(/<[^>]+>/g,' ').slice(0,150));out.push((j.files||[]).filter(f=>/\.mp3$/i.test(f.name)&&f.source==='original').slice(0,40).map(f=>f.name+'~'+Math.round(+f.length||0)).join(' ; '))}catch(e){}}
+o.textContent=out.join('\n')})()
+</script>
