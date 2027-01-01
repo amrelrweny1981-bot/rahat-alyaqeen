@@ -1,7 +1,0 @@
-<!doctype html><meta charset="utf-8"><pre id=o>...</pre><script>
-const K='https://api3.islamhouse.com/v3/paV29H2gm56kvLPy/main/';const out=[];
-const walk=(n,p)=>{if(!n)return;if(Array.isArray(n))return n.forEach(x=>walk(x,p));if(n.title&&/wom|female|sister|hijab|wife|wives|mother|girl|daughter|hijaab/i.test(n.title))out.push(n.id+' '+p+' > '+n.title+' ['+(n.items_count||'')+']');(n.sub_categories||[]).forEach(x=>walk(x,p+' > '+(n.title||'')))};
-fetch(K+'get-object-category-tree/en/json').then(r=>r.json()).then(async j=>{walk(j,'');
- for(const l of out.slice()){const id=l.split(' ')[0];try{const d=await (await fetch(K+`get-category-items/${id}/audios/en/en/1/50/json`)).json();out.push('  AUDIOS in '+id+': '+(d.data||[]).filter(x=>(x.attachments||[]).some(a=>/MP3|MP4/.test(a.extension_type))).map(x=>x.id+':'+x.title+' ('+(x.prepared_by||[]).map(a=>a.title).join(',')+')').join(' ;; '))}catch(e){}}
- o.textContent=out.join('\n')}).catch(e=>o.textContent='ERR '+e)
-</script>
