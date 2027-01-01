@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><pre id=o>...</pre><script>
+const qs=['العوضي السيرة','nabil awadi seerah','nabil awadhi sira','العوضي السيرة النبوية','awadi sirah','نبيل العوضي الرسول','al3awadhy','awadhy'];
+(async()=>{const out=[];for(const q of qs){try{const j=await (await fetch('https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl[]=identifier&fl[]=title&fl[]=mediatype&rows=40&output=json')).json();out.push('## '+q+' ('+j.response.numFound+')');j.response.docs.forEach(d=>out.push(d.identifier+' | '+d.title+' | '+d.mediatype))}catch(e){out.push('ERR '+q)}o.textContent=out.join('\n')}})()
+</script>
