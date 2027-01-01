@@ -102,7 +102,7 @@ function goBack(){if(history.length>1)history.back();else location.hash=''}
 let Q={list:[],i:0,sh:'',g:''},WANT=false,ERR=false,LP=0,RT=0,RTT=null,RECON=false,NMODE=false,NWT=null,NTRY=0,NLAST=-1;
 function playList(sid,gi,i){const s=SH.find(x=>x.id==sid),g=s.g[gi];Q={list:g[1],i,sid,gi,sh:s.n,g:g[0]};start(0)}
 let CURU='',KEEP=false;
-function nat(u,n){if(/\.mp4($|\?)/i.test(u))return;if(!(APP&&AV>=24&&(/islamweb\.net/.test(u)||(AV>=25&&/archive\.org/.test(u)))))return;try{if(CURU&&CURU!==u&&!KEEP&&metered())APP.cancel(CURU);if(CURU!==u)KEEP=false;CURU=u;if(!APP.has(u))APP.stream(u,(n||'درس')+'.mp3')}catch(e){}}
+function nat(u,n){if(/\.mp4($|\?)/i.test(u)||/islamweb\.net/.test(u))return;if(!(APP&&AV>=24&&(/islamweb\.net/.test(u)||(AV>=25&&/archive\.org/.test(u)))))return;try{if(CURU&&CURU!==u&&!KEEP&&metered())APP.cancel(CURU);if(CURU!==u)KEEP=false;CURU=u;if(!APP.has(u))APP.stream(u,(n||'درس')+'.mp3')}catch(e){}}
 window.rCacheFail=()=>{if(WANT&&AV>=24&&(aud.paused||aud.readyState<3))retry()};
 function start(pos,keep){const t=Q.list[Q.i];nat(SRC(t[0]),t[1]);WANT=true;ERR=false;LP=pos||0;clearTimeout(RTT);if(!keep){RT=0;RECON=false;NMODE=false;clearTimeout(NWT);DLP=-1}aud.src=SRC(t[0]);aud.load();
  if(pos){aud.addEventListener('loadedmetadata',function f(){aud.currentTime=pos;aud.removeEventListener('loadedmetadata',f)})}
