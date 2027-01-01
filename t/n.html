@@ -1,3 +1,0 @@
-<!doctype html><meta charset="utf-8"><pre id=o>...</pre><script>
-(async()=>{const out=[];for(const id of ['onlymp-3.to-w-nhx-xd-1-na-50-192k-1711423239','a3mh71_hotmail_201608']){const j=await (await fetch('https://archive.org/metadata/'+id)).json();out.push('## '+id+' | '+JSON.stringify(j.metadata||{}).slice(0,500));(j.files||[]).filter(f=>/\.(mp3|m4a|ogg)$/i.test(f.name)).forEach(f=>out.push(f.name+' | '+(f.title||'')+' | '+Math.round(+f.length||0)+'s | '+f.source))}o.textContent=out.join('\n')})().catch(e=>o.textContent='ERR '+e)
-</script>
