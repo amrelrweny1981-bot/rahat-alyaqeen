@@ -1,3 +1,0 @@
-<!doctype html><meta charset="utf-8"><pre id=o>...</pre><script>
-(async()=>{const out=[];for(const id of ['FreeBehindTheWeir_201304','demmouche_20160830','mohebalkhayr']){const j=await (await fetch('https://archive.org/metadata/'+id)).json();out.push('## '+id+' | '+JSON.stringify({t:(j.metadata||{}).title,d:String((j.metadata||{}).description||'').slice(0,200),c:(j.metadata||{}).collection}));(j.files||[]).filter(f=>/\.mp3$/i.test(f.name)).forEach(f=>out.push(f.name+' | '+Math.round(+f.length||0)+'s | '+f.source))}o.textContent=out.join('\n')})().catch(e=>o.textContent='ERR '+e)
-</script>
