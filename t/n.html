@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8"><pre id=o>...</pre><script>
-const ids=['666--anasheed---mp3----without---music---nashid---anashid----anashed-onshodah','tadjmiat-anachid-abukhater','Anasheed_mokhtara_mashari'];
-(async()=>{const out=[];for(const id of ids){try{const j=await (await fetch('https://archive.org/metadata/'+id)).json();const fs=(j.files||[]).filter(f=>/\.mp3$/i.test(f.name)&&f.source!=='derivative');out.push('## '+id+' | '+((j.metadata||{}).title||'')+' | files '+fs.length+' | desc: '+String((j.metadata||{}).description||'').replace(/<[^>]+>/g,' ').slice(0,300));
- fs.filter(f=>id!==ids[0]||/خاطر|العرادة|عرادة|مشاري|khater|arada|mishary|mashari/i.test(f.name+(f.title||''))).slice(0,120).forEach(f=>out.push(f.name+' | '+(f.title||'')+' | '+Math.round(+f.length||0)+'s | '+Math.round((+f.size||0)/1e5)/10+'MB'))}catch(e){out.push('ERR '+id)}o.textContent=out.join('\n')}})()
+(async()=>{const j=await (await fetch('https://archive.org/metadata/666--anasheed---mp3----without---music---nashid---anashid----anashed-onshodah')).json();
+const fs=(j.files||[]).filter(f=>/\.mp3$/i.test(f.name)&&f.source!=='derivative').sort((a,b)=>parseInt(a.name)-parseInt(b.name));
+o.textContent=fs.map(f=>parseInt(f.name)+':'+(f.title||'').replace(/_?uP_bY_mUSLEm/gi,'')+'/'+(f.artist||'')+'/'+Math.round(+f.length||0)).join(' ; ')})()
 </script>
