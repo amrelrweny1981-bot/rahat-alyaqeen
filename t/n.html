@@ -1,3 +1,6 @@
 <!doctype html><meta charset="utf-8"><pre id=o>...</pre><script>
-(async()=>{const out=[];for(const id of ['367-song-vocalist-Abu-Abdul-Malik','maher-zean-----anashid----mp3---without---music--anashed_727','Maher_Zean_www.suratmp3.com']){const j=await (await fetch('https://archive.org/metadata/'+id)).json();const fs=(j.files||[]).filter(f=>/\.mp3$/i.test(f.name)&&f.source==='original');out.push('## '+id+' | '+((j.metadata||{}).title||'')+' | n='+fs.length);out.push(fs.map(f=>f.name.replace(/\.mp3$/i,'')+'~'+Math.round(+f.length||0)).join(' ; '))}o.textContent=out.join('\n')})().catch(e=>o.textContent='ERR '+e)
+const qs=['أخي أنت حر','وراء السدود','سوف تبكي عليك العيون','أخي سوف تبكي'];
+(async()=>{const out=[];for(const q of qs){try{const j=await (await fetch('https://archive.org/advancedsearch.php?q='+encodeURIComponent('"'+q+'"')+'&fl[]=identifier&fl[]=title&fl[]=mediatype&fl[]=uploader&rows=15&output=json')).json();out.push('## '+q+' ('+j.response.numFound+')');j.response.docs.forEach(d=>out.push(d.identifier+' | '+String(d.title).slice(0,120)+' | '+d.mediatype))}catch(e){out.push('ERR '+q)}}
+ try{const j=await (await fetch('https://archive.org/metadata/666--anasheed---mp3----without---music---nashid---anashid----anashed-onshodah')).json();(j.files||[]).filter(f=>/أخي|تبكي/.test(f.title||'')).forEach(f=>out.push('666: '+f.name+' | '+f.title+' | '+Math.round(+f.length)))}catch(e){}
+ o.textContent=out.join('\n')})()
 </script>
